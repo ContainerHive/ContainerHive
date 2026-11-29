@@ -2333,15 +2333,15 @@
 <h1 id="build-only-changed-images">Build only changed images</h1>
 <p>Change detection works out which images a change affects, so a merge or pull request pipeline does not have to rebuild the whole project.</p>
 <h2 id="how-it-works">How it works</h2>
-<p>Every changed file is checked against these rules, in order:</p>
+<p><code>ch changes</code> checks every changed file against these rules, in order:</p>
 <ol>
-<li>It matches a <a href="../configuration/hive.html#change_detection"><code>treat_as_global</code></a> pattern: every image is affected.</li>
-<li>It matches an <a href="../configuration/hive.html#change_detection"><code>exclude</code></a> pattern: it is ignored.</li>
-<li>It is inside an image directory (the directory holding <code>image.yml</code>, including variants): that image is changed.
+<li>It matches a <a href="../configuration/hive.html#change_detection"><code>treat_as_global</code></a> pattern: it affects every image.</li>
+<li>It matches an <a href="../configuration/hive.html#change_detection"><code>exclude</code></a> pattern: <code>ch</code> ignores it.</li>
+<li>It is inside an image directory (the directory holding <code>image.yml</code>, including variants): it changes that image.
    A symlinked <code>images</code> directory counts as the directory it points to. Pointing the link elsewhere changes the link itself, which rebuilds every image.</li>
-<li>Anything else is unmatched. By default an unmatched file affects every image. Pass <code>--unmatched ignore</code> to drop unmatched files.</li>
+<li>Anything else counts as unmatched. By default an unmatched file affects every image. Pass <code>--unmatched ignore</code> to drop unmatched files.</li>
 </ol>
-<p>A changed image is affected, and so is every image that depends on it, directly or transitively. Dependencies are the same as in <a href="cli.html#graph"><code>ch graph</code></a>: <code>FROM __hive__/...</code>, <code>parent</code> references and <code>depends_on</code>.</p>
+<p>A change affects the changed image and every image that directly or transitively depends on it. Dependencies are the same as in <a href="cli.html#graph"><code>ch graph</code></a>: <code>FROM __hive__/...</code>, <code>parent</code> references and <code>depends_on</code>.</p>
 <p>For <code>base -&gt; python -&gt; pre-commit</code>, where <code>pre-commit</code> depends on <code>python</code>:</p>
 <table>
 <thead>
@@ -2381,18 +2381,18 @@
 <p>Without git, pass the changed files yourself, relative to the project root. List both paths of a moved file, so the image it moved away from counts as changed too:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>diff<span class="w"> </span>--no-renames<span class="w"> </span>--name-only<span class="w"> </span>origin/main...<span class="w"> </span><span class="p">|</span><span class="w"> </span>ch<span class="w"> </span>changes<span class="w"> </span>--files-from<span class="w"> </span>-
 </span></code></pre></div>
-<p><code>git diff</code> prints paths relative to the repository root. The command above therefore needs the project root to be the repository root. For a project in a subdirectory, use <code>--base</code>, which converts the paths itself, or convert them yourself. Paths of files outside the project start with <code>../</code>, which only counts for image directories there, such as a symlinked <code>images</code> directory.</p>
-<p>If the diff cannot be computed, for example because the clone is shallow and the base commit is missing, every image is affected. Fetch the full history, or at least the base commit, in CI.</p>
+<p><code>git diff</code> prints paths relative to the repository root. The preceding command therefore needs the project root to be the repository root. For a project in a subdirectory, use <code>--base</code>, which converts the paths itself, or convert them yourself. Paths of files outside the project start with <code>../</code>, which only counts for image directories there, such as a symlinked <code>images</code> directory.</p>
+<p>If <code>ch</code> cannot compute the diff, for example because the clone is shallow and the base commit is missing, it treats every image as affected. Fetch the full history, or at least the base commit, in CI.</p>
 <h2 id="limit-a-pipeline-to-the-affected-images">Limit a pipeline to the affected images</h2>
 <p><code>--write</code> stores the result as <code>dist/changes.json</code>. Run it after <code>ch generate</code>, which clears <code>dist/</code>, and so does the global <code>--generate</code> flag. A stale change set therefore never limits a later build:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ch<span class="w"> </span>generate<span class="w"> </span>--build-id<span class="w"> </span><span class="s2">"</span><span class="nv">$ID</span><span class="s2">"</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>ch<span class="w"> </span>changes<span class="w"> </span>--base<span class="w"> </span><span class="s2">"</span><span class="nv">$BASE</span><span class="s2">"</span><span class="w"> </span>--write
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>ch<span class="w"> </span>build<span class="w"> </span>--build-id<span class="w"> </span><span class="s2">"</span><span class="nv">$ID</span><span class="s2">"</span>
 </span></code></pre></div>
-<p>While <code>dist/changes.json</code> exists, <code>build</code>, <code>test</code>, <code>finalize</code> and <code>sbom</code> only process affected images. With explicit <a href="filtering.html">filters</a>, unaffected images are dropped from the filters.</p>
+<p>While <code>dist/changes.json</code> exists, <code>build</code>, <code>test</code>, <code>finalize</code> and <code>sbom</code> only process affected images. With explicit <a href="filtering.html">filters</a>, <code>ch</code> drops unaffected images from the filters.</p>
 <p>With a <a href="build-ids.html">build ID</a>, a dependency that was not rebuilt has no <code>-build.&lt;id&gt;</code> tag. The build then pulls the dependency's production tag from the registry instead, so that tag must exist, which it does after a regular build of the default branch.</p>
 <h2 id="generated-ci-pipelines">Generated CI pipelines</h2>
-<p><a href="ci-integration.html#change-detection">Generated pipelines</a> use change detection by default. Pipelines on the default branch, tags and schedules still build every image.</p>
+<p><a href="ci-integration.html#change-detection">Generated pipelines</a> use change detection by default. Pipelines on the default branch, on tags, and on schedules still build every image.</p>
 <table>
 <thead>
 <tr>
@@ -2414,7 +2414,7 @@
 </tr>
 <tr>
 <td style="text-align: left;">Unaffected images</td>
-<td style="text-align: left;">Jobs are skipped</td>
+<td style="text-align: left;">Jobs show as skipped</td>
 <td style="text-align: left;">Jobs are not created (<code>rules:changes</code>)</td>
 </tr>
 <tr>
@@ -2424,7 +2424,7 @@
 </tr>
 </tbody>
 </table>
-<p>GitLab decides which jobs exist when it creates the pipeline, from static <code>rules:changes</code> paths. Those paths cannot express "any other file", so on GitLab unmatched files never trigger a build. Add such files to <code>treat_as_global</code> if they should. For the same reason the GitLab <code>generate</code> job runs <code>ch changes --strict</code>: if the diff cannot be computed, the pipeline fails instead of expecting jobs that GitLab did not create. GitLab <code>rules:changes:compare_to</code> with variables needs GitLab 17.2 or later.</p>
+<p>GitLab decides which jobs exist when it creates the pipeline, from static <code>rules:changes</code> paths. Those paths cannot express a catch-all for any other file, so on GitLab unmatched files never trigger a build. Add such files to <code>treat_as_global</code> if they should. For the same reason the GitLab <code>generate</code> job runs <code>ch changes --strict</code>: if <code>ch</code> cannot compute the diff, the pipeline fails instead of expecting jobs that GitLab did not create. GitLab <code>rules:changes:compare_to</code> with variables needs GitLab 17.2 or later.</p>
 <p>The image jobs carry rules for merge request pipelines, so <code>generate</code>, <code>lint</code> and <code>report</code> get an explicit rule as well. Projects that use <code>workflow:rules</code>, such as the <code>Workflows/MergeRequest-Pipelines</code> template, run one pipeline per change. A project without <code>workflow:rules</code> also gets a merge request pipeline next to the branch pipeline while a merge request is open. Add <code>workflow:rules</code> to choose one of them.</p>
 <p>GitLab accepts at most 50 paths in one <code>rules:changes</code> rule. An image whose directories, dependency directories and <code>treat_as_global</code> patterns add up to more gets no change rule: its jobs are always created, and <code>dist/changes.json</code> makes them skip the work when the image is not affected.</p>
 <h2 id="configure-the-rules">Configure the rules</h2>
