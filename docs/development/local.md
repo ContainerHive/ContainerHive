@@ -65,6 +65,21 @@ pip install -r requirements-docs.txt
 properdocs serve
 ```
 
+## Lint documentation prose
+
+[Vale](https://vale.sh/) checks the prose in `docs/` against the Microsoft style guide, with the project's own
+choices in `.vale.ini`. [Install Vale](https://vale.sh/docs/install), download the style package once, then lint:
+
+```sh
+vale sync
+vale docs
+```
+
+Pull requests that touch `docs/` get Vale alerts on the lines they add. The check is advisory and does not fail the
+build. The pre-commit hook stops a commit only on error-level alerts.
+
+When Vale flags a correct project term, add it to `.vale/styles/config/vocabularies/ContainerHive/accept.txt`.
+
 ## AI usage
 
 This project uses AI tooling (Claude Code and Mistral AI models) to assist with development. All AI-generated or AI-assisted changes are **human-reviewed** and applied responsibly — this is not AI slop. Contributors are expected to uphold the same standard: AI tools are welcome, but every change must be understood, reviewed, and owned by the person submitting it.
