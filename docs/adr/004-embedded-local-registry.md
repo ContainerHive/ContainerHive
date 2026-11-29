@@ -70,7 +70,7 @@ them as regular Docker images.
 Express all inter-image dependencies as a single BuildKit build graph so BuildKit resolves them internally.
 
 * Good, because no registry or external tooling is needed at all
-* Bad, because BuildKit's LLB API does not natively support referencing independently-defined Dockerfiles as stages
+* Bad, because BuildKit's LLB API does not natively support referencing independently defined Dockerfiles as stages
 * Bad, because it would require fundamentally changing how ContainerHive renders and builds images
 * Bad, because error reporting and caching become harder when everything is a single solve
 
@@ -94,7 +94,7 @@ Require developers to run a registry (e.g. via Docker Compose) or point at a rem
 
 ## Links
 
-* [Zot registry](https://zotregistry.dev/) — OCI-native container registry used as the embedded implementation
+* [zot registry](https://zotregistry.dev/) — OCI-native container registry used as the embedded implementation
 * Relates to [ADR-001: BuildKit Integration](001-buildkit-integration.md) — the registry is needed because BuildKit
   builds each image independently
 * `internal/registry/zot.go` — embedded zot implementation
