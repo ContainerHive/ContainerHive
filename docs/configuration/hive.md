@@ -103,7 +103,7 @@ registry:
   compression: zstd
 ```
 
-`compression: zstd` applies to the pushed images and to the OCI tars that `ch build` writes to `dist/`. zstd images are smaller and pull faster, but every consumer must support zstd layers: containerd, CRI-O, Podman, Kubernetes, or Docker Engine 29+ with the containerd image store. Docker Engine with the legacy image store rejects zstd layers on `docker pull` and `docker load`, and `ch test` uses `docker load`. zstd requires OCI media types, so ContainerHive rejects the combination with Docker-scheme registries such as Docker Hub. See [ADR 010](../adr/010-zstd-image-compression.md) for the trade-offs.
+`compression: zstd` applies to the pushed images and to the OCI tars that `ch build` writes to `dist/`. zstd images are smaller and pull faster, but every consumer must support zstd layers: containerd, CRI-O, Podman, Kubernetes, or Docker Engine 29+ with the containerd image store. Docker Engine with the legacy image store rejects zstd layers on `docker pull` and `docker load`, and `ch test` uses `docker load`. zstd requires OCI media types, so ContainerHive rejects the combination with Docker-scheme registries such as Docker Hub. See [ADR 011](../adr/011-zstd-image-compression.md) for the trade-offs.
 
 ### `labels`
 

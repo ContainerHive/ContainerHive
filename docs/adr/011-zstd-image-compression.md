@@ -1,0 +1,82 @@
+---
+id: 011
+status: accepted
+date: 2026-11-29
+---
+
+# Opt-in zstd layer compression for pushed images
+
+## Context and Problem Statement
+
+BuildKit compresses image layers with gzip by default. zstd compresses the same layers smaller and
+decompresses faster, so images download and pull quicker. The container image spec (OCI) defines a zstd
+layer media type, and BuildKit exports `compression=zstd` on its `image` and `oci` exporters. The question:
+should ContainerHive publish zstd images, and what breaks for the consumers that pull them?
+
+## Decision Drivers
+
+* Smaller images in the registry and faster pulls for consumers
+* Every consumer that pulls a published image must decompress the layers
+* `ch test` loads the built image tar into a Docker daemon with `docker load`
+* zstd layers exist only in the OCI media-type scheme; the Docker image spec defines gzip layers only
+* Docker Hub auto-detection forces Docker-scheme media types
+
+## Considered Options
+
+* Option 1: Keep gzip everywhere (status quo)
+* Option 2: Switch the default to zstd
+* Option 3: Opt-in `registry.compression: zstd` per project, gzip stays the default
+
+## Decision Outcome
+
+Chosen option: `registry.compression` in `hive.yml` selects the layer compression for pushed images.
+The values are `gzip` (default) and `zstd`. When the project sets `zstd`, ContainerHive passes
+`compression=zstd` and `force-compression=true` to both the `image` (push) and the `oci` (tar) exporters,
+so the pushed image and the tar in `dist/` compress identically. `force-compression` converts layers that
+the build reuses from a gzip parent image or cache; without it those layers would stay gzip and the image
+would mix compression algorithms.
+
+ContainerHive rejects `compression: zstd` when the registry resolves to Docker-scheme media types. BuildKit
+validates the same rule (`compression=zstd` conflicts with `oci-mediatypes=false`). Docker Hub auto-detection
+therefore keeps gzip, and an explicit `docker_media_types: true` with `zstd` fails at registry setup with a
+clear error.
+
+### Consumer compatibility
+
+| Consumer                                              | Pulls zstd images |
+|:------------------------------------------------------|:------------------|
+| containerd, CRI-O, Podman, Kubernetes                 | Yes |
+| Docker Engine 29+ with the containerd image store     | Yes |
+| Docker Engine with the legacy image store             | No: `docker pull` and `docker load` reject zstd layers |
+| `ch test` on a daemon with the legacy image store     | No: the test loads the tar with `docker load` |
+
+The legacy Docker image store is the reason this stays opt-in. A project sets `compression: zstd` only when
+its consumers run modern runtimes. The failure mode on an old daemon is an obscure load error, so a project
+should not switch until it knows its consumers.
+
+### Rejected: zstd as the default
+
+A default switch breaks `docker pull` for every consumer on a legacy-store daemon, including MR preview
+images that external testers pull. The gzip default keeps all existing consumers working, and the per-project
+opt-in limits the blast radius to projects that choose it.
+
+## Pros and Cons of the Options
+
+### Opt-in per project (chosen)
+
+* Good, because existing projects and consumers keep working unchanged
+* Good, because each project decides based on its known consumer base
+* Bad, because a project can ship zstd images and still break external pullers that the project does not
+  control
+
+### gzip everywhere (status quo)
+
+* Good, because no consumer can fail
+* Bad, because images stay larger and pulls stay slower than needed
+
+## Links
+
+* [BuildKit exporters: compression](https://docs.docker.com/build/exporters/#compression)
+* [containerd image store with Docker Engine](https://docs.docker.com/engine/storage/containerd/)
+
+<!-- markdownlint-disable-file MD013 -->
