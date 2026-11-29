@@ -102,7 +102,7 @@ Each image in `Images` provides:
 | `Aliases`      | map    | Alias name to the exact tag it points at: semantic version series aliases (`1.2.3` → `1.2`, `1`) and `latest_alias`, including variant-suffixed ones. Same resolution as the registry retagging step |
 | `Dependencies` | list   | Names of images this image depends on                          |
 | `Depth`        | int    | Dependency depth (0 = no dependencies)                         |
-| `Platforms`    | list   | Target platforms: union of the base tag and variant platforms. Plain linux platforms are shortened to the architecture (`amd64`), others keep their full value (`linux/arm/v7`); use `platform_id` for identifiers |
+| `Platforms`    | list   | Target platforms: union of the base tag and variant platforms. Plain `linux` platforms are shortened to the architecture (`amd64`), others keep their full value (`linux/arm/v7`); use `platform_id` for identifiers |
 | `ReadmePath`   | string | Path to the image's `README.md`, empty if it has none. Load the content with `read_file` |
 | `ShardUnits`   | int    | Number of shard units (base + variant tags) — the useful max   |
 | `BuildShards`  | int    | Effective parallel for build jobs (min(ci_build_shards, ShardUnits)) |
@@ -253,7 +253,7 @@ template_options:
 
 ## Reducing SBOM size
 
-syft attaches CPEs to every component by default, which is a meaningful contributor to SBOM size on images with
+Syft attaches CPEs to every component by default, which is a meaningful contributor to SBOM size on images with
 many packages. Set `ci_sbom_generate_cpes` to `false` to pass `--no-cpe` to `ch sbom` in the generated GitLab CI
 pipeline, trading CPE-based vulnerability matching for a smaller artifact — useful if you're running into GitLab's
 SBOM artifact size limits:
