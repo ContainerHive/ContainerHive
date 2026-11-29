@@ -2201,37 +2201,37 @@
 <tr><td><strong>Date</strong></td><td>2026-10-25</td></tr>
 </table>
 <h1 id="publish-the-0install-feed-to-a-dedicated-repository">Publish the 0install feed to a dedicated repository</h1>
-<h2 id="context-and-problem-statement">Context and Problem Statement</h2>
+<h2 id="context-and-problem-statement">Context and problem statement</h2>
 <p>ContainerHive binaries come from GitHub release archives. An alternative install channel is a signed 0install feed, so
-<code>0install add ch &lt;feed-url&gt;</code> gives users automatic updates. The feed must be generated on a release, because 0template
+<code>0install add ch &lt;feed-url&gt;</code> gives users automatic updates. A release must generate the feed, because 0template
 downloads the release archives to compute the manifest digests. The docs site publishes from the <code>gh-pages</code> branch with
-<code>npx gh-pages</code>, and that tool replaces the whole branch content on every run. A feed on the docs site would be wiped by
-the next docs build on <code>main</code> and would stay unusable until the next release re-added it.</p>
+<code>npx gh-pages</code>, and that tool replaces the whole branch content on every run. The next docs build on <code>main</code> would wipe a feed on
+the docs site and would stay unusable until the next release re-added it.</p>
 <p>Should the feed live on the docs site or somewhere else?</p>
-<h2 id="decision-drivers">Decision Drivers</h2>
+<h2 id="decision-drivers">Decision drivers</h2>
 <ul>
-<li>The feed can only be generated from a tag pipeline, not from the docs build on <code>main</code></li>
+<li>Only a tag pipeline can generate the feed, not from the docs build on <code>main</code></li>
 <li>The docs publish replaces the full <code>gh-pages</code> tree, so it destroys any file it does not know about</li>
 <li>0install clients need a stable, always available feed URL, because they fetch it on every update check</li>
 <li>A second publish mechanism (merge-style git push) in the docs job would couple two release cycles to one branch</li>
 </ul>
-<h2 id="considered-options">Considered Options</h2>
+<h2 id="considered-options">Considered options</h2>
 <ul>
-<li>Option 1: Host the feed on the docs <code>gh-pages</code> branch and change the docs publish to a merge-style push that keeps unknown files</li>
-<li>Option 2: Host the feed in a dedicated repository with its own <code>gh-pages</code> branch</li>
+<li>Option 1: host the feed on the docs <code>gh-pages</code> branch and change the docs publish to a merge-style push that keeps unknown files</li>
+<li>Option 2: host the feed in a dedicated repository with its own <code>gh-pages</code> branch</li>
 </ul>
-<h2 id="decision-outcome">Decision Outcome</h2>
-<p>Chosen option: "Option 2 — Dedicated feed repository", because it keeps every change isolated. The docs pipeline stays
+<h2 id="decision-outcome">Decision outcome</h2>
+<p>Chosen option: "Option 2 — dedicated feed repository" because it keeps every change isolated. The docs pipeline stays
 as it is, the feed pipeline owns its branch, and the feed URL stays valid between releases. The cost is a second
 repository and a second URL to document.</p>
 <p>Components:</p>
 <ul>
 <li><code>packaging/0install/containerhive.xml.template</code> describes the Linux and macOS archives from the GitHub release</li>
 <li><code>scripts/publish-0install-feed.sh</code> runs <code>0template</code>, merges the version into the master feed, and signs it</li>
-<li>A CircleCI <code>publish-0install-feed</code> job runs it on tags after the artifacts are attached to the release</li>
+<li>A CircleCI <code>publish-0install-feed</code> job runs it on tags after the release has its artifacts attached</li>
 </ul>
-<p>The feed lives in <code>ContainerHive/0install</code> and is served at
-<code>https://0install.container-hive.eu/containerhive.xml</code> through a GitHub Pages custom domain. Installation and updates need no bootstrapper; users
+<p>The feed lives in <code>ContainerHive/0install</code>, and a GitHub Pages custom domain serves it at
+<code>https://0install.container-hive.eu/containerhive.xml</code>. Installation and updates need no bootstrapper; users
 install through <code>0install add ch &lt;feed-url&gt;</code> and trust the release key once.</p>
 
 
