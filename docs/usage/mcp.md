@@ -29,7 +29,7 @@ ContainerHive's MCP server enables AI assistants to interact with your container
 
 1. **Configure the MCP server** in your AI client's settings (see MCP Client Configuration below)
 2. **Ask the AI to inspect your project** — e.g., "What images are configured in this project?"
-3. **Request builds or modifications** — e.g., "Build the api image for linux/amd64"
+3. **Request builds or modifications** — e.g., "Build the `api` image for linux/amd64"
 4. **Iterate on changes** — The AI can add new images or variants based on your requirements
 
 The MCP server acts as a bridge between the AI's natural language and your container infrastructure.
@@ -230,7 +230,7 @@ Fetch full documentation page content by path.
 
 - `path` (string, required): Path to the documentation page (e.g., `index.html`, `usage/mcp.html`)
 
-**Returns:** Object with title, url (GitHub link), and full content (markdown).
+**Returns:** Object with `title`, `url` (GitHub link), and full `content` (markdown).
 
 ## Resources
 
