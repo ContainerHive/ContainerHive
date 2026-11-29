@@ -33,7 +33,7 @@ JFrog
 MR's
 MRs
 properdocs
-retag(ged|ging)?
+retag(s|ged|ging)?
 rootful
 rpmdb
 S3
@@ -43,6 +43,7 @@ unbuilt
 zot
 [a-z]+(?:_[a-z]+)+
 [Cc]hisel
+[Dd]ocker
 [Rr]eymann
 [Rr]ootfs
 [Tt]imo
