@@ -73,7 +73,7 @@ GitLab decides which jobs exist when it creates the pipeline, from static `rules
 
 The image jobs carry rules for merge request pipelines, so `generate`, `lint` and `report` get an explicit rule as well. Projects that use `workflow:rules`, such as the `Workflows/MergeRequest-Pipelines` template, run one pipeline per change. A project without `workflow:rules` also gets a merge request pipeline next to the branch pipeline while a merge request is open. Add `workflow:rules` to choose one of them.
 
-GitLab accepts at most 50 paths in one `rules:changes` rule. An image whose directories, dependency directories and `treat_as_global` patterns add up to more gets no change rule: its jobs are always created, and `dist/changes.json` makes them skip the work when the image is not affected.
+GitLab accepts at most 50 paths in one `rules:changes` rule. An image whose directories, dependency directories, and `treat_as_global` patterns add up to more gets no change rule. GitLab always creates its jobs, and `dist/changes.json` makes them skip the work when the image is not affected.
 
 ## Configure the rules
 

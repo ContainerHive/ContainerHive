@@ -4,7 +4,7 @@
 your choice. The Go binaries compile inside a Docker container, the build artifacts land on the host, and the image
 builds for `linux/amd64` and `linux/arm64`.
 
-This is the fastest way to consume a fix from a pull request, and it works without any maintainer involvement, for
+This is the fastest way to consume a fix from a pull request. It works without any maintainer involvement, for
 example when a critical fix has to ship while the maintainer is unavailable.
 
 ## Prerequisites

@@ -1,11 +1,11 @@
 Why use ContainerHive?
 ===
 
-Whether you're an individual maintaining a personal image catalog or a platform team providing base and runtime images across an organization: once you manage more than a handful of container images, the "simple" approach stops working.
+You might be an individual maintaining a personal image catalog or a platform team providing base and runtime images across an organization. Either way, once you manage more than a handful of container images, the "simple" approach stops working.
 
 ## Where it comes from
 
-ContainerHive grew out of [poc-container-image-manager](https://github.com/timo-reymann/poc-container-image-manager), a Python-based proof of concept that validated the core idea: declarative, YAML-driven image management with dependency resolution, templating, and CI generation. Being Python-based, it required a runtime and wasn't practical to distribute. ContainerHive is the production-grade successor, rewritten in Go as a single static binary with no dependencies beyond BuildKit.
+ContainerHive grew out of [poc-container-image-manager](https://github.com/timo-reymann/poc-container-image-manager), a Python-based proof of concept. It validated the core idea: declarative, YAML-driven image management with dependency resolution, templating, and CI generation. Being Python-based, it required a runtime and wasn't practical to distribute. ContainerHive is the production-grade successor, rewritten in Go as a single static binary with no dependencies beyond BuildKit.
 
 ## Who is this for?
 
@@ -191,6 +191,6 @@ ContainerHive gives every team the same declarative workflow:
 - **Testing lives next to the code**: test definitions live side by side with your image definitions, and `ch generate` renders both together, so the build and its validation are always in sync.
 - **SBOM generation**: a CycloneDX SBOM for every image, every build, without extra tooling.
 - **Single binary, no runtime**: drop it into any environment. No Python, no Node, no dependencies beyond BuildKit.
-- **Bring your own BuildKit**: ContainerHive doesn't manage or bundle a container runtime. Point it at any BuildKit instance via `BUILDKIT_HOST`, whether that's a local daemon, a shared cluster service, or a sidecar container in a hardened Kubernetes environment with custom security policies and restricted privileges.
+- **Bring your own BuildKit**: ContainerHive doesn't manage or bundle a container runtime. Point it at any BuildKit instance via `BUILDKIT_HOST`: a local daemon, a shared cluster service, or a sidecar container. That sidecar can run in a hardened Kubernetes environment with custom security policies and restricted privileges.
 
 Effort goes into building images, not building build systems.
