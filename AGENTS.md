@@ -15,10 +15,10 @@ Go CLI tool for managing container image builds with dependency resolution.
 
 ## Project Structure
 
-- `cmd/ch/` — CLI entry point (`urfave/cli/v3`), thin glue code
-- `pkg/` — Public API packages
-- `internal/` — Private implementation
-- `test-project/` — E2E test fixture for CI provider integration testing
+- `cmd/ch/`: CLI entry point (`urfave/cli/v3`), thin glue code
+- `pkg/`: public API packages
+- `internal/`: private implementation
+- `test-project/`: E2E test fixture for CI provider integration testing
 - Strict layering: `cmd` -> `pkg` -> `internal`. No backwards reference. Enforced by architecture tests.
 
 ## Documentation
@@ -26,7 +26,7 @@ Go CLI tool for managing container image builds with dependency resolution.
 - Documentation site built with properdocs + mkdocs-material (`docs/`)
 - Preview locally: `pip install -r requirements-docs.txt && properdocs serve`
 - Verify before pushing: `properdocs build --strict` (catches broken links and nav problems)
-- Navigation managed via `docs/.nav.yml` (awesome-nav plugin). Pages are listed explicitly, so add every new page there.
+- Navigation managed via `docs/.nav.yml` (awesome-nav plugin). The file lists pages explicitly, so add every new page there.
 - ADRs managed via mkdocs-decision-records plugin
 - Hosted at [container-hive.eu](https://container-hive.eu/)
 - JSON schemas in `schemas/`, published to the docs site
@@ -37,7 +37,7 @@ Documentation is part of the change, not a follow-up. In the same PR:
 
 - **CLI changes** (commands, flags, env vars, defaults, output formats): update `docs/usage/cli.md`, and `docs/configuration/environment.md` for env vars. Check flags against `ch <command> --help`.
 - **Config changes** (`hive.yml`, `image.yml`, `test.yml` fields): update `docs/configuration/*`, and regenerate the JSON schemas with `make generate-json-schema`.
-- **Feature changes or removals**: update the matching page in `docs/usage/` or `docs/how-it-works/`, and any example in `docs/getting-started.md` or the README that is affected.
+- **Feature changes or removals**: update the matching page in `docs/usage/` or `docs/how-it-works/`, and any example in `docs/getting-started.md` or the README that the change affects.
 - **New features**: add a page (or section) and register it in `docs/.nav.yml`. Explain behavior and when to use it, not just the flags.
 - **Design decisions** with real trade-offs get an ADR in `docs/adr/` (copy `000-TEMPLATE.md`).
 - Keep entry pages (`README.md`, `docs/index.md`, `docs/getting-started.md`) short and working. Details belong in the reference pages. Never duplicate long text between them, link instead.
@@ -50,7 +50,11 @@ Documentation is part of the change, not a follow-up. In the same PR:
   - Active voice. Name who acts: `ch renders the template`, not `the template is rendered`.
   - Sentence-case headings. Product names such as GitHub Actions keep their capitals.
   - Write `specification`, not `spec`.
-  - Spaced em dashes (` — `) are the house style.
+  - No em dashes. Readers take them as a sign of careless or AI-generated writing. Use a comma, a colon,
+    parentheses, or a new sentence.
+  - At most 30 words per sentence. Split long sentences, or turn a list of clauses into a bulleted list.
+  - Spell out `for example` and `that is` instead of the Latin abbreviations.
+  - Passive voice, em dashes, Latin abbreviations and long sentences are errors and fail the check.
   - Avoid contractions; write `does not`.
   - Lowercase after a colon in running text and in `**Returns:**`-style labels.
 - **Check before pushing:** run `vale sync` once, then `vale docs` (or `vale <file>` for the pages you changed). New or
@@ -80,6 +84,6 @@ Documentation is part of the change, not a follow-up. In the same PR:
 
 - Always use early returns to reduce nesting and improve readability.
 - No external testing libraries. Tests must use only the standard `testing` package.
-- Use `if` + `t.Errorf`/`t.Fatalf` for assertions — no testify, gomega, or similar.
+- Use `if` + `t.Errorf`/`t.Fatalf` for assertions. No testify, gomega, or similar.
 - Use table-driven tests and `t.Run` subtests where appropriate.
 - Integration tests must guard with `testing.Short()` and `t.Skip` so `-short` skips them.
