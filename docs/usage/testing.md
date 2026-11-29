@@ -4,7 +4,7 @@ ContainerHive integrates [container-structure-test](https://github.com/GoogleCon
 
 ## Writing test definitions
 
-Test definitions are written as Go templates (`test.yml.gotpl`) placed alongside the Dockerfile in the image directory.
+You write test definitions as Go templates (`test.yml.gotpl`) placed alongside the Dockerfile in the image directory.
 
 ```
 images/my-image/
@@ -13,7 +13,7 @@ images/my-image/
 └── test.yml.gotpl
 ```
 
-The template is rendered with the image context (versions, build args, etc.) during `ch generate`, producing the final test YAML in `dist/`.
+`ch generate` renders the template with the image context (versions, build args, etc.), producing the final test YAML in `dist/`.
 
 ### Example
 
@@ -70,7 +70,7 @@ After building images, run tests with:
 ch test
 ```
 
-This will:
+The command runs these steps:
 
 1. Collect rendered test definitions from `dist/<image>/<tag>/tests/`.
 2. Load or pull the built image for each platform.
@@ -103,14 +103,14 @@ When using `--build`, the same filters apply to both the build and test steps.
 
 ### CI behavior
 
-In CI environments (`CI` env var is set), ContainerHive automatically starts a local registry and falls back to pulling images from it when no local tar file is found.
+In CI environments (when the `CI` env var exists), ContainerHive automatically starts a local registry and falls back to pulling images from it when it finds no local tar file.
 
 ## Test reports
 
-JUnit XML reports are written to the platform directory under `dist/`:
+`ch test` writes JUnit XML reports to the platform directory under `dist/`:
 
 ```
 dist/my-image/latest/linux-amd64/my-image-latest-cst-report.xml
 ```
 
-These reports can be consumed by CI systems for test result visualization.
+CI systems can read these reports to visualize test results.
