@@ -2201,40 +2201,40 @@
 <tr><td><strong>Date</strong></td><td>2025-06-02</td></tr>
 </table>
 <h1 id="accept-docker-daemon-dependency-for-full-container-structure-test-support">Accept Docker daemon dependency for full container structure test support</h1>
-<h2 id="context-and-problem-statement">Context and Problem Statement</h2>
-<p>ContainerHive uses Google's container-structure-test to validate built images. However, container images can be
-represented in multiple formats and at their core are just a series of tarball layers. Container-structure-test supports
+<h2 id="context-and-problem-statement">Context and problem statement</h2>
+<p>ContainerHive uses Google's container-structure-test to validate built images. However, container images come
+in multiple formats and at their core are just a series of tarball layers. Container-structure-test supports
 two modes of operation with different capabilities:</p>
 <ul>
-<li><strong>Docker driver</strong>: Requires a Docker daemon. Supports all test types including command tests, which execute commands
+<li><strong>Docker driver</strong>: requires a Docker daemon. Supports all test types including command tests, which execute commands
   inside a running container.</li>
-<li><strong>Tar/filesystem driver</strong>: No daemon needed. Only supports file existence and file content tests by inspecting the
+<li><strong>Tar/filesystem driver</strong>: needs no daemon. Only supports file existence and file content tests by inspecting the
   image layers directly.</li>
 </ul>
 <p>BuildKit produces OCI-format tar archives, not Docker-format images. This means that to use the Docker driver,
 ContainerHive must convert the OCI tar to a Docker-compatible format and load it into a daemon. The question is whether
 this conversion and Docker dependency is worth the full test coverage, or whether the limited tar-only mode is
 sufficient.</p>
-<h2 id="decision-drivers">Decision Drivers</h2>
+<h2 id="decision-drivers">Decision drivers</h2>
 <ul>
 <li>Command tests (running commands inside the container) are essential for verifying runtime behavior, not just file
   presence</li>
 <li>BuildKit outputs OCI tar format, which is not directly compatible with Docker's image store</li>
 <li>Users should be able to test images locally without pushing to a registry first</li>
-<li>The Docker daemon is already commonly available in development environments and most CI can be configured with a DinD service</li>
+<li>The Docker daemon is already commonly available in development environments and most CI systems can run a DinD service</li>
 <li>Consistency with ADR-001: ContainerHive follows a "bring your own" philosophy for infrastructure</li>
-<li>Test behavior should be consistent regardless of environment to avoid "works on my machine" issues</li>
+<li>Test behavior should be consistent regardless of environment, so results do not depend on the machine</li>
 </ul>
-<h2 id="considered-options">Considered Options</h2>
+<h2 id="considered-options">Considered options</h2>
 <ul>
-<li>Option 1: Use Docker driver with OCI-to-Docker conversion for full test support</li>
-<li>Option 2: Use tar/filesystem driver only, accept no command test support</li>
-<li>Option 3: Dynamically choose driver based on test configuration content</li>
+<li>Option 1: use Docker driver with OCI-to-Docker conversion for full test support</li>
+<li>Option 2: use tar/filesystem driver only, accept no command test support</li>
+<li>Option 3: dynamically choose driver based on test configuration content</li>
 </ul>
-<h2 id="decision-outcome">Decision Outcome</h2>
-<p>Chosen option: "Option 1 - Use Docker driver with OCI-to-Docker conversion", because command tests are a critical
-validation capability that verifies runtime behavior beyond static file checks. The conversion from OCI tar to Docker is
-handled transparently using <code>go-containerregistry</code>, and requiring a Docker daemon is consistent with the "bring your own
+<h2 id="decision-outcome">Decision outcome</h2>
+<p>Chosen option: "Option 1 - Use Docker driver with OCI-to-Docker conversion" because command tests are a critical
+validation capability that verifies runtime behavior beyond static file checks. <code>go-containerregistry</code> handles the conversion
+from OCI tar to Docker transparently, and requiring a Docker daemon is consistent with the "bring your own
 infrastructure" philosophy established in ADR-001.</p>
 <p>The implementation:</p>
 <ol>
@@ -2244,17 +2244,17 @@ infrastructure" philosophy established in ADR-001.</p>
 <li>Runs container-structure-test with the <code>docker</code> driver against the loaded image</li>
 <li>Produces JUnit XML reports for CI integration</li>
 </ol>
-<h2 id="pros-and-cons-of-the-options">Pros and Cons of the Options</h2>
-<h3 id="option-1-use-docker-driver-with-oci-to-docker-conversion">Option 1: Use Docker driver with OCI-to-Docker conversion</h3>
+<h2 id="pros-and-cons-of-the-options">Pros and cons of the options</h2>
+<h3 id="option-1-use-docker-driver-with-oci-to-docker-conversion">Option 1: use Docker driver with OCI-to-Docker conversion</h3>
 <p>Convert OCI tar archives to Docker-compatible images using <code>go-containerregistry</code> (OCI layout parsing + <code>daemon.Write</code>),
 then run container-structure-test with the Docker driver.</p>
 <ul>
-<li>Good, because all test types are supported: command tests, file existence, file content, metadata, and license tests</li>
+<li>Good, because it supports all test types: command tests, file existence, file content, metadata, and license tests</li>
 <li>Good, because command tests verify actual runtime behavior (installed packages work, entrypoints execute correctly,
   etc.)</li>
-<li>Good, because the OCI-to-Docker conversion is handled transparently - users pass a tar file and it just works</li>
+<li>Good, because <code>go-containerregistry</code> handles the OCI-to-Docker conversion transparently - users pass a tar file and it just works</li>
 <li>Good, because <code>go-containerregistry</code> provides a clean, library-based conversion path without shelling out</li>
-<li>Good, because images are tested locally from the OCI tar without requiring a registry push</li>
+<li>Good, because tests run locally against the OCI tar without requiring a registry push</li>
 <li>Good, because it aligns with the existing "bring your own" pattern - the user provides a Docker daemon just like they
   provide a BuildKit daemon</li>
 <li>Good, because test behavior is identical across all environments</li>
@@ -2263,7 +2263,7 @@ then run container-structure-test with the Docker driver.</p>
 <li>Bad, because it introduces a dependency on <code>go-containerregistry</code> for the format conversion</li>
 <li>Bad, because in Kubernetes-based CI, a Docker daemon may require a DinD sidecar</li>
 </ul>
-<h3 id="option-2-use-tarfilesystem-driver-only">Option 2: Use tar/filesystem driver only</h3>
+<h3 id="option-2-use-tarfilesystem-driver-only">Option 2: use tar/filesystem driver only</h3>
 <p>Run container-structure-test in tar mode, inspecting image layers directly without a container runtime.</p>
 <ul>
 <li>Good, because no Docker daemon required - works anywhere</li>
@@ -2274,9 +2274,9 @@ then run container-structure-test with the Docker driver.</p>
 <li>Bad, because file existence and content tests alone provide limited confidence in image correctness</li>
 <li>Bad, because users would need a separate workflow to run command-based validation</li>
 </ul>
-<h3 id="option-3-dynamically-choose-driver-based-on-test-configuration">Option 3: Dynamically choose driver based on test configuration</h3>
+<h3 id="option-3-dynamically-choose-driver-based-on-test-configuration">Option 3: dynamically choose driver based on test configuration</h3>
 <p>Inspect the test definition file and select the Docker driver when command tests are present, fall back to the tar
-driver when only file tests are defined.</p>
+driver when the definition contains only file tests.</p>
 <ul>
 <li>Good, because no Docker daemon needed for simple file-only test suites</li>
 <li>Good, because command tests still work when Docker is available</li>
@@ -2284,7 +2284,7 @@ driver when only file tests are defined.</p>
   behavior across environments</li>
 <li>Bad, because subtle differences between drivers (e.g. file resolution, layer merging) may cause tests to pass with one
   driver but fail with the other</li>
-<li>Bad, because it creates a "works on my machine" problem - adding a command test to a config silently changes the
+<li>Bad, because results then depend on the machine - adding a command test to a config silently changes the
   driver and may break in environments without Docker</li>
 <li>Bad, because increased complexity in driver selection logic for marginal benefit</li>
 </ul>
