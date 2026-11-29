@@ -57,3 +57,41 @@ func TestCheckZstdSupportMessage(t *testing.T) {
 		}
 	}
 }
+
+func TestCheckZstdSupport_DaemonUnreachable(t *testing.T) {
+	// A daemon that does not answer must not fail the check: the later image
+	// operation reports the real problem.
+	t.Setenv("DOCKER_HOST", "tcp://127.0.0.1:1")
+
+	client, err := NewClient()
+	if err != nil {
+		t.Fatal("NewClient failed:", err)
+	}
+	defer client.Close()
+
+	if err := client.CheckZstdSupport(t.Context()); err != nil {
+		t.Errorf("CheckZstdSupport() = %v, want nil for an unreachable daemon", err)
+	}
+}
+
+func TestCheckZstdSupport_LiveDaemon(t *testing.T) {
+	if testing.Short() {
+		t.Skip("skipping in short mode")
+	}
+
+	client, err := NewClient()
+	if err != nil {
+		t.Fatal("NewClient failed:", err)
+	}
+	defer client.Close()
+
+	info, err := client.docker.Info(t.Context())
+	if err != nil {
+		t.Skip("no usable Docker daemon:", err)
+	}
+
+	err = client.CheckZstdSupport(t.Context())
+	if got := err == nil; got != zstdSupportedFromInfo(info) {
+		t.Errorf("CheckZstdSupport error presence = %v, want store detection %v", got, zstdSupportedFromInfo(info))
+	}
+}
