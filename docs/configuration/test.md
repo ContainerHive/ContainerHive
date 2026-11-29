@@ -4,7 +4,7 @@ Test definitions validate built images using [container-structure-test](https://
 
 ## File location
 
-Place a `test.yml` or `test.yml.gotpl` file alongside the Dockerfile in the image directory. The `.gotpl` extension is optional — use it when you need Go template variables (versions, build args). `ch generate` copies plain `test.yml` files as-is.
+Place a `test.yml` or `test.yml.gotpl` file alongside the Dockerfile in the image directory. The `.gotpl` extension is optional. Use it when you need Go template variables (versions, build args). `ch generate` copies plain `test.yml` files as-is.
 
 ```
 images/my-image/

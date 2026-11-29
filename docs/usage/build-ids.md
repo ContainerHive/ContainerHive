@@ -11,7 +11,7 @@ When you pass `--build-id`, all tags get a `-build.<id>` suffix:
 | `1.0.0` | `mr-42` | `1.0.0-build.mr-42` |
 | `1.0.0` | `build-1234` | `1.0.0-build.build-1234` |
 
-The `-build.` infix keeps suffixed tags unambiguous — nobody can mistake `26.06-build.22` for a patch release `26.06.22`.
+The `-build.` infix keeps suffixed tags unambiguous: nobody can mistake `26.06-build.22` for a patch release `26.06.22`.
 
 This applies to:
 
@@ -66,9 +66,9 @@ With [change detection](change-detection.md), a pipeline may skip a dependency. 
 
 Without build IDs, concurrent MR builds would overwrite each other's tags in the registry. Build IDs solve this by namespacing tags per MR:
 
-- **MR 42** pushes `1.0.0-build.mr-42` — safe to test and preview
-- **MR 43** pushes `1.0.0-build.mr-43` — doesn't conflict with MR 42
-- **Main branch** pushes `1.0.0` — the final, clean tag after merge
+- **MR 42** pushes `1.0.0-build.mr-42`, which is safe to test and preview
+- **MR 43** pushes `1.0.0-build.mr-43`, which doesn't conflict with MR 42
+- **Main branch** pushes `1.0.0`, the final, clean tag after merge
 
 ## Flag placement
 
@@ -85,7 +85,7 @@ Use the same build ID across all commands in a single pipeline run to keep tags 
 
 ## Cleanup
 
-Build-ID suffixed images accumulate in the registry on every MR/PR run — even if the MR is never merged. Set up a
+Build-ID suffixed images accumulate in the registry on every MR/PR run, even if the MR is never merged. Set up a
 retention policy to automatically clean up these snapshots after a few days. Tags containing `-build.` are safe to
 delete because production tags (for example, `1.0.0`) never carry the `-build.` infix.
 

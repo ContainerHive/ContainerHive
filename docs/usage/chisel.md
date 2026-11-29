@@ -3,7 +3,7 @@
 > [!WARNING]
 > The Chisel build backend is highly experimental, like the Nix build backend. Testing so far covers small sample images
 > only. Real projects may hit behaviors the samples do not cover. Try it, and file feedback at
-> [the issue tracker](https://github.com/ContainerHive/ContainerHive/issues) — any feedback is welcome.
+> [the issue tracker](https://github.com/ContainerHive/ContainerHive/issues). Any feedback is welcome.
 
 Images in a ContainerHive project can define their filesystem with [Chisel](https://github.com/canonical/chisel)
 instead of a Dockerfile. Chisel cuts minimal package slices from the Ubuntu archives (see
@@ -55,7 +55,7 @@ An optional `ignore` field lets chisel cut unstable or unmaintained releases, sa
 --ignore`. See the [cut command reference](https://github.com/canonical/chisel).
 
 > [!NOTE]
-> A common naming collision: Chisel itself also has a `chisel.yaml` — the release manifest inside a
+> A common naming collision: Chisel itself also has a `chisel.yaml`: the release manifest inside a
 > chisel-releases checkout. The two formats have nothing in common. ContainerHive's `chisel.yaml` is a cut specification that drives
 > the build; the release manifest lives inside the release checkout that `chisel cut` consumes.
 
@@ -63,9 +63,9 @@ An optional `ignore` field lets chisel cut unstable or unmaintained releases, sa
 
 The release supports two forms:
 
-- **A branch name** — `release: ubuntu-24.04` clones the named branch of `canonical/chisel-releases`. The build
+- **A branch name**: `release: ubuntu-24.04` clones the named branch of `canonical/chisel-releases`. The build
   tracks the branch head, like Chisel's own release fetch.
-- **A git mapping** — for pinned and custom releases:
+- **A git mapping**: for pinned and custom releases:
 
   ```yaml
   release:
@@ -84,7 +84,7 @@ The release supports two forms:
 ## Custom slice definitions
 
 An optional `slices/` folder next to the cut specification holds custom slice definitions in the
-[chisel-releases format](https://github.com/canonical/chisel-releases) — one YAML per package, with `package:`,
+[chisel-releases format](https://github.com/canonical/chisel-releases): one YAML per package, with `package:`,
 `slices:`, and the `contents` paths. The build overlays the folder on the resolved release before the cut, so the
 new packages resolve like release definitions:
 
@@ -174,10 +174,10 @@ chisel:
 
 The value takes three forms:
 
-- `__hive__/<name>:<tag>` — another image of the project. ContainerHive resolves it from the local build cache like
+- `__hive__/<name>:<tag>`: another image of the project. ContainerHive resolves it from the local build cache like
   a Dockerfile dependency; CI resolves it from the registry. The build order derives from the reference; an
   explicit `depends_on` is not required.
-- `__hive_parent__` — the variant placeholder. Only valid inside a variant: it resolves to the base tag
+- `__hive_parent__`: the variant placeholder. Only valid inside a variant: it resolves to the base tag
   `__hive__/<name>:<tag>` of the same image.
 - Any other value is a plain image reference, for example `ubuntu:22.04`. It resolves through the registry and is
   digest-pinned like the builder image.
@@ -200,12 +200,12 @@ chisel:
 ```
 
 The default is on. The cache lives inside one BuildKit daemon. A fresh daemon starts cold, and the registry or S3
-build cache does not carry it — the images themselves are what the build cache stores. The cache grows with the
+build cache does not carry it: the images themselves are what the build cache stores. The cache grows with the
 deb churn of the archive; prune the `hive-chisel-cache` mount when it grows too large.
 
 ## Static rootfs files
 
-A `rootfs/` directory next to the cut specification contributes static image content — files chisel cannot know, like
+A `rootfs/` directory next to the cut specification contributes static image content: files chisel cannot know, like
 configuration files. The build assembles the filesystem in this order:
 
 1. The parent rootfs (when you set `chisel.parent`).

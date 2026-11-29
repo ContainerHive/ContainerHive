@@ -27,7 +27,7 @@ versions:
   nodejs: "24"        # renovate: datasource=node depName=node versioning=node
 ```
 
-Annotations work at all three version levels — image, tag, and variant:
+Annotations work at all three version levels (image, tag, and variant):
 
 ```yaml
 versions:
@@ -49,9 +49,9 @@ variants:
 
 | Field | Required | Description |
 |:------|:---------|:------------|
-| `datasource=` | yes | Renovate datasource — for example, `pypi`, `docker`, `github-releases`, `go`, `node` |
+| `datasource=` | yes | Renovate datasource, for example `pypi`, `docker`, `github-releases`, `go`, `node` |
 | `depName=` | yes | Package or image name as the datasource knows it |
-| `versioning=` | no | Versioning scheme (default: `semver`) — for example, `pep440`, `docker`, `node` |
+| `versioning=` | no | Versioning scheme (default: `semver`), for example `pep440`, `docker`, `node` |
 | `registryUrl=` | no | Custom registry URL for private registries |
 
 ## Examples by datasource

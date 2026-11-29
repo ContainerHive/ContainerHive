@@ -1,6 +1,6 @@
 # Contributing
 
-ContainerHive welcomes contributions — bug reports, discussions, fixes, and new features. The
+ContainerHive welcomes contributions: bug reports, discussions, fixes, and new features. The
 [contribution guidelines](https://github.com/ContainerHive/ContainerHive/blob/main/CONTRIBUTING.md) in the repository
 describe the pull request flow, required quality standards, and the AI-generated contributions policy.
 

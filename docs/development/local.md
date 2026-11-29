@@ -82,4 +82,4 @@ When Vale flags a correct project term, add it to `.vale/styles/config/vocabular
 
 ## AI usage
 
-This project uses AI tooling (Claude Code and Mistral AI models) to assist with development. All AI-generated or AI-assisted changes are **human-reviewed** and applied responsibly — this is not AI slop. Contributors must uphold the same standard. AI tools are welcome, but the person submitting a change must understand, review, and own it.
+This project uses AI tooling (Claude Code and Mistral AI models) to assist with development. All AI-generated or AI-assisted changes are **human-reviewed** and applied responsibly. This is not AI slop. Contributors must uphold the same standard. AI tools are welcome, but the person submitting a change must understand, review, and own it.

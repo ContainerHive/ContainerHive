@@ -18,19 +18,19 @@ assistants.
 
 ContainerHive's MCP server enables AI assistants to interact with your container project. When configured, AI can:
 
-- **List and inspect images** — Query all configured images, their variants, tags, and versions
-- **Get dependencies** — Understand build order by retrieving forward/reverse dependencies
-- **Add new images** — Create new image directories with starter Dockerfiles and configuration
-- **Add variants** — Extend existing images with new variants (for example, `-slim`, `-alpine`)
-- **Query schemas** — Retrieve JSON schemas for validation and autocomplete
-- **Search documentation** — Find relevant docs within your project context
+- **List and inspect images**: query all configured images, their variants, tags, and versions
+- **Get dependencies**: understand build order by retrieving forward/reverse dependencies
+- **Add new images**: create new image directories with starter Dockerfiles and configuration
+- **Add variants**: extend existing images with new variants (for example, `-slim`, `-alpine`)
+- **Query schemas**: retrieve JSON schemas for validation and autocomplete
+- **Search documentation**: find relevant docs within your project context
 
 ### Typical workflow
 
 1. **Configure the MCP server** in your AI client's settings (see MCP client configuration below)
-2. **Ask the AI to inspect your project** — for example, "Which images does this project define?"
-3. **Request builds or modifications** — for example, "Build the `api` image for linux/amd64"
-4. **Iterate on changes** — The AI can add new images or variants based on your requirements
+2. **Ask the AI to inspect your project**: for example, "Which images does this project define?"
+3. **Request builds or modifications**: for example, "Build the `api` image for linux/amd64"
+4. **Iterate on changes**: the AI can add new images or variants based on your requirements
 
 The MCP server acts as a bridge between the AI's natural language and your container infrastructure.
 

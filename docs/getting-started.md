@@ -128,9 +128,9 @@ Something not working? See [Troubleshooting](./troubleshooting.md). [Concepts](.
 
 ## Next steps
 
-- [Write your Dockerfiles](./usage/dockerfiles.md) — versions, secrets, and inter-image dependencies
-- [Define your images](./configuration/image.md) — tags, variants, secrets, and dependencies
-- [Use the command-line tool](./usage/cli.md) — full command reference
-- [Test your containers](./usage/testing.md) — run and filter tests
-- [Generate CI pipelines](./usage/ci-integration.md) — GitLab CI and GitHub Actions
-- [How dependency resolution works](./how-it-works/dependency-resolution.md) — build ordering
+- [Write your Dockerfiles](./usage/dockerfiles.md): versions, secrets, and inter-image dependencies
+- [Define your images](./configuration/image.md): tags, variants, secrets, and dependencies
+- [Use the command-line tool](./usage/cli.md): full command reference
+- [Test your containers](./usage/testing.md): run and filter tests
+- [Generate CI pipelines](./usage/ci-integration.md): GitLab CI and GitHub Actions
+- [How dependency resolution works](./how-it-works/dependency-resolution.md): build ordering

@@ -9,7 +9,7 @@ ticket: "268"
 
 ## Context and problem statement
 
-`ch build` and `ch finalize` push images to the configured registry unconditionally on every pipeline run — including
+`ch build` and `ch finalize` push images to the configured registry unconditionally on every pipeline run, including
 merge request (MR) and pull request (PR) pipelines. In projects with high MR churn (for example, automated dependency-update
 bots), this permanently pushes tagged, semver-aliased images into the production registry via `ch finalize`, plus
 untagged per-platform intermediates via `ch build`. The result is thousands of orphaned, superseded images with no
@@ -26,7 +26,7 @@ handle cleanup?
 * Tag namespacing via `--build-id` already isolates MR tags from production tags (`-build.<id>` suffix)
 * Retention policies are available across all major container registries and operate at the registry level,
   independent of the build tool
-* Users already configure registry access — adding retention policies is a natural extension of that configuration
+* Users already configure registry access, so adding retention policies is a natural extension of that configuration
 
 ## Considered options
 
@@ -37,9 +37,9 @@ handle cleanup?
 
 ## Decision outcome
 
-Chosen option: "Option 4 — document retention policies" because it addresses the root cause (accumulated images)
+Chosen option: "Option 4: document retention policies" because it addresses the root cause (accumulated images)
 without breaking the existing test/finalize pipeline, applies uniformly across all registries and CI providers,
-and shifts lifecycle management to where it naturally belongs — the registry itself.
+and shifts lifecycle management to where it naturally belongs: the registry itself.
 
 The `--build-id` suffix convention (`-build.<id>`) already isolates MR images from production tags, making them
 ideal targets for age-based or pattern-based retention rules.
@@ -50,9 +50,9 @@ ideal targets for age-based or pattern-based retention rules.
 
 A `ch` flag to suppress pushing during build and finalize.
 
-* Good, because simple UX — single flag
+* Good, because simple UX: a single flag
 * Good, because zero registry-level configuration needed
-* Bad, because `ch test` cannot pull intermediates that were not pushed — breaks the standard MR pipeline
+* Bad, because `ch test` cannot pull intermediates that were not pushed, which breaks the standard MR pipeline
 * Bad, because `ch finalize` needs platform images in the registry to assemble manifests
 * Bad, because users must manually orchestrate partial builds to avoid pushing, losing the full pipeline validation
 
@@ -62,7 +62,7 @@ A config field that gates pushing to specific CI branches.
 
 * Good, because declarative and version-controlled
 * Good, because works across all CI providers via environment variable detection
-* Bad, because same fundamental issue — `ch test`/`finalize` still need pushed intermediates
+* Bad, because same fundamental issue: `ch test`/`finalize` still need pushed intermediates
 * Bad, because introduces branch-awareness into ContainerHive's core, coupling it to CI semantics
 * Bad, because per-branch behavior is hard to test and document
 
@@ -70,7 +70,7 @@ A config field that gates pushing to specific CI branches.
 
 A template option that adds branch conditions to the generated CI pipeline's finalize job.
 
-* Good, because scoped to CI pipeline generation — no core changes
+* Good, because scoped to CI pipeline generation, with no core changes
 * Good, because preserves full MR pipeline validation (build + test still run)
 * Bad, because only gates the finalize step, not the per-platform intermediate pushes from `ch build`
 * Bad, because it adds provider-specific condition logic to templates that someone must maintain per CI provider
@@ -78,13 +78,13 @@ A template option that adds branch conditions to the generated CI pipeline's fin
 
 ### Option 4: document retention policies
 
-* Good, because works with the existing push behavior — no pipeline breakage
+* Good, because works with the existing push behavior, with no pipeline breakage
 * Good, because addresses both snapshot images and cache accumulation
-* Good, because registry-native — lifecycle management belongs in the registry, not the build tool
+* Good, because registry-native: lifecycle management belongs in the registry, not the build tool
 * Good, because applies uniformly across all registries and CI providers
-* Good, because no code changes — docs-only, ships immediately
+* Good, because no code changes: docs-only, ships immediately
 * Bad, because requires user action to set up retention policies (not automatic out of the box)
-* Bad, because registry-specific configuration varies — requires documentation per provider
+* Bad, because registry-specific configuration varies, which requires documentation per provider
 
 ## Links
 

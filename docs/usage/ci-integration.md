@@ -35,7 +35,7 @@ ch template ci --provider github --output .github/workflows/build.yml
 
 | Flag             | Description                                                  |
 |:-----------------|:-------------------------------------------------------------|
-| `--provider`     | CI provider (`gitlab` or `github`) — required                |
+| `--provider`     | CI provider (`gitlab` or `github`), required                |
 | `--output`       | Output path (default: stdout)                                |
 | `--template-dir` | Custom template directory to override built-in templates     |
 | `--artifacts`    | Upload/download build artifacts between jobs                 |
@@ -70,7 +70,7 @@ ch template custom --template image.gotpl --output 'foo/{{ .Image.Name }}.yml'
 ```
 
 When the output path references `.Image`, `ch` renders the template once per image and writes one file per
-image — `.Image` refers to the current image in both the output path and the template content. Without
+image. `.Image` refers to the current image in both the output path and the template content. Without
 `.Image`, a single render writes a single file (and `.Image` is not available in the content). `ch` creates missing parent
 directories in the output path automatically.
 
@@ -88,10 +88,10 @@ Custom templates receive a `CIContext` with the following fields:
 | `TemplateOptions` | map    | Merged template options (defaults + `hive.yml`), same values the `option(key)` function returns     |
 | `HasTagRanges`    | bool   | Whether any image defines `tag_ranges`                                                             |
 | `TagRangeUnits`   | int    | Total version-cache tag units across all images (0 unless `HasTagRanges` is true)                   |
-| `Command`         | string | The `ch template ci` command line — only set by `template ci`, empty in custom templates            |
-| `Version`         | string | `ch` version used in CI templates — only set by `template ci`                                       |
-| `ImageName`       | string | Container image name for `ch` — only set by `template ci`                                           |
-| `ProjectPath`     | string | `--project` value when it is not `.` — only set by `template ci`                                    |
+| `Command`         | string | The `ch template ci` command line. Only set by `template ci`, empty in custom templates            |
+| `Version`         | string | `ch` version used in CI templates. Only set by `template ci`                                       |
+| `ImageName`       | string | Container image name for `ch`. Only set by `template ci`                                           |
+| `ProjectPath`     | string | `--project` value when it is not `.`. Only set by `template ci`                                    |
 
 Each image in `Images` provides:
 
@@ -104,7 +104,7 @@ Each image in `Images` provides:
 | `Depth`        | int    | Dependency depth (0 = no dependencies)                         |
 | `Platforms`    | list   | Target platforms: union of the base tag and variant platforms. Plain `linux` platforms shorten to the architecture (`amd64`), others keep their full value (`linux/arm/v7`); use `platform_id` for identifiers |
 | `ReadmePath`   | string | Path to the image's `README.md`, empty if it has none. Load the content with `read_file` |
-| `ShardUnits`   | int    | Number of shard units (base + variant tags) — the useful max   |
+| `ShardUnits`   | int    | Number of shard units (base + variant tags), the useful max   |
 | `BuildShards`  | int    | Effective parallel for build jobs (min(ci_build_shards, ShardUnits)) |
 | `TestShards`   | int    | Effective parallel for test jobs (min(ci_test_shards, ShardUnits))  |
 
@@ -120,14 +120,14 @@ Each image in `Images` provides:
 | `Config.Cache.Bucket`      | string | S3 bucket name                                                     |
 | `Config.Cache.Region`      | string | S3 region                                                          |
 | `Config.Cache.AccessKeyId` | string | S3 access key ID                                                   |
-| `Config.Cache.SecretAccessKey` | string | S3 secret access key — available, but avoid rendering it into committed files |
+| `Config.Cache.SecretAccessKey` | string | S3 secret access key. Available, but avoid rendering it into committed files |
 | `Config.Cache.UsePathStyle` | bool  | Use path-style S3 URLs                                             |
 | `Config.Cache.Ref`         | string | Registry cache ref (for example, `registry:5000/cache`)                    |
 | `Config.Cache.Insecure`    | bool   | Allow insecure registry connections                                |
 
 !!! note
 
-    `Config.Registry` and `Config.Cache` are pointers and render as `<no value>` when unset — guard with
+    `Config.Registry` and `Config.Cache` are pointers and render as `<no value>` when unset. Guard with
     `{{ with .Config.Cache }}...{{ end }}`. `Registry.DockerMediaTypes` is a tri-state: unset means auto-detect.
 
 The context also provides helper methods, callable like functions:
@@ -149,7 +149,7 @@ Templates have access to [Sprig](http://masterminds.github.io/sprig/) functions 
 | `platform_id(platform)`   | Turns a platform into a value safe for job IDs and artifact names: `amd64` stays `amd64`, `linux/arm/v7` becomes `linux-arm-v7` |
 | `platform_dir(platform)`  | Returns the `dist/` directory name of a platform, for example, `linux-amd64` for `amd64` |
 | `platform_arch(platform)` | Returns the architecture of a platform, for example, `arm64` for `linux/arm64/v8` |
-| `read_file(path)`         | Returns the content of a file, or an empty string for an empty path — for example, `{{ .Image.ReadmePath \| read_file }}`. Fails if the file does not exist |
+| `read_file(path)`         | Returns the content of a file, or an empty string for an empty path, for example `{{ .Image.ReadmePath \| read_file }}`. Fails if the file does not exist |
 
 ### Example custom template
 
@@ -203,8 +203,8 @@ This processes `hive.yml` and all `image.yml` definitions, renders Dockerfiles a
 By default, the generated CI pipeline includes a `report` job that runs after all build jobs complete. This job
 generates:
 
-- `dist/report.html` — Interactive HTML report with image details, tags, platforms, and SBOM data
-- `dist/report.json` — Machine-readable JSON report
+- `dist/report.html`: interactive HTML report with image details, tags, platforms, and SBOM data
+- `dist/report.json`: machine-readable JSON report
 
 ### GitHub Pages
 
@@ -240,7 +240,7 @@ ch lint --format github-actions
 ```
 
 Lint failures still cause the job to fail and gate subsequent build jobs. Without the `--format` flag, findings only
-appear in the workflow log — using `--format github-actions` makes them visible on the changed lines in the PR.
+appear in the workflow log. Using `--format github-actions` makes them visible on the changed lines in the PR.
 
 ### Disabling linting
 
@@ -255,7 +255,7 @@ template_options:
 
 Syft attaches CPEs to every component by default, which is a meaningful contributor to SBOM size on images with
 many packages. Set `ci_sbom_generate_cpes` to `false` to pass `--no-cpe` to `ch sbom` in the generated GitLab CI
-pipeline, trading CPE-based vulnerability matching for a smaller artifact — useful if you're running into GitLab's
+pipeline, trading CPE-based vulnerability matching for a smaller artifact. This helps if you're running into GitLab's
 SBOM artifact size limits:
 
 ```yaml
@@ -361,7 +361,7 @@ template_options:
 ## Registry retention
 
 Every generated pipeline pushes per-platform intermediate images into the registry, and with `--build-id` also snapshot
-manifests and aliases. These accumulate over time — even for MRs that are never merged. Since `ch test` and
+manifests and aliases. These accumulate over time, even for MRs that are never merged. Since `ch test` and
 `ch finalize` need to pull these images, skipping pushes is not an option. Instead, configure a registry-level
 retention policy to automatically clean up snapshot images after a few days.
 

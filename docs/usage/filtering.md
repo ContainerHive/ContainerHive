@@ -17,10 +17,10 @@ ch <command> [image[:tag] ...]
 
 ## Commands that support filtering
 
-- `ch build` — build only matching images
-- `ch test` — test only matching images
-- `ch sbom` — generate SBOMs for matching images
-- `ch finalize` — create manifests for matching images
+- `ch build`: build only matching images
+- `ch test`: test only matching images
+- `ch sbom`: generate SBOMs for matching images
+- `ch finalize`: create manifests for matching images
 
 ## Examples
 
@@ -59,10 +59,10 @@ ch build dotnet:8.0-node
 ## Matching rules
 
 - Without filters, `ch` processes all images and tags.
-- Image name matching is exact — no wildcards or glob patterns.
-- Tag matching is exact — no wildcards or glob patterns.
+- Image name matching is exact: no wildcards or glob patterns.
+- Tag matching is exact: no wildcards or glob patterns.
 - Specifying only an image name matches all tags of that image.
-- `ch` combines multiple filters with OR logic — an image:tag matches if it matches any filter.
+- `ch` combines multiple filters with OR logic: an image:tag matches if it matches any filter.
 
 ## Sharding
 

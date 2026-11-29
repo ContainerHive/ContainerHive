@@ -3,7 +3,7 @@
 > [!WARNING]
 > The Nix build backend is highly experimental. Testing so far covers small sample images only. Real projects may hit
 > behaviors the samples do not cover. Try it, and file feedback at
-> [the issue tracker](https://github.com/ContainerHive/ContainerHive/issues) — any feedback is welcome.
+> [the issue tracker](https://github.com/ContainerHive/ContainerHive/issues). Any feedback is welcome.
 
 Images in a ContainerHive project can define their filesystem with a Nix flake instead of a Dockerfile. ContainerHive
 resolves the project, builds the flake through BuildKit, and pushes, tests, and documents the result like any other
@@ -159,10 +159,10 @@ nix:
 
 The value takes two forms:
 
-- `__hive__/<name>:<tag>` — another image of the project. ContainerHive resolves it from the local build cache like a
+- `__hive__/<name>:<tag>`: another image of the project. ContainerHive resolves it from the local build cache like a
   Dockerfile dependency; CI resolves it from the registry. The build order derives from the reference; an explicit
   `depends_on` is not required.
-- `__hive_parent__` — the variant placeholder. Only valid inside a variant: it resolves to the base tag `__hive__/<name>:<tag>`
+- `__hive_parent__`: the variant placeholder. Only valid inside a variant: it resolves to the base tag `__hive__/<name>:<tag>`
   of the same image, so a variant of a flake image builds from that tag without more config.
 - Any other value is a plain image reference, for example `ubuntu:22.04`. It resolves through the registry and is
   digest-pinned like the builder image.

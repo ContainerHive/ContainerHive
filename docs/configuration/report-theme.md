@@ -4,7 +4,7 @@ Set [`report.styleSheet`](hive.md#report) in `hive.yml` to a CSS file. [`ch repo
 
 The report uses CSS custom properties for theming. Override any of these in your custom style sheet to restyle the report. Each variable belongs to the `[data-theme="light"]` or `[data-theme="dark"]` scope.
 
-=== "☀️ Light — The Precision Architect"
+=== "☀️ Light (The Precision Architect)"
 
     ```css
     [data-theme="light"], :root {
@@ -61,7 +61,7 @@ The report uses CSS custom properties for theming. Override any of these in your
     | `--highlight-bg` | `#fef08a` | Search highlight background |
     | `--highlight-color` | `var(--on-surface)` | Search highlight text |
 
-=== "🌙 Dark — The Observability Monolith"
+=== "🌙 Dark (The Observability Monolith)"
 
     ```css
     [data-theme="dark"] {

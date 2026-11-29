@@ -5,7 +5,7 @@ Home
 ![Logo](./images/logo_with_text_line.png){ width="512" }
 </figure>
 
-Swarm it. Build it. Run it. — Managing container base and library images has never been easier.
+Swarm it. Build it. Run it. Managing container base and library images has never been easier.
 
 ContainerHive turns a directory of Dockerfiles into a dependency-aware build: it works out the build order, builds with BuildKit, runs your tests, generates SBOMs, and writes the CI pipeline.
 
@@ -55,7 +55,7 @@ ch generate && ch build && ch test
 - **Smart caching**: optimized caching via S3 or registry backends, no manual tuning required.
 - **SBOM generation**: generate CycloneDX SBOMs for all built images using Syft.
 - **CI pipeline generation**: generate GitLab CI and GitHub Actions pipelines from your project definition.
-- **Bring your own BuildKit**: connect to any BuildKit instance — local daemon, shared cluster service, or sidecar in a hardened Kubernetes environment.
+- **Bring your own BuildKit**: connect to any BuildKit instance: a local daemon, a shared cluster service, or a sidecar in a hardened Kubernetes environment.
 
 ## Requirements
 
