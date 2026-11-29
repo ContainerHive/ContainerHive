@@ -833,10 +833,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#plain-dockerfiles-vs-templates" class="md-nav__link">
+  <a href="#plain-dockerfiles-versus-templates" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Plain Dockerfiles vs templates
+        Plain Dockerfiles versus templates
       
     </span>
   </a>
@@ -2292,10 +2292,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#plain-dockerfiles-vs-templates" class="md-nav__link">
+  <a href="#plain-dockerfiles-versus-templates" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Plain Dockerfiles vs templates
+        Plain Dockerfiles versus templates
       
     </span>
   </a>
@@ -2500,10 +2500,10 @@
 
 <h1 id="write-your-dockerfiles">Write your Dockerfiles</h1>
 <p>ContainerHive renders Dockerfiles as part of <code>ch generate</code>. This page covers how versions, build arguments, secrets, and inter-image dependencies work in your Dockerfiles.</p>
-<h2 id="plain-dockerfiles-vs-templates">Plain Dockerfiles vs templates</h2>
+<h2 id="plain-dockerfiles-versus-templates">Plain Dockerfiles versus templates</h2>
 <p>ContainerHive supports both plain Dockerfiles and Go template Dockerfiles:</p>
 <ul>
-<li><strong><code>Dockerfile</code></strong> — copied as-is. Versions and build args are passed as Docker <code>ARG</code>s.</li>
+<li><strong><code>Dockerfile</code></strong> — copied as-is. <code>ch</code> passes versions and build args as Docker <code>ARG</code>s.</li>
 <li><strong><code>Dockerfile.gotpl</code></strong> — rendered as a Go template before building. Has access to template variables and functions in addition to Docker <code>ARG</code>s.</li>
 </ul>
 <p>The <code>.gotpl</code> extension is optional. Use it only when you need Go template features like <code>resolve_base</code> or conditional logic. For most cases, plain Dockerfiles with <code>ARG</code> are sufficient.</p>
@@ -2512,7 +2512,7 @@
 <p>The same applies to test files: <code>test.yml</code> is copied as-is, <code>test.yml.gotpl</code> is rendered as a template.</p>
 </div>
 <h2 id="using-versions">Using versions</h2>
-<p>Versions defined in <code>image.yml</code> are automatically converted to Docker build arguments with an uppercase <code>_VERSION</code> suffix. Hyphens in the key name are replaced with underscores.</p>
+<p>ContainerHive automatically converts versions defined in <code>image.yml</code> to Docker build arguments with an uppercase <code>_VERSION</code> suffix, and replaces hyphens in the key name with underscores.</p>
 <p>Given this <code>image.yml</code>:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">versions</span><span class="p">:</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">dotnet-sdk-channel</span><span class="p">:</span><span class="w"> </span><span class="s">"8.0"</span>
@@ -2535,7 +2535,7 @@
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">      </span><span class="nt">app</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0.0</span><span class="w">   </span><span class="c1"># overrides "latest" for this tag</span>
 </span></code></pre></div>
 <h2 id="using-build-arguments">Using build arguments</h2>
-<p>Build arguments from <code>image.yml</code> are passed directly to Docker without any name transformation:</p>
+<p>ContainerHive passes build arguments from <code>image.yml</code> directly to Docker without any name transformation:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">build_args</span><span class="p">:</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">foo</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bar</span>
 </span></code></pre></div>
@@ -2543,7 +2543,7 @@
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">RUN</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">foo</span><span class="si">}</span><span class="s2">"</span>
 </span></code></pre></div>
 <h2 id="using-secrets">Using secrets</h2>
-<p>Secrets defined in <code>image.yml</code> are mounted via BuildKit's secret mount mechanism:</p>
+<p>BuildKit's secret mount mechanism mounts the secrets defined in <code>image.yml</code>:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">secrets</span><span class="p">:</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nt">my_credentials</span><span class="p">:</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">env</span><span class="w">       </span><span class="c1"># read from environment variable</span>
@@ -2581,7 +2581,7 @@
 <div class="language-dockerfile highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">FROM</span><span class="w"> </span><span class="s">__hive__/ubuntu:22.04</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">RUN</span><span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>curl
 </span></code></pre></div>
-<p>ContainerHive resolves these references to local OCI layout contexts during the build, so inter-image dependencies don't need to be pushed to an external registry.</p>
+<p>ContainerHive resolves these references to local OCI layout contexts during the build, so you don't need to push inter-image dependencies to an external registry.</p>
 <h3 id="variant-parent-references">Variant parent references</h3>
 <p>Variants that build on top of their base image can use <code>__hive_parent__</code>:</p>
 <div class="language-dockerfile highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">FROM</span><span class="w"> </span><span class="s">__hive_parent__</span>
