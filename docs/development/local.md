@@ -67,8 +67,8 @@ properdocs serve
 
 ## Lint documentation prose
 
-[Vale](https://vale.sh/) checks the prose in `docs/` against the Microsoft style guide, with the project's own
-choices in `.vale.ini`. [Install Vale](https://vale.sh/docs/install), download the style package once, then lint:
+[Vale](https://vale.sh/) checks the prose in `docs/` against the Google developer documentation style guide, with the
+project's own choices in `.vale.ini`: active voice, sentence-case headings, and "specification" rather than "spec". [Install Vale](https://vale.sh/docs/install), download the style package once, then lint:
 
 ```sh
 vale sync
