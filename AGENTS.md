@@ -44,7 +44,7 @@ Documentation is part of the change, not a follow-up. In the same PR:
 
 ### Writing style
 
-[Vale](https://vale.sh/) defines the prose style in `docs/`, not taste. `.vale.ini` is the source of truth.
+[Vale](https://vale.sh/) defines the prose style in `docs/`, `README.md` and `CONTRIBUTING.md`, not taste. `.vale.ini` is the source of truth.
 
 - **Style:** the Google developer documentation style, plus the project's own choices in `.vale.ini`:
   - Active voice. Name who acts: `ch renders the template`, not `the template is rendered`.
@@ -57,7 +57,7 @@ Documentation is part of the change, not a follow-up. In the same PR:
   - Passive voice, em dashes, Latin abbreviations and long sentences are errors and fail the check.
   - Avoid contractions; write `does not`.
   - Lowercase after a colon in running text and in `**Returns:**`-style labels.
-- **Check before pushing:** run `vale sync` once, then `vale docs` (or `vale <file>` for the pages you changed). New or
+- **Check before pushing:** run `vale sync` once, then `vale docs README.md CONTRIBUTING.md` (or `vale <file>` for the pages you changed). New or
   changed lines must have no errors or warnings. Suggestions are advisory.
 - **Fix the prose, not the config.** Never turn off a rule, lower its level, or raise `MinAlertLevel` to get a clean run.
   Changing a style choice is a separate change with its reason as a comment in `.vale.ini`.

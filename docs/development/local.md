@@ -67,15 +67,15 @@ properdocs serve
 
 ## Lint documentation prose
 
-[Vale](https://vale.sh/) checks the prose in `docs/` against the Google developer documentation style guide, with the
+[Vale](https://vale.sh/) checks the prose in `docs/`, `README.md` and `CONTRIBUTING.md` against the Google developer documentation style guide, with the
 project's own choices in `.vale.ini`: active voice, sentence-case headings, and `specification` rather than `spec`. [Install Vale](https://vale.sh/docs/install), download the style package once, then lint:
 
 ```sh
 vale sync
-vale docs
+vale docs README.md CONTRIBUTING.md
 ```
 
-Pull requests that change `docs/` get Vale alerts on the lines they add. The check is advisory and does not fail the
+Pull requests that change these files get Vale alerts on the lines they add. The check is advisory and does not fail the
 build. The pre-commit hook stops a commit only on error-level alerts.
 
 When Vale flags a correct project term, add it to `.vale/styles/config/vocabularies/ContainerHive/accept.txt`.
