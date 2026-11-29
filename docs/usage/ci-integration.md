@@ -26,7 +26,7 @@ ch template ci --provider github --output .github/workflows/build.yml
 3. For each image, the pipeline includes jobs for building (per-platform), creating multi-arch manifests, and running
    tests.
 4. If an image has a `latest_alias` configured, the highest semantic version tag is automatically retagged as the
-   specified alias (e.g., `latest`, `stable`).
+   specified alias (for example, `latest`, `stable`).
 5. The generated pipeline references the ContainerHive container image to run all commands.
 6. Before builds, hadolint lints the Dockerfiles (enabled by default). Lint failures gate the build stage.
 7. After successful builds, the pipeline generates an HTML and JSON report and publishes it to GitHub Pages or GitLab Pages.
@@ -114,7 +114,7 @@ Each image in `Images` provides:
 |:---------------------------|:-------|:-------------------------------------------------------------------|
 | `Config.Registry.Address`  | string | Container registry address                                         |
 | `Config.Registry.DockerMediaTypes` | bool | Force Docker-scheme media types (`null` = auto-detect)      |
-| `Config.RegistryHost()`    | string | Registry hostname without path (e.g. `docker.io/timoreymann` → `docker.io`) |
+| `Config.RegistryHost()`    | string | Registry hostname without path (for example, `docker.io/timoreymann` → `docker.io`) |
 | `Config.Cache.Type`        | string | Cache backend: `s3` or `registry`                                  |
 | `Config.Cache.Endpoint`    | string | S3 endpoint URL                                                    |
 | `Config.Cache.Bucket`      | string | S3 bucket name                                                     |
@@ -122,7 +122,7 @@ Each image in `Images` provides:
 | `Config.Cache.AccessKeyId` | string | S3 access key ID                                                   |
 | `Config.Cache.SecretAccessKey` | string | S3 secret access key — available, but avoid rendering it into committed files |
 | `Config.Cache.UsePathStyle` | bool  | Use path-style S3 URLs                                             |
-| `Config.Cache.Ref`         | string | Registry cache ref (e.g. `registry:5000/cache`)                    |
+| `Config.Cache.Ref`         | string | Registry cache ref (for example, `registry:5000/cache`)                    |
 | `Config.Cache.Insecure`    | bool   | Allow insecure registry connections                                |
 
 !!! note
@@ -147,9 +147,9 @@ Templates have access to [Sprig](http://masterminds.github.io/sprig/) functions 
 | `resolve_base(name, tag)` | Produces an internal image reference (`__hive__/name:tag`) for inter-image dependencies |
 | `option(key)`             | Returns the value of a template option from `hive.yml`, or empty string if not set      |
 | `platform_id(platform)`   | Turns a platform into a value safe for job IDs and artifact names: `amd64` stays `amd64`, `linux/arm/v7` becomes `linux-arm-v7` |
-| `platform_dir(platform)`  | Returns the `dist/` directory name of a platform, e.g. `linux-amd64` for `amd64` |
-| `platform_arch(platform)` | Returns the architecture of a platform, e.g. `arm64` for `linux/arm64/v8` |
-| `read_file(path)`         | Returns the content of a file, or an empty string for an empty path — e.g. `{{ .Image.ReadmePath \| read_file }}`. Fails if the file does not exist |
+| `platform_dir(platform)`  | Returns the `dist/` directory name of a platform, for example, `linux-amd64` for `amd64` |
+| `platform_arch(platform)` | Returns the architecture of a platform, for example, `arm64` for `linux/arm64/v8` |
+| `read_file(path)`         | Returns the content of a file, or an empty string for an empty path — for example, `{{ .Image.ReadmePath \| read_file }}`. Fails if the file does not exist |
 
 ### Example custom template
 

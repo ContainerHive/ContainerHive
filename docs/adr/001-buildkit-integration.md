@@ -25,7 +25,7 @@ user to provide a running BuildKit instance?
 
 * Option 1: embed BuildKit daemon and run directly on the host
 * Option 2: embed daemon for Linux (CI), fall back to Docker for local
-* Option 3: "Bring your own" - connect to a user-provided BuildKit daemon via endpoint (e.g. `BUILDKIT_HOST`)
+* Option 3: "Bring your own" - connect to a user-provided BuildKit daemon via endpoint (for example, `BUILDKIT_HOST`)
 * Option 4: embed `buildctl` and run as subprocess
 * Option 5: require users to install `buildctl` locally
 

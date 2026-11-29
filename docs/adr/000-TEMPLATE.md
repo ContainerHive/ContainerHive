@@ -9,12 +9,12 @@ ticket: id
 
 ## Context and problem statement
 
-[Describe the context and problem statement, e.g., in free form using two to three sentences. You may want to articulate the problem in form of a question.]
+[Describe the context and problem statement, for example, in free form using two to three sentences. You may want to articulate the problem in form of a question.]
 
 ## Decision drivers <!-- optional -->
 
-* [driver 1, e.g., a force, facing concern, …]
-* [driver 2, e.g., a force, facing concern, …]
+* [driver 1, for example, a force, facing concern, …]
+* [driver 2, for example, a force, facing concern, …]
 * … <!-- numbers of drivers can vary -->
 
 ## Considered options
@@ -26,7 +26,7 @@ ticket: id
 
 ## Decision outcome
 
-Chosen option: "[Option 1]" because [justification. e.g., only option, which meets k.o. criterion decision driver | which resolves force [force] | … | comes out best (see below)].
+Chosen option: "[Option 1]" because [justification. for example, only option, which meets k.o. criterion decision driver | which resolves force [force] | … | comes out best (see below)].
 
 ## Pros and cons of the options <!-- optional -->
 

@@ -115,11 +115,11 @@ patch of each minor — each with its own `NODEJS_VERSION`, `NPM_VERSION` and
 | `url` | string | HTTP(S) URL returning JSON (`type: json`). |
 | `transform` | string | JSONata expression mapping the document to a list of `{version, ...extras}` objects (`type: json`). ContainerHive uses the JSONata **1.5.4** subset — an expression copied from a newer JSONata Exerciser may not compile. |
 | `headers` | map | Extra request headers for `type: json`. Values support `$VAR` / `${VAR}` environment expansion, so you never have to inline a token. |
-| `image` | string | Repository whose tags `ch` lists, e.g. `library/node` or `ghcr.io/owner/image` (`type: registry`, `dockerhub`). Uses the same registry credentials as `ch login`. |
+| `image` | string | Repository whose tags `ch` lists, for example, `library/node` or `ghcr.io/owner/image` (`type: registry`, `dockerhub`). Uses the same registry credentials as `ch login`. |
 | `repo` | string | GitHub repository as `owner/name` (`type: github`). |
 | `kind` | string | What to list for `type: github`: `releases` (default, drafts excluded) or `tags`. |
 | `token_env` | string | Name of the environment variable holding an auth token. Never put the token itself here. Falls back to `GITHUB_TOKEN` / `GH_TOKEN` for `type: github`. Anonymous GitHub API access is rate-limited to 60 requests/hour. |
-| `ttl` | string | Cache TTL override for this source, as a Go duration (e.g. `6h`). |
+| `ttl` | string | Cache TTL override for this source, as a Go duration (for example, `6h`). |
 
 #### `select`
 
@@ -178,7 +178,7 @@ defaulting to `1`). Explicit `select` or `filter` on the range override the gene
 - Two different `tag_ranges` producing the same tag name is a **hard error**: there's no
   defensible winner.
 - Within one range, if the `tag_name` template is coarser than the `select` granularity
-  (e.g. `"{{.major}}.{{.minor}}"` with `patch: { last: 2 }`), the **highest version wins**
+  (for example, `"{{.major}}.{{.minor}}"` with `patch: { last: 2 }`), the **highest version wins**
   the collision by design — the template is what sets the granularity.
 - A generated tag colliding with another tag's variant-suffixed form (`tag +
   variant.tag_suffix`) is a hard error.
@@ -212,7 +212,7 @@ Secrets made available during the build.
 
 ### `variants`
 
-Variants allow building multiple flavors of the same image (e.g. slim, debug).
+Variants allow building multiple flavors of the same image (for example, slim, debug).
 
 | Field | Type | Description |
 |:------|:-----|:------------|
@@ -258,11 +258,11 @@ Standard auto-derived OCI keys (`title`, `version`, `created`, etc.) always win 
 
 ### `latest_alias`
 
-Configure an alias pointing to the highest semantic version tag. This allows you to automatically retag the highest semantic version as a configurable alias (e.g., `latest`, `stable`).
+Configure an alias pointing to the highest semantic version tag. This allows you to automatically retag the highest semantic version as a configurable alias (for example, `latest`, `stable`).
 
 | Field | Type | Description |
 |:------|:-----|:------------|
-| `tag` | string | Required. The alias tag name (e.g., `latest`, `stable`) |
+| `tag` | string | Required. The alias tag name (for example, `latest`, `stable`) |
 | `on_missing` | string | Optional. Behavior when `ch` finds no semantic tags: `error` (default), `warning`, or `silent` |
 
 **Example:**
@@ -294,4 +294,4 @@ images/<image-name>/
     └── rootfs/
 ```
 
-The `.gotpl` extension is optional for Dockerfiles and test files. `ch generate` copies plain files as-is. Use `.gotpl` when you need Go template features (e.g. `resolve_base`, conditionals). See [Write your Dockerfiles](../usage/dockerfiles.md) for details.
+The `.gotpl` extension is optional for Dockerfiles and test files. `ch generate` copies plain files as-is. Use `.gotpl` when you need Go template features (for example, `resolve_base`, conditionals). See [Write your Dockerfiles](../usage/dockerfiles.md) for details.

@@ -15,7 +15,7 @@ ContainerHive serves individuals and teams that maintain a set of container imag
 - **Runtime images** — language-specific environments (Python, Node, Java, .NET) with approved versions, pre-installed dependencies, and consistent configuration.
 - **Library images** — shared middleware, databases, or service meshes packaged as internal images.
 
-These images form a dependency tree: runtime images depend on the base image, and variant images (e.g., `python:3.13-selenium`) layer on top of the runtime. When a base image changes, everything downstream needs to rebuild — in the right order.
+These images form a dependency tree: runtime images depend on the base image, and variant images (for example, `python:3.13-selenium`) layer on top of the runtime. When a base image changes, everything downstream needs to rebuild — in the right order.
 
 If you're building a single app image from a `Dockerfile`, you probably don't need ContainerHive. But once you're managing a catalog of 10, 50, or 200+ image/tag combinations with interdependencies, tagging conventions, multi-platform builds, and CI pipelines — that's where it shines.
 

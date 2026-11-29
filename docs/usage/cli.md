@@ -43,7 +43,7 @@ ch build [image:tag patterns...]
 | Flag | Description |
 |:-----|:------------|
 | `--registry` | Use registry from config (auto-enabled in CI) |
-| `--platform` | Target platforms to build (e.g. `linux/amd64`). Selects within the platforms configured in `hive.yml`/`image.yml`; `ch` skips tags and variants that support none of them. A platform that nothing configures is an error |
+| `--platform` | Target platforms to build (for example, `linux/amd64`). Selects within the platforms configured in `hive.yml`/`image.yml`; `ch` skips tags and variants that support none of them. A platform that nothing configures is an error |
 | `--max-shards` | Total number of shards to split work across — sourced from `CI_NODE_TOTAL` env (default: `1`) |
 | `--current-shard` | This shard's 1-based index — sourced from `CI_NODE_INDEX` env (default: `1`) |
 
@@ -60,7 +60,7 @@ ch test [image:tag patterns...]
 | Flag | Description |
 |:-----|:------------|
 | `--build` | Run build before tests |
-| `--platform` | Target platforms to test (e.g. `linux/amd64`). Selects within the configured platforms like `build --platform`; also applies to `--build` |
+| `--platform` | Target platforms to test (for example, `linux/amd64`). Selects within the configured platforms like `build --platform`; also applies to `--build` |
 | `--max-shards` | Total number of shards to split work across — sourced from `CI_NODE_TOTAL` env (default: `1`) |
 | `--current-shard` | This shard's 1-based index — sourced from `CI_NODE_INDEX` env (default: `1`) |
 
@@ -84,7 +84,7 @@ ch sbom [image:tag patterns...]
 
 | Flag | Description |
 |:-----|:------------|
-| `--platform` | Target platforms to generate SBOMs for (e.g. `linux/amd64`). Selects within the configured platforms like `build --platform` |
+| `--platform` | Target platforms to generate SBOMs for (for example, `linux/amd64`). Selects within the configured platforms like `build --platform` |
 | `--workers` | Number of concurrent workers for SBOM generation (default: 4) |
 | `--no-cpe` | Skip CPE generation to reduce SBOM size (may reduce vulnerability match accuracy for CPE-based scanners) |
 | `--max-shards` | Total number of shards to split work across — sourced from `CI_NODE_TOTAL` env (default: `1`) |
@@ -203,7 +203,7 @@ Wire it into a GitHub Actions workflow step:
 
 ##### `codeclimate=<path>`
 
-Writes a [Code Climate](https://docs.gitlab.com/ee/ci/testing/code_quality.html)–compatible JSON report that GitLab CI can render inline on merge requests. Requires a path suffix (e.g., `codeclimate=gl-code-quality-report.json`). `ch` maps hadolint severities to Code Climate as follows:
+Writes a [Code Climate](https://docs.gitlab.com/ee/ci/testing/code_quality.html)–compatible JSON report that GitLab CI can render inline on merge requests. Requires a path suffix (for example, `codeclimate=gl-code-quality-report.json`). `ch` maps hadolint severities to Code Climate as follows:
 
 | hadolint  | Code Climate |
 |:----------|:-------------|

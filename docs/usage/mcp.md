@@ -21,15 +21,15 @@ ContainerHive's MCP server enables AI assistants to interact with your container
 - **List and inspect images** — Query all configured images, their variants, tags, and versions
 - **Get dependencies** — Understand build order by retrieving forward/reverse dependencies
 - **Add new images** — Create new image directories with starter Dockerfiles and configuration
-- **Add variants** — Extend existing images with new variants (e.g., `-slim`, `-alpine`)
+- **Add variants** — Extend existing images with new variants (for example, `-slim`, `-alpine`)
 - **Query schemas** — Retrieve JSON schemas for validation and autocomplete
 - **Search documentation** — Find relevant docs within your project context
 
 ### Typical workflow
 
 1. **Configure the MCP server** in your AI client's settings (see MCP client configuration below)
-2. **Ask the AI to inspect your project** — e.g., "Which images does this project define?"
-3. **Request builds or modifications** — e.g., "Build the `api` image for linux/amd64"
+2. **Ask the AI to inspect your project** — for example, "Which images does this project define?"
+3. **Request builds or modifications** — for example, "Build the `api` image for linux/amd64"
 4. **Iterate on changes** — The AI can add new images or variants based on your requirements
 
 The MCP server acts as a bridge between the AI's natural language and your container infrastructure.
@@ -192,7 +192,7 @@ Create a new image directory with a stub Dockerfile and image.yml.
 
 - `name` (string, required): name of the image to create
 - `description` (string, required): description of the image
-- `base_tag` (string, required): base Docker tag (e.g., ubuntu:22.04)
+- `base_tag` (string, required): base Docker tag (for example, ubuntu:22.04)
 - `dockerfile_content` (string, optional): custom Dockerfile content
 
 **Returns:** a confirmation message.
@@ -205,7 +205,7 @@ Add a new variant to an existing image with a stub Dockerfile.
 
 - `image_name` (string, required): name of the image to add the variant to
 - `variant_name` (string, required): name of the variant
-- `tag_suffix` (string, required): suffix to append to tags (e.g., -slim)
+- `tag_suffix` (string, required): suffix to append to tags (for example, -slim)
 - `versions` (object, optional): version overrides for this variant
 - `build_args` (object, optional): build args for this variant
 
@@ -228,7 +228,7 @@ Fetch full documentation page content by path.
 
 **Parameters:**
 
-- `path` (string, required): path to the documentation page (e.g., `index.html`, `usage/mcp.html`)
+- `path` (string, required): path to the documentation page (for example, `index.html`, `usage/mcp.html`)
 
 **Returns:** object with `title`, `url` (GitHub link), and full `content` (markdown).
 

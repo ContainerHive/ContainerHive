@@ -8,7 +8,7 @@ date: 2026-02-21
 
 ## Context and problem statement
 
-ContainerHive allows images within a project to depend on each other using `__hive__/` references in Dockerfiles (e.g.
+ContainerHive allows images within a project to depend on each other using `__hive__/` references in Dockerfiles (for example,
 `FROM __hive__/base:1.0`). At build time these references are rewritten to point at a real registry so BuildKit can pull
 the base image. In CI a production registry is available, and the pipeline pushes images there with a build-number suffix or
 similar. But during local development and testing, requiring developers to operate an external registry just
@@ -60,7 +60,7 @@ After each image build, load the OCI tar into the local Docker daemon (`docker l
 them as regular Docker images.
 
 * Good, because it uses existing Docker infrastructure that developers likely have
-* Bad, because it requires a running Docker daemon, which may not be available (e.g. rootless BuildKit setups)
+* Bad, because it requires a running Docker daemon, which may not be available (for example, rootless BuildKit setups)
 * Bad, because it pollutes the local Docker image store with intermediate build artifacts
 * Bad, because `docker load` is slow for large images
 * Bad, because the rewriting mechanism would differ between local (Docker image names) and CI (registry references)
@@ -84,7 +84,7 @@ Use the built OCI tar / layout path directly in FROM instructions, bypassing a r
 
 ### Option 5: always require a real registry, even locally
 
-Require developers to run a registry (e.g. via Docker Compose) or point at a remote one for all builds.
+Require developers to run a registry (for example, via Docker Compose) or point at a remote one for all builds.
 
 * Good, because the build path is identical everywhere — no local/CI divergence
 * Good, because it is simpler to implement (no embedded registry code)

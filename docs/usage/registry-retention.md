@@ -10,7 +10,7 @@ ContainerHive pushes images on every CI run because downstream steps depend on t
 
 1. `ch build` pushes per-platform intermediate images so `ch test` can pull them back for validation.
 2. `ch finalize` creates multi-arch manifests and pushes semantic version aliases.
-3. With `--build-id`, every tag gets the suffix `-build.<id>` (e.g. `1.0.0-build.mr-42`), so each MR/PR run leaves
+3. With `--build-id`, every tag gets the suffix `-build.<id>` (for example, `1.0.0-build.mr-42`), so each MR/PR run leaves
    permanent, distinct tags behind — even if the MR is never merged.
 
 Because skipping these pushes would break the test and finalize steps, the recommended approach is to configure
@@ -188,7 +188,7 @@ at the project level.
     - **Retention**: 3 days
     - **Most recently pushed**: N/A (use age-based)
 4. Add a second rule for cache images:
-    - **Repository matching**: the cache repository (e.g. `cache/*`)
+    - **Repository matching**: the cache repository (for example, `cache/*`)
     - **Tag matching**: `**`
     - **Retention**: 3 weeks
 
@@ -222,7 +222,7 @@ For self-hosted OCI registries (zot, Distribution, Quay, JFrog Artifactory, etc.
 management API or a scheduled job that iterates tags and deletes those matching your snapshot pattern.
 
 If you use BuildKit with a registry cache backend (configured via `cache.ref` in `hive.yml`), the cache repository
-also grows over time. Set up a separate, longer-lived retention policy (e.g. 3 weeks) on the cache repository
+also grows over time. Set up a separate, longer-lived retention policy (for example, 3 weeks) on the cache repository
 to keep recent layers while discarding stale ones.
 
 ## Links
