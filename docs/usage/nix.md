@@ -1,7 +1,7 @@
 # Build images with Nix flakes
 
 > [!WARNING]
-> The Nix build backend is highly experimental. It is tested with small sample images only. Real projects may hit
+> The Nix build backend is highly experimental. Testing so far covers small sample images only. Real projects may hit
 > behaviors the samples do not cover. Try it, and file feedback at
 > [the issue tracker](https://github.com/ContainerHive/ContainerHive/issues) — any feedback is welcome.
 
@@ -18,7 +18,7 @@ ContainerHive runs `nix build` inside a Nix builder image through a custom Build
    config into `dist/`.
 3. `build` executes a single executor step inside the configured builder image: `nix build --option sandbox false` in
    `/src`; the flake output is a rootfs directory, which becomes the image filesystem on an empty base.
-4. Everything else is unchanged: OCI labels, the S3 or registry build cache, multi-arch pushes, SBOMs, and structure
+4. Everything else stays the same: the S3 or registry build cache, OCI labels, multi-arch pushes, SBOMs, and structure
    tests run like on Dockerfile builds.
 
 Only the BuildKit worker needs to pull the builder image. Neither `ch` nor the CI pipeline needs Nix installed.
@@ -26,7 +26,7 @@ Only the BuildKit worker needs to pull the builder image. Neither `ch` nor the C
 The default builder image is the `nix` image of
 [ContainerHive/helper-images](https://github.com/ContainerHive/helper-images), the official `nixos/nix` image with
 flakes enabled. That repository is itself a ContainerHive project and publishes one tag per Nix release series
-(`2.35`, `2.34`, ...), so you can pin the Nix version your flakes need with a plain tag.
+(such as `2.35` and `2.34`), so you can pin the Nix version your flakes need with a plain tag.
 
 ## The flake contract
 
@@ -76,7 +76,7 @@ Platforms without a mapping fail the build with a clear error. See
 
 Keep the parent project files out of the flake. Static files the image should contain have to be part of the flake
 output. A `rootfs/` directory next to the flake is not picked up automatically, and `buildEnv` only accepts
-derivations in `paths`, so wrap the directory in a derivation and add it to the `buildEnv` above:
+derivations in `paths`, so wrap the directory in a derivation and add it to the preceding `buildEnv`:
 
 ```nix
 let
@@ -88,7 +88,7 @@ pkgs.buildEnv {
 }
 ```
 
-## flake.lock handling
+## `flake.lock` handling
 
 The lock file stays optional:
 
@@ -173,7 +173,7 @@ parent. Two limitations apply:
 - The flake cannot read the parent rootfs while it builds. Nix evaluates and builds in its own sandbox; the parent
   merge happens in the build script afterwards. Declare parent-provided file paths as image content, not as flake
   inputs.
-- The parent image config flows into the result (from semantics): entrypoint, cmd, env, user and working dir inherit
+- The parent image config flows into the result (from semantics): entrypoint, cmd, env, user, and working dir inherit
   from the parent unless the `config` block sets them. The `env` of the `config` block overlays the parent env per
   key.
 
@@ -181,7 +181,7 @@ parent. Two limitations apply:
 
 A flake renders through the ContainerHive template engine like any other build entrypoint, so image versions and
 build args reach the flake through the template context. Name the templated flake `flake.nix.gotpl`; `generate`
-renders it and writes the result as `flake.nix`. A plain `flake.nix` is copied as is without template processing, so
+renders it and writes the result as `flake.nix`. `generate` copies a plain `flake.nix` as is, without template processing, so
 Nix would see the literal `{{ ... }}` expressions.
 
 ```nix title="flake.nix.gotpl"
