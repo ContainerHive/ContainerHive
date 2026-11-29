@@ -23,7 +23,7 @@
     
     
       
-        <title>Build Process Overview - ContainerHive</title>
+        <title>Build process overview - ContainerHive</title>
       
     
     
@@ -109,7 +109,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Build Process Overview
+              Build process overview
             
           </span>
         </div>
@@ -1435,7 +1435,7 @@
   <span class="md-ellipsis">
     
   
-    Build Process Overview
+    Build process overview
   
 
     
@@ -1453,7 +1453,7 @@
   <span class="md-ellipsis">
     
   
-    Build Process Overview
+    Build process overview
   
 
     
@@ -1482,7 +1482,7 @@
   <a href="#pipeline-steps" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Pipeline Steps
+        Pipeline steps
       
     </span>
   </a>
@@ -2189,7 +2189,7 @@
   <a href="#pipeline-steps" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Pipeline Steps
+        Pipeline steps
       
     </span>
   </a>
@@ -2286,10 +2286,10 @@
   
 
 
-<h1 id="build-process-overview">Build Process Overview</h1>
+<h1 id="build-process-overview">Build process overview</h1>
 <p>ContainerHive builds container images through a pipeline of five steps:</p>
 <p><span style="display: block; text-align: center"><img alt="Kroki" src="kroki-generated-2066da25-457b-327a-ba3d-a6a53b9bce4d.svg#only-light" /><img alt="Kroki" src="kroki-generated-5a343cf9-974c-3eef-b0f4-990f61152b97.svg#only-dark" /></span></p>
-<h2 id="pipeline-steps">Pipeline Steps</h2>
+<h2 id="pipeline-steps">Pipeline steps</h2>
 <ol>
 <li><strong>Discovery</strong> (<code>ch generate</code>) - Find and validate <code>hive.yml</code> and image definitions.</li>
 <li><strong>Dependency Resolution</strong> - Build the dependency graph from <code>FROM __hive__/&lt;image&gt;:&lt;tag&gt;</code> references and explicit <code>depends_on</code> entries.</li>
@@ -2301,13 +2301,13 @@
 <ul>
 <li>A single <code>ch build</code> run builds images one after another in dependency order, so a parent always exists before its children.</li>
 <li>To build in parallel, split the work across jobs. The generated CI pipeline has one stage per dependency depth, and <a href="../usage/sharding.html">sharding</a> spreads the images of a stage across parallel jobs. See <a href="dependency-resolution.html">How dependency resolution works</a>.</li>
-<li>Within one <code>ch build</code> run, parent images are passed to children as OCI layout named contexts, so no registry push is needed between steps. With sharding, a parent built by another shard is not in the local layout: it resolves via the registry and must already be pushed there.</li>
+<li>Within one <code>ch build</code> run, <code>ch</code> passes parent images to children as OCI layout named contexts, so steps need no registry push in between. With sharding, a parent built by another shard is not in the local layout: it resolves via the registry, so the other shard must already have pushed it there.</li>
 </ul>
 <h2 id="other-behavior">Other behavior</h2>
 <ul>
-<li>Templates are processed with Go templates, see <a href="../usage/dockerfiles.html">Write your Dockerfiles</a>.</li>
-<li>Secrets are passed through BuildKit secret mounts, see <a href="../usage/secrets-and-versions.html">Secrets and versions</a>.</li>
-<li>A failed build stops the run with a non-zero exit code. Nothing is pushed for images that were not built.</li>
+<li>The Go template engine processes templates, see <a href="../usage/dockerfiles.html">Write your Dockerfiles</a>.</li>
+<li>BuildKit secret mounts pass secrets to the build, see <a href="../usage/secrets-and-versions.html">Secrets and versions</a>.</li>
+<li>A failed build stops the run with a non-zero exit code. <code>ch</code> pushes nothing for images that did not build.</li>
 </ul>
 
 
