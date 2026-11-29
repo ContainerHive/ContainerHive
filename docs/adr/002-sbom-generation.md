@@ -61,7 +61,7 @@ multiple formats.
 * Good, because Syft has a well-documented Go API
 * Good, because it integrates as a library - no subprocess management, no container runtime needed
 * Good, because it operates on local `image.tar` files, enabling fully offline SBOM generation
-* Good, because it supports multiple output formats (syft-json, CycloneDX, SPDX, etc.) with a simple encoder API
+* Good, because it supports multiple output formats (`syft-json`, CycloneDX, SPDX, etc.) with a simple encoder API
 * Good, because no network access required at SBOM generation time - works in air-gapped environments
 * Good, because ContainerHive controls when and how the SBOM is generated, independent of the build step
 * Bad, because it adds a significant dependency tree (Syft pulls in SQLite for rpmdb, multiple archive libraries, etc.)
