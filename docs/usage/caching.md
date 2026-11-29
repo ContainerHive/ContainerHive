@@ -1,6 +1,6 @@
 # Set up build caching
 
-ContainerHive supports build layer caching through BuildKit, using either S3-compatible storage or a container registry as the cache backend. Caching is configured in `hive.yml` and applies to all image builds.
+ContainerHive supports build layer caching through BuildKit, using either S3-compatible storage or a container registry as the cache backend. You configure caching in `hive.yml`, and it applies to all image builds.
 
 ## S3 cache
 
@@ -92,13 +92,13 @@ cache:
 BuildKit uses the cache configuration for both importing (reading) and exporting (writing) cache layers:
 
 1. Before building, BuildKit checks the cache backend for existing layers that match the build context.
-2. Matching layers are reused, skipping the corresponding build steps.
-3. After building, all new layers are pushed to the cache backend.
+2. BuildKit reuses matching layers, skipping the corresponding build steps.
+3. After building, BuildKit pushes all new layers to the cache backend.
 
-Caching operates in `max` mode, meaning all intermediate layers are cached — not just the final image layers. This maximizes cache hits for multi-stage builds.
+Caching operates in `max` mode, meaning BuildKit caches all intermediate layers — not just the final image layers. This maximizes cache hits for multi-stage builds.
 
 Cache errors are non-fatal. If the cache backend is unavailable, builds proceed without caching.
 
 ## No caching
 
-If no `cache` section is defined in `hive.yml`, builds run without caching. This is fine for local development but not recommended for CI.
+Without a `cache` section in `hive.yml`, builds run without caching. This is fine for local development but not recommended for CI.
