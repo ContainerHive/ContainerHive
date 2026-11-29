@@ -6,7 +6,6 @@ import (
 	"testing"
 
 	"github.com/ContainerHive/ContainerHive/pkg/cache"
-	"github.com/ContainerHive/ContainerHive/pkg/model"
 )
 
 func TestBuildExports_NoRegistryRef(t *testing.T) {
@@ -126,7 +125,7 @@ func TestBuildExports_WithZstdCompression(t *testing.T) {
 		ImageName:   "my-image:latest",
 		TarFile:     "/tmp/unused.tar",
 		RegistryRef: "registry.example.com/my-image:latest",
-		Compression: model.CompressionZstd,
+		Compression: compressionZstd,
 	}
 
 	exports := buildExports(opts)

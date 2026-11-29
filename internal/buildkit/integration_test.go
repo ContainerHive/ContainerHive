@@ -9,7 +9,6 @@ import (
 	"testing"
 
 	"github.com/ContainerHive/ContainerHive/internal/buildkit/build_context"
-	"github.com/ContainerHive/ContainerHive/pkg/model"
 	"github.com/google/go-containerregistry/pkg/name"
 	"github.com/google/go-containerregistry/pkg/v1/remote"
 	"github.com/moby/buildkit/client"
@@ -231,7 +230,7 @@ func TestIntegrationZstdCompression(t *testing.T) {
 		ImageName:   "integration-zstd:latest",
 		TarFile:     tarFile,
 		Platform:    platform,
-		Compression: model.CompressionZstd,
+		Compression: compressionZstd,
 		BuildContext: &build_context.DockerfileBuildContext{
 			Root: buildCtxDir,
 		},

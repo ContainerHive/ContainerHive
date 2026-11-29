@@ -10,7 +10,6 @@ import (
 	"github.com/ContainerHive/ContainerHive/internal/buildkit/build_context"
 	"github.com/ContainerHive/ContainerHive/internal/utils"
 	"github.com/ContainerHive/ContainerHive/pkg/cache"
-	"github.com/ContainerHive/ContainerHive/pkg/model"
 	"github.com/containerd/containerd/v2/core/content"
 	"github.com/docker/cli/cli/config"
 	"github.com/moby/buildkit/client"
@@ -24,6 +23,11 @@ type Client struct {
 	buildkit *client.Client
 	endpoint string
 }
+
+// compressionZstd is the BuildKit exporter wire value for zstd layer
+// compression. The config-level constant is model.CompressionZstd; the value
+// is duplicated here so internal packages do not import pkg/model.
+const compressionZstd = "zstd"
 
 type BuildOpts struct {
 	ImageName    string
@@ -192,8 +196,8 @@ func buildExports(opts *BuildOpts) []client.ExportEntry {
 		},
 	}
 
-	if opts.Compression == model.CompressionZstd {
-		exports[0].Attrs["compression"] = model.CompressionZstd
+	if opts.Compression == compressionZstd {
+		exports[0].Attrs["compression"] = compressionZstd
 		exports[0].Attrs["force-compression"] = "true"
 	}
 
@@ -209,8 +213,8 @@ func buildExports(opts *BuildOpts) []client.ExportEntry {
 		if opts.DockerMediaTypes {
 			attrs["oci-mediatypes"] = "false"
 		}
-		if opts.Compression == model.CompressionZstd {
-			attrs["compression"] = model.CompressionZstd
+		if opts.Compression == compressionZstd {
+			attrs["compression"] = compressionZstd
 			attrs["force-compression"] = "true"
 		}
 		exports = append(exports, client.ExportEntry{
