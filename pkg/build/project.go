@@ -52,7 +52,11 @@ type ProjectBuildOpts struct {
 	// Changes, when set, lists the images this pipeline builds. Hive
 	// dependencies outside it resolve to their tags without BuildID.
 	Changes *changes.Set
-	Shard   shard.Shard
+	// Compression is the layer compression for builds without a Registry
+	// interface. The CLI resolves it from registry.compression with the same
+	// validation the registry setup applies. Empty keeps the gzip default.
+	Compression string
+	Shard       shard.Shard
 
 	// CLIPlatforms, when set (from --platform), selects which of the
 	// platforms configured in hive.yml/image.yml are built. Tags and variants
@@ -106,13 +110,15 @@ func (o *ProjectBuildOpts) useDockerMediaTypes() bool {
 	return o.Registry != nil && o.Registry.UseDockerMediaTypes()
 }
 
-// layerCompression returns the configured layer compression for pushed
-// images. Empty keeps the BuildKit default (gzip).
+// layerCompression returns the configured layer compression for build
+// outputs. Registry-backed builds read the value validated at registry
+// setup; local builds without a registry use the value the CLI resolved
+// from registry.compression, so the dist tars match a registry push.
 func (o *ProjectBuildOpts) layerCompression() string {
-	if o.Registry == nil {
-		return ""
+	if o.Registry != nil {
+		return o.Registry.Compression()
 	}
-	return o.Registry.Compression()
+	return o.Compression
 }
 
 // ownsBase/ownsVariant default to match-all when baseOwns/variantOwns were

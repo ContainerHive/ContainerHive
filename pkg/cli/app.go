@@ -177,6 +177,18 @@ func buildProject(
 		defer reg.Stop(ctx)
 
 		buildOpts.Registry = reg
+	} else if project.Config.Registry != nil {
+		// Without a registry, the dist tars are the only output. Resolve
+		// registry.compression the same way the registry setup does, so the
+		// tars match what a registry push of the same config produces.
+		compression, degraded, err := project.Config.Registry.EffectiveCompression(project.Config.Registry.Address)
+		if err != nil {
+			return fmt.Errorf("invalid registry.compression: %w", err)
+		}
+		if degraded {
+			slog.Warn(model.ZstdDegradedWarning, "registry", project.Config.Registry.Address, "hint", model.ZstdDegradedHint)
+		}
+		buildOpts.Compression = compression
 	}
 
 	if err := build.BuildProject(ctx, bkClient, buildOpts); err != nil {
