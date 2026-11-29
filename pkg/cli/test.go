@@ -6,6 +6,8 @@ import (
 	"log/slog"
 	"os"
 
+	"github.com/ContainerHive/ContainerHive/internal/docker"
+	"github.com/ContainerHive/ContainerHive/pkg/model"
 	"github.com/ContainerHive/ContainerHive/pkg/test"
 	"github.com/ContainerHive/ContainerHive/pkg/utils"
 	"github.com/urfave/cli/v3"
@@ -49,6 +51,20 @@ func testCmd() *cli.Command {
 
 			if err := validatePlatforms(project, cmd.StringSlice("platform")); err != nil {
 				return err
+			}
+
+			// zstd layers need the containerd image store. Fail before any
+			// build or test work when the daemon cannot store them, instead
+			// of an obscure daemon error at docker load time.
+			if project.Config.Registry != nil && project.Config.Registry.Compression == model.CompressionZstd {
+				dockerClient, err := docker.NewClient()
+				if err != nil {
+					return fmt.Errorf("failed to create Docker client: %w", err)
+				}
+				defer dockerClient.Close()
+				if err := dockerClient.CheckZstdSupport(ctx); err != nil {
+					return fmt.Errorf("ch test cannot run: %w", err)
+				}
 			}
 
 			if cmd.Bool("build") {
