@@ -1507,10 +1507,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#how-dependencies-are-discovered" class="md-nav__link">
+  <a href="#how-containerhive-discovers-dependencies" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How dependencies are discovered
+        How ContainerHive discovers dependencies
       
     </span>
   </a>
@@ -2208,10 +2208,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#how-dependencies-are-discovered" class="md-nav__link">
+  <a href="#how-containerhive-discovers-dependencies" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How dependencies are discovered
+        How ContainerHive discovers dependencies
       
     </span>
   </a>
@@ -2332,26 +2332,26 @@
 
 <h1 id="how-dependency-resolution-works">How dependency resolution works</h1>
 <p>ContainerHive builds images in the correct order by resolving dependencies between them.</p>
-<h2 id="how-dependencies-are-discovered">How dependencies are discovered</h2>
-<p>Dependencies are resolved from two sources:</p>
+<h2 id="how-containerhive-discovers-dependencies">How ContainerHive discovers dependencies</h2>
+<p>ContainerHive resolves dependencies from two sources:</p>
 <ol>
-<li><strong>Explicit declaration</strong>: The <code>depends_on</code> field in <code>image.yml</code> lists images this image depends on.</li>
+<li><strong>Explicit declaration</strong>: the <code>depends_on</code> field in <code>image.yml</code> lists images this image depends on.</li>
 <li><strong>Automatic detection</strong>: ContainerHive scans <code>FROM</code> statements in Dockerfiles to detect references to other images in the project.</li>
 </ol>
-<p>Both sources are combined to build a directed acyclic graph (DAG) that determines the build order.</p>
+<p>ContainerHive combines both sources into a directed acyclic graph (DAG) that determines the build order.</p>
 <h2 id="build-order">Build order</h2>
-<p>Images are grouped into layers based on their dependency depth:</p>
+<p>ContainerHive groups images into layers based on their dependency depth:</p>
 <p><img alt="Kroki" src="kroki-generated-97e5091c-a091-3550-96e4-802ee76eb87c.svg#only-light" /><img alt="Kroki" src="kroki-generated-35a3e170-5b54-3972-b35b-459d793c6e41.svg#only-dark" /></p>
 <ol>
-<li>Images with no dependencies are built first (depth 0).</li>
-<li>Images depending only on depth-0 images are built next (depth 1).</li>
-<li>This continues until all images are built.</li>
+<li>Images with no dependencies build first (depth 0).</li>
+<li>Images depending only on depth-0 images build next (depth 1).</li>
+<li>This continues until no images remain.</li>
 </ol>
-<p>Images at the same depth can be built in parallel.</p>
+<p>Images at the same depth can build in parallel.</p>
 <h2 id="visualizing-the-graph">Visualizing the graph</h2>
 <p><code>ch graph</code> prints the graph as a <a href="https://mermaid.js.org/">Mermaid</a> flowchart, or as Graphviz DOT with <code>--format dot</code>. Unlike the build order, which works per image, it shows each variant as its own node (<code>&lt;image&gt;/&lt;variant&gt;</code>), grouped with its image.</p>
 <p><img alt="Kroki" src="kroki-generated-37d4b669-7b16-355b-a854-aeadd4a74c88.svg#only-light" /><img alt="Kroki" src="kroki-generated-ecf40fcb-b030-34cd-aef1-0e2f174a2279.svg#only-dark" /></p>
-<p>A reference such as <code>FROM __hive__/base:1.0-slim</code>, or a <code>parent</code> of that value, points at the variant of <code>base</code> whose <code>tag_suffix</code> the tag ends with. When several suffixes match, the longest wins. A tag without a matching suffix points at the base image. <code>depends_on</code> is set per image, so it applies to the image and to each of its variants. A variant that builds <code>FROM __hive_parent__</code> (or sets that as its Nix or Chisel <code>parent</code>) points at its own base image.</p>
+<p>A reference such as <code>FROM __hive__/base:1.0-slim</code>, or a <code>parent</code> of that value, points at the variant of <code>base</code> whose <code>tag_suffix</code> the tag ends with. When several suffixes match, the longest wins. A tag without a matching suffix points at the base image. You set <code>depends_on</code> per image, so it applies to the image and to each of its variants. A variant that builds <code>FROM __hive_parent__</code> (or sets that as its Nix or Chisel <code>parent</code>) points at its own base image.</p>
 <h2 id="inter-image-dependencies">Inter-image dependencies</h2>
 <p>When an image depends on another image in the project, ContainerHive uses OCI layout named contexts to pass the built image as a build context. This avoids needing to push intermediate images to a remote registry.</p>
 <h2 id="ci-pipeline-generation">CI pipeline generation</h2>
