@@ -2201,13 +2201,13 @@
 <tr><td><strong>Date</strong></td><td>2025-06-02</td></tr>
 </table>
 <h1 id="sbom-generation">SBOM generation</h1>
-<h2 id="context-and-problem-statement">Context and Problem Statement</h2>
+<h2 id="context-and-problem-statement">Context and problem statement</h2>
 <p>ContainerHive needs to generate Software Bills of Materials (SBOMs) for built container images. BuildKit has built-in
 SBOM attestation support, but it relies on running a Docker container (by default pulled from Docker Hub) to perform the
 scan. In enterprise environments with restricted network access - a primary target audience for ContainerHive - this
 creates friction. How should ContainerHive integrate SBOM generation in a way that works seamlessly across environments
 without external runtime dependencies?</p>
-<h2 id="decision-drivers">Decision Drivers</h2>
+<h2 id="decision-drivers">Decision drivers</h2>
 <ul>
 <li>Must work in network-restricted enterprise environments potentially without access to Docker Hub</li>
 <li>Should not require Docker-in-Docker or access to a container runtime for SBOM generation</li>
@@ -2215,51 +2215,51 @@ without external runtime dependencies?</p>
 <li>Support for local image tar files to enable offline workflows without loading into a registry first</li>
 <li>Well-documented and maintainable integration</li>
 </ul>
-<h2 id="considered-options">Considered Options</h2>
+<h2 id="considered-options">Considered options</h2>
 <ul>
-<li>Option 1: Use BuildKit's built-in SBOM attestation</li>
-<li>Option 2: Use Syft as a Go library</li>
-<li>Option 3: Use Syft as a Docker container</li>
+<li>Option 1: use BuildKit's built-in SBOM attestation</li>
+<li>Option 2: use Syft as a Go library</li>
+<li>Option 3: use Syft as a Docker container</li>
 </ul>
-<h2 id="decision-outcome">Decision Outcome</h2>
-<p>Chosen option: "Option 2 - Use Syft as a Go library", because it provides a well-documented Go API that integrates
+<h2 id="decision-outcome">Decision outcome</h2>
+<p>Chosen option: "Option 2 - Use Syft as a Go library" because it provides a well-documented Go API that integrates
 directly into ContainerHive without any external runtime dependencies. It operates on local OCI tar files produced by
 BuildKit, avoiding the need for a container runtime or registry access during SBOM generation. This keeps the tool
 self-contained and works reliably in restricted environments.</p>
-<h2 id="pros-and-cons-of-the-options">Pros and Cons of the Options</h2>
-<h3 id="option-1-use-buildkits-built-in-sbom-attestation">Option 1: Use BuildKit's built-in SBOM attestation</h3>
+<h2 id="pros-and-cons-of-the-options">Pros and cons of the options</h2>
+<h3 id="option-1-use-buildkits-built-in-sbom-attestation">Option 1: use BuildKit's built-in SBOM attestation</h3>
 <p>BuildKit supports SBOM generation via the <code>attest:sbom</code> frontend option. It runs a scanner image (default:
 <code>docker/buildkit-syft-scanner</code> from Docker Hub) as a container during the build process.</p>
 <ul>
-<li>Good, because it is built into BuildKit with no additional integration effort</li>
-<li>Good, because the SBOM is attached as a build attestation, following emerging OCI standards</li>
-<li>Good, because the scanner image could be customized to point to an internal registry</li>
+<li>Good, because BuildKit includes it with no additional integration effort</li>
+<li>Good, because BuildKit attaches the SBOM as a build attestation, following emerging OCI standards</li>
+<li>Good, because users could point the scanner image to an internal registry</li>
 <li>Bad, because it pulls a Docker Hub image by default, which fails in network-restricted enterprise environments</li>
 <li>Bad, because even with a custom scanner image, it effectively requires a Docker-in-Docker setup</li>
 <li>Bad, because Docker-in-Docker is difficult to configure in Kubernetes-based CI environments (security policies,
   privileged containers)</li>
-<li>Bad, because the complexity is hidden - failures in the attestation step are harder to diagnose than explicit SBOM
+<li>Bad, because the complexity stays out of sight - failures in the attestation step are harder to diagnose than explicit SBOM
   generation</li>
 <li>Bad, because ties SBOM format and tooling choices to what BuildKit's attestation pipeline supports</li>
 </ul>
-<h3 id="option-2-use-syft-as-a-go-library">Option 2: Use Syft as a Go library</h3>
+<h3 id="option-2-use-syft-as-a-go-library">Option 2: use Syft as a Go library</h3>
 <p>Import <code>github.com/anchore/syft</code> as a Go dependency and call its API directly to scan OCI tar files and produce SBOMs in
 multiple formats.</p>
 <ul>
 <li>Good, because Syft has a well-documented Go API</li>
 <li>Good, because it integrates as a library - no subprocess management, no container runtime needed</li>
 <li>Good, because it operates on local <code>image.tar</code> files, enabling fully offline SBOM generation</li>
-<li>Good, because it supports multiple output formats (syft-json, CycloneDX, SPDX, etc.) with a simple encoder API</li>
+<li>Good, because it supports multiple output formats (<code>syft-json</code>, CycloneDX, SPDX, etc.) with a simple encoder API</li>
 <li>Good, because no network access required at SBOM generation time - works in air-gapped environments</li>
-<li>Good, because ContainerHive controls when and how the SBOM is generated, independent of the build step</li>
+<li>Good, because ContainerHive controls when and how it generates the SBOM, independent of the build step</li>
 <li>Bad, because it adds a significant dependency tree (Syft pulls in SQLite for rpmdb, multiple archive libraries, etc.)</li>
 <li>Bad, because SBOM results may differ slightly from BuildKit's attestation scanner since they are separate tools</li>
 </ul>
-<h3 id="option-3-use-syft-as-a-docker-container">Option 3: Use Syft as a Docker container</h3>
+<h3 id="option-3-use-syft-as-a-docker-container">Option 3: use Syft as a Docker container</h3>
 <p>Run the official Syft Docker container image to scan images, with the user providing the container.</p>
 <ul>
 <li>Good, because uses the official Syft distribution without embedding anything</li>
-<li>Good, because version management is delegated to the user</li>
+<li>Good, because users manage the version themselves</li>
 <li>Bad, because it requires a container runtime available during SBOM generation</li>
 <li>Bad, because it reintroduces the same network-restriction problems as Option 1 (pulling images)</li>
 <li>Bad, because it contradicts the goal of a seamless, all-in-one solution</li>
