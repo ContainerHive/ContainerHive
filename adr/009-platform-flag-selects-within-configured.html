@@ -2201,42 +2201,42 @@
 <tr><td><strong>Date</strong></td><td>2026-10-27</td></tr>
 </table>
 <h1 id="-platform-selects-within-the-configured-platforms"><code>--platform</code> selects within the configured platforms</h1>
-<h2 id="context-and-problem-statement">Context and Problem Statement</h2>
+<h2 id="context-and-problem-statement">Context and problem statement</h2>
 <p><code>ch build</code>, <code>ch test</code> and <code>ch sbom</code> accept <code>--platform</code>. Until now the flag replaced the platforms that
-<code>hive.yml</code> and <code>image.yml</code> configure for every image, tag and variant. A CI job ran one platform per job and
+<code>hive.yml</code> and <code>image.yml</code> configure for every image, tag, and variant. A CI job ran one platform per job and
 passed that platform with <code>--platform</code>. The job then built a platform the project never configured, without a
 warning. A typo such as <code>--platform arm</code> for <code>linux/arm/v7</code> built an image under the wrong platform instead of
 failing. Also <code>resolvePlatforms</code> stripped the platform to its last path component for the CI context, so
 <code>linux/arm/v7</code> became <code>v7</code> and the jobs passed a value <code>platform.Normalize</code> did not map back to the configured
 platform. The question: what does <code>--platform</code> mean?</p>
-<h2 id="decision-drivers">Decision Drivers</h2>
+<h2 id="decision-drivers">Decision drivers</h2>
 <ul>
 <li>A CI job must fail clearly when nothing matches, not build an unintended platform</li>
 <li>One platform definition per project: the configured lists in <code>hive.yml</code> and <code>image.yml</code> stay the single
   source of truth</li>
 <li>A typo in <code>--platform</code> must fail instead of silently building something</li>
-<li>Tags and variants that support a platform must stay supported when only a subset of platforms is requested</li>
+<li>Tags and variants that support a platform must stay supported when a run requests only a subset of platforms</li>
 <li>The change must keep the generated GitLab and GitHub pipelines working unchanged</li>
 </ul>
-<h2 id="considered-options">Considered Options</h2>
+<h2 id="considered-options">Considered options</h2>
 <ul>
-<li>Option 1: Keep the override semantics and fix the multi-component platform stripping only</li>
+<li>Option 1: keep the override semantics and fix the multi-component platform stripping only</li>
 <li>Option 2: <code>--platform</code> selects within the configured platforms and errors on unknown platforms</li>
 <li>Option 3: A new flag such as <code>--filter-platform</code> keeps <code>--platform</code> as the override</li>
 </ul>
-<h2 id="decision-outcome">Decision Outcome</h2>
+<h2 id="decision-outcome">Decision outcome</h2>
 <p>Chosen option: <code>--platform</code> selects within the platforms that <code>hive.yml</code>, <code>image.yml</code> and the variant
 configure, and rejects values that nothing configures. <code>platform.Resolve</code> intersects the configured list with
-the requested platforms, keeps the configured order, and normalizes the values. A tag or variant whose
-resolved list is empty is skipped and logged. A run where every selected tag is skipped warns and exits
+the requested platforms, keeps the configured order, and normalizes the values. <code>ch</code> skips and logs a tag
+or variant whose resolved list is empty. A run that skips every selected tag warns and exits
 successfully. A dependency must support the requested platform, or the build fails with an error that names
 the dependency and the platform. <code>platform.Short</code> keeps the <code>linux/</code> prefix for multi-component platforms, so
 the CI context passes values such as <code>linux/arm/v7</code> unchanged and the templates derive identifier-safe job
 names and <code>dist/</code> paths from them.</p>
 <p>The CI context still shortens <code>linux/amd64</code> to <code>amd64</code> for readability, because <code>platform.Normalize</code> maps the
 short form back to the configured value.</p>
-<h2 id="pros-and-cons-of-the-options">Pros and Cons of the Options</h2>
-<h3 id="option-1-keep-the-override-semantics">Option 1: Keep the override semantics</h3>
+<h2 id="pros-and-cons-of-the-options">Pros and cons of the options</h2>
+<h3 id="option-1-keep-the-override-semantics">Option 1: keep the override semantics</h3>
 <ul>
 <li>Good, because no user-visible behavior changes</li>
 <li>Good, because a user can build a platform for a quick check without touching <code>hive.yml</code></li>
@@ -2244,14 +2244,14 @@ short form back to the configured value.</p>
 <li>Bad, because CI jobs can build platforms the project does not configure, test on them, and publish them</li>
 <li>Bad, because <code>linux/arm/v7</code> produced <code>--platform v7</code> in CI jobs, which skips the build</li>
 </ul>
-<h3 id="option-2-select-within-the-configured-platforms-chosen">Option 2: Select within the configured platforms (chosen)</h3>
+<h3 id="option-2-select-within-the-configured-platforms-chosen">Option 2: select within the configured platforms (chosen)</h3>
 <ul>
 <li>Good, because <code>hive.yml</code> and <code>image.yml</code> stay the single source of truth</li>
 <li>Good, because a typo fails with an error that lists the unsupported platforms</li>
 <li>Good, because the empty result is visible: each skipped tag logs, and an empty run warns</li>
 <li>Bad, because <code>ch build --platform</code> no longer builds a platform for a quick check without a config change</li>
 </ul>
-<h3 id="option-3-new-filter-platform-flag">Option 3: New <code>--filter-platform</code> flag</h3>
+<h3 id="option-3-new-filter-platform-flag">Option 3: new <code>--filter-platform</code> flag</h3>
 <ul>
 <li>Good, because no existing behavior changes</li>
 <li>Bad, because two flags with similar names and different semantics confuse users</li>
@@ -2259,11 +2259,11 @@ short form back to the configured value.</p>
 </ul>
 <h2 id="consequences">Consequences</h2>
 <ul>
-<li><code>ch build --platform</code> errors when no project, image or variant configures the platform. Add the platform to
+<li><code>ch build --platform</code> errors when no project, image, or variant configures the platform. Add the platform to
   the configuration or correct the value.</li>
 <li>The skip and warning behavior replaces the old silent override; see
   <a href="../usage/multi-platform.html#selecting-platforms-with-platform">Selecting platforms</a>.</li>
-<li>Tags and variants that do not support the requested platform are skipped per tag, so a shared image can
+<li><code>ch</code> skips tags and variants that do not support the requested platform per tag, so a shared image can
   serve agents with mixed runner platforms.</li>
 </ul>
 <!-- markdownlint-disable-file MD013 -->
