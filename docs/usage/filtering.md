@@ -58,11 +58,11 @@ ch build dotnet:8.0-node
 
 ## Matching rules
 
-- If no filters are provided, all images and tags are processed.
+- Without filters, `ch` processes all images and tags.
 - Image name matching is exact — no wildcards or glob patterns.
 - Tag matching is exact — no wildcards or glob patterns.
 - Specifying only an image name matches all tags of that image.
-- Multiple filters are combined with OR logic — an image:tag matches if it matches any filter.
+- `ch` combines multiple filters with OR logic — an image:tag matches if it matches any filter.
 
 ## Sharding
 
