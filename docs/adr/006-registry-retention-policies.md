@@ -7,7 +7,7 @@ ticket: "268"
 
 # Use registry retention policies instead of push-gating
 
-## Context and Problem Statement
+## Context and problem statement
 
 `ch build` and `ch finalize` push images to the configured registry unconditionally on every pipeline run — including
 merge request (MR) and pull request (PR) pipelines. In projects with high MR churn (e.g. automated dependency-update
@@ -15,40 +15,40 @@ bots), this permanently pushes tagged, semver-aliased images into the production
 untagged per-platform intermediates via `ch build`. The result is thousands of orphaned, superseded images with no
 built-in mechanism to suppress pushing for non-default branches.
 
-Should ContainerHive add a flag or config to skip pushes on MR/PR pipelines, or should cleanup be handled via
-external retention policies?
+Should ContainerHive add a flag or config to skip pushes on MR/PR pipelines, or should external retention policies
+handle cleanup?
 
-## Decision Drivers
+## Decision drivers
 
-* Pushing intermediates is required by `ch test` (which pulls them back for validation) and `ch finalize` (which
-  assembles multi-arch manifests from platform-specific images)
+* `ch test` (which pulls them back for validation) and `ch finalize` (which assembles multi-arch manifests from
+  platform-specific images) both require pushing intermediates
 * A `--skip-push` flag would break the standard MR test-and-finalize pipeline
 * Tag namespacing via `--build-id` already isolates MR tags from production tags (`-build.<id>` suffix)
 * Retention policies are available across all major container registries and operate at the registry level,
   independent of the build tool
 * Users already configure registry access — adding retention policies is a natural extension of that configuration
 
-## Considered Options
+## Considered options
 
-* Option 1: Add a `--skip-push` / `--dry-run` flag on `ch build` and `ch finalize`
-* Option 2: Add a `push_on_branch` setting in `hive.yml` to gate pushes by CI branch
-* Option 3: Add a `ci_finalize_default_branch_only` template option for generated CI pipelines
-* Option 4: Document and recommend registry-level retention policies as the supported approach
+* Option 1: add a `--skip-push` / `--dry-run` flag on `ch build` and `ch finalize`
+* Option 2: add a `push_on_branch` setting in `hive.yml` to gate pushes by CI branch
+* Option 3: add a `ci_finalize_default_branch_only` template option for generated CI pipelines
+* Option 4: document and recommend registry-level retention policies as the supported approach
 
-## Decision Outcome
+## Decision outcome
 
-Chosen option: "Option 4 — Document retention policies", because it addresses the root cause (accumulated images)
+Chosen option: "Option 4 — document retention policies" because it addresses the root cause (accumulated images)
 without breaking the existing test/finalize pipeline, applies uniformly across all registries and CI providers,
 and shifts lifecycle management to where it naturally belongs — the registry itself.
 
 The `--build-id` suffix convention (`-build.<id>`) already isolates MR images from production tags, making them
 ideal targets for age-based or pattern-based retention rules.
 
-## Pros and Cons of the Options
+## Pros and cons of the options
 
 ### Option 1: `--skip-push` / `--dry-run` flag
 
-A CLI flag to suppress pushing during build and finalize.
+A `ch` flag to suppress pushing during build and finalize.
 
 * Good, because simple UX — single flag
 * Good, because zero registry-level configuration needed
@@ -73,10 +73,10 @@ A template option that adds branch conditions to the generated CI pipeline's fin
 * Good, because scoped to CI pipeline generation — no core changes
 * Good, because preserves full MR pipeline validation (build + test still run)
 * Bad, because only gates the finalize step, not the per-platform intermediate pushes from `ch build`
-* Bad, because adds provider-specific condition logic to templates that must be maintained per CI provider
+* Bad, because it adds provider-specific condition logic to templates that someone must maintain per CI provider
 * Bad, because does not address cache accumulation
 
-### Option 4: Document retention policies
+### Option 4: document retention policies
 
 * Good, because works with the existing push behavior — no pipeline breakage
 * Good, because addresses both snapshot images and cache accumulation
