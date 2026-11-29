@@ -34,4 +34,4 @@ repos:
         args: [sync]
       - id: vale
         args: [--output=line, --minAlertLevel=error]
-        files: ^docs/
+        files: ^(docs/|README\.md$|CONTRIBUTING\.md$)

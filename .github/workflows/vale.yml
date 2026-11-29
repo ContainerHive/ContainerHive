@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - "docs/**"
+      - "README.md"
+      - "CONTRIBUTING.md"
       - ".vale.ini"
       - ".vale/styles/config/**"
 
@@ -27,4 +29,4 @@ jobs:
       - name: Run Vale
         uses: vale-cli/vale-action@v3
         with:
-          files: docs
+          files: '["docs", "README.md", "CONTRIBUTING.md"]'
