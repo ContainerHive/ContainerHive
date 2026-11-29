@@ -1,7 +1,7 @@
 # Build images with Chisel
 
 > [!WARNING]
-> The Chisel build backend is highly experimental, like the Nix build backend. It is tested with small sample images
+> The Chisel build backend is highly experimental, like the Nix build backend. Testing so far covers small sample images
 > only. Real projects may hit behaviors the samples do not cover. Try it, and file feedback at
 > [the issue tracker](https://github.com/ContainerHive/ContainerHive/issues) — any feedback is welcome.
 
@@ -15,21 +15,21 @@ like any other image.
 
 ContainerHive runs `chisel cut` inside a builder image through a custom BuildKit frontend:
 
-1. Discovery finds a `chisel.yaml` cut spec in the image directory and marks the image with the `chisel` build
+1. Discovery finds a `chisel.yaml` cut specification in the image directory and marks the image with the `chisel` build
    backend.
-2. `generate` renders the image directory, copying the cut spec, the custom `slices/` directory, the `rootfs/`
+2. `generate` renders the image directory, copying the cut specification, the custom `slices/` directory, the `rootfs/`
    directory, and the test config into `dist/`.
 3. `build` prepares a cached toolchain stage on top of the builder image: git, ca-certificates, and the chisel binary,
    each only when the image lacks it. A second stage then runs `chisel cut --release <local-checkout>` in `/src`; the cut rootfs
    becomes the image filesystem on an empty base.
-4. Everything else is unchanged: OCI labels, the S3 or registry build cache, multi-arch pushes, SBOMs, and
+4. Everything else stays the same: the S3 or registry build cache, OCI labels, multi-arch pushes, SBOMs, and
    structure tests run like on Dockerfile builds.
 
 Only the BuildKit worker pulls the builder image and the chisel tool binary. Neither `ch` nor the CI pipeline needs
 Chisel or git installed. ContainerHive does not bundle a builder image; the default one comes from the helper-images
 project.
 
-## The cut spec contract
+## The cut specification contract
 
 The build entrypoint is `chisel.yaml` next to `image.yml`:
 
@@ -47,9 +47,8 @@ slices:
 - **slices** lists the slices to cut in chisel notation `<package>_<slice>`. Chisel resolves slice dependencies (the
   `essential` edges) automatically.
 
-A JSON schema for the cut spec is published to
-[SchemaNest](https://schema-nest.timo-reymann.de/schemas/json-schema/containerhive-chisel/latest?tab=setup) and can be
-referenced directly at
+[SchemaNest](https://schema-nest.timo-reymann.de/schemas/json-schema/containerhive-chisel/latest?tab=setup) hosts a JSON
+schema for the cut specification. Reference it directly at
 [schema-nest.timo-reymann.de/api/schema/json-schema/containerhive-chisel/latest](https://schema-nest.timo-reymann.de/api/schema/json-schema/containerhive-chisel/latest).
 
 An optional `ignore` field lets chisel cut unstable or unmaintained releases, same behavior as `chisel cut
@@ -57,7 +56,7 @@ An optional `ignore` field lets chisel cut unstable or unmaintained releases, sa
 
 > [!NOTE]
 > A common naming collision: Chisel itself also has a `chisel.yaml` — the release manifest inside a
-> chisel-releases checkout. The two formats are unrelated. ContainerHive's `chisel.yaml` is a cut spec that drives
+> chisel-releases checkout. The two formats have nothing in common. ContainerHive's `chisel.yaml` is a cut specification that drives
 > the build; the release manifest lives inside the release checkout that `chisel cut` consumes.
 
 ## Release sources
@@ -84,7 +83,7 @@ The release supports two forms:
 
 ## Custom slice definitions
 
-An optional `slices/` folder next to the cut spec holds custom slice definitions in the
+An optional `slices/` folder next to the cut specification holds custom slice definitions in the
 [chisel-releases format](https://github.com/canonical/chisel-releases) — one YAML per package, with `package:`,
 `slices:`, and the `contents` paths. The build overlays the folder on the resolved release before the cut, so the
 new packages resolve like release definitions:
@@ -96,7 +95,7 @@ images/hello/
     └── mypkg.yaml
 ```
 
-Cut a locally defined package like any other: add `mypkg_bins` to `slices` in the cut spec.
+Cut a locally defined package like any other: add `mypkg_bins` to `slices` in the cut specification.
 
 ## Configure the backend in image.yml
 
@@ -111,7 +110,7 @@ tags:
 ```
 
 Set `build: chisel` explicitly, or let discovery pick the backend: a `chisel.yaml` that is the only build
-entrypoint uses the Chisel backend automatically. A cut spec next to a `flake.nix` or a `Dockerfile` is ambiguous
+entrypoint uses the Chisel backend automatically. A cut specification next to a `flake.nix` or a `Dockerfile` is ambiguous
 and fails discovery; set `build` in that case.
 
 The `chisel` block configures the backend:
@@ -128,19 +127,19 @@ chisel:
 The default builder image is the `chisel` image of
 [ContainerHive/helper-images](https://github.com/ContainerHive/helper-images). It ships chisel, git and
 ca-certificates, so the toolchain stage installs and downloads nothing. That repository is itself a ContainerHive
-project and publishes one tag per chisel release series (`1.5`, `1.4`, ...).
+project and publishes one tag per chisel release series (such as `1.5` and `1.4`).
 
 The toolchain stage adds only what the builder image lacks:
 
-- **git** and **ca-certificates** are installed with `apt-get` when missing, so such an image has to be Debian or
+- The build installs **git** and **ca-certificates** with `apt-get` when missing, so such an image has to be Debian or
   Ubuntu based. An image that already contains both needs no package manager.
-- **chisel** is downloaded from the GitHub release when the image ships no chisel, or ships another version than
+- The build downloads **chisel** from the GitHub release when the image ships no chisel, or ships another version than
   `chisel_version`. An image declares the chisel it ships with the `chisel.version` label. Without
-  `chisel_version`, a shipped chisel is used as is; without a label, the default version is downloaded.
+  `chisel_version`, the build uses a shipped chisel as is; without a label, it downloads the default version.
 
 A plain `ubuntu:24.04` still works as builder image.
 
-Because a cut spec carries no Dockerfile instructions, the runtime configuration of the image looks like this:
+Because a cut specification carries no Dockerfile instructions, the runtime configuration of the image looks like this:
 
 ```yaml
 config:
@@ -186,7 +185,7 @@ The value takes three forms:
 The build mounts the parent rootfs at `/parent` and copies it into the image first, so the cut output overlays the
 parent. The slice files land on top of the parent files. An image-config-level merge applies as well: entrypoint,
 cmd, env, user and working dir inherit from the parent unless the `config` block sets them. Symlinks stay symlinks:
-the cut output is copied verbatim, and only the parent merge resolves links into the target directory.
+the build copies the cut output verbatim, and only the parent merge resolves links into the target directory.
 
 ## Caching
 
@@ -206,10 +205,10 @@ deb churn of the archive; prune the `hive-chisel-cache` mount when it grows too 
 
 ## Static rootfs files
 
-A `rootfs/` directory next to the cut spec contributes static image content — files chisel cannot know, like
+A `rootfs/` directory next to the cut specification contributes static image content — files chisel cannot know, like
 configuration files. The build assembles the filesystem in this order:
 
-1. The parent rootfs (when `chisel.parent` is set).
+1. The parent rootfs (when you set `chisel.parent`).
 2. The cut slice files.
 3. The `rootfs/` files.
 
@@ -218,9 +217,9 @@ all backends.
 
 ## Templating
 
-A cut spec renders through the ContainerHive template engine like any other build entrypoint. Name the templated
-spec `chisel.yaml.gotpl`; `generate` renders it and writes the result as `chisel.yaml`. A plain `chisel.yaml` is
-copied as is without template processing.
+A cut specification renders through the ContainerHive template engine like any other build entrypoint. Name the templated
+specification `chisel.yaml.gotpl`; `generate` renders it and writes the result as `chisel.yaml`. `generate` copies a plain
+`chisel.yaml` as is, without template processing.
 
 ```yaml title="chisel.yaml.gotpl"
 release: ubuntu-{{ .Versions.ubuntu }}
@@ -229,7 +228,7 @@ slices:
   - hello_bins
 ```
 
-Rendering happens at `generate` time. A new build arg value re-renders the spec and invalidates the build cache, by
+Rendering happens at `generate` time. A new build arg value re-renders the specification and invalidates the build cache, by
 design.
 
 ## Known limitations
@@ -241,5 +240,5 @@ design.
 - Multi-platform builds run under emulation on non-native machines, like the Nix backend. Chisel publishes no
   linux/386 tool binary, so `linux/386` images fail the build with a clear error.
 - The cut cannot read the parent rootfs while it runs. The parent merge happens in the build script afterwards.
-- The release checkout and the deb cache live in one cache mount. Chisel cuts on one daemon are serialized, so
+- The release checkout and the deb cache live in one cache mount. Chisel cuts on one daemon run one at a time, so
   concurrent builds never race on the release checkout.
