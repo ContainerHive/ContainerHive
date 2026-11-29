@@ -7,7 +7,7 @@ Home
 
 Swarm it. Build it. Run it. — Managing container base and library images has never been easier.
 
-ContainerHive turns a directory of Dockerfiles into a dependency-aware build: it works out the build order, builds with BuildKit, runs your tests, generates SBOMs and writes the CI pipeline.
+ContainerHive turns a directory of Dockerfiles into a dependency-aware build: it works out the build order, builds with BuildKit, runs your tests, generates SBOMs, and writes the CI pipeline.
 
 ```
 images/
@@ -37,7 +37,7 @@ ch generate && ch build && ch test
 
     Look up commands and flags, `hive.yml` and `image.yml` fields, or how to wire ContainerHive into your CI provider.
 
-    [:octicons-arrow-right-24: CLI reference](./usage/cli.md)
+    [:octicons-arrow-right-24: Command-line reference](./usage/cli.md)
 
     [:octicons-arrow-right-24: Configuration](./configuration/hive.md)
 
@@ -47,15 +47,15 @@ ch generate && ch build && ch test
 
 ## Features
 
-- **Next-gen builds**: Powered by BuildKit, the modern container image builder behind Docker.
-- **Multi-platform ready**: Build and push images for any architecture in a single workflow.
-- **YAML-driven management**: Define and maintain image sets and variants declaratively.
-- **Reproducible layers**: Guarantee consistent, bit-for-bit identical builds every time (given the same inputs).
-- **Testing built in**: Validate images as part of the build process, no extra tooling needed.
-- **Smart caching**: Optimized caching via S3 or registry backends, no manual tuning required.
-- **SBOM generation**: Generate CycloneDX SBOMs for all built images using Syft.
-- **CI pipeline generation**: Generate GitLab CI and GitHub Actions pipelines from your project definition.
-- **Bring your own BuildKit**: Connect to any BuildKit instance — local daemon, shared cluster service, or sidecar in a hardened Kubernetes environment.
+- **Next-gen builds**: powered by BuildKit, the modern container image builder behind Docker.
+- **Multi-platform ready**: build and push images for any architecture in a single workflow.
+- **YAML-driven management**: define and maintain image sets and variants declaratively.
+- **Reproducible layers**: guarantee consistent, bit-for-bit identical builds every time (given the same inputs).
+- **Testing built in**: validate images as part of the build process, no extra tooling needed.
+- **Smart caching**: optimized caching via S3 or registry backends, no manual tuning required.
+- **SBOM generation**: generate CycloneDX SBOMs for all built images using Syft.
+- **CI pipeline generation**: generate GitLab CI and GitHub Actions pipelines from your project definition.
+- **Bring your own BuildKit**: connect to any BuildKit instance — local daemon, shared cluster service, or sidecar in a hardened Kubernetes environment.
 
 ## Requirements
 
