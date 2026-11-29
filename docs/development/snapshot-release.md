@@ -1,8 +1,8 @@
 # Snapshot builds and internal releases
 
 `hack/release-snapshot.sh` builds a ContainerHive image from any git ref or pull request and pushes it to a registry of
-your choice. The Go binaries compile inside a Docker container, the build artifacts land on the host, and the image is
-built for `linux/amd64` and `linux/arm64`.
+your choice. The Go binaries compile inside a Docker container, the build artifacts land on the host, and the image
+builds for `linux/amd64` and `linux/arm64`.
 
 This is the fastest way to consume a fix from a pull request, and it works without any maintainer involvement — for
 example when a critical fix has to ship while the maintainer is unavailable.
@@ -13,7 +13,7 @@ example when a critical fix has to ship while the maintainer is unavailable.
 - `git`
 - `docker` with a reachable daemon
 - `docker buildx` (the script creates its own builder if none exists)
-- Registry credentials are handled by the caller: `docker login`, a credential helper, or a company authorization tool.
+- The caller handles registry credentials: `docker login`, a credential helper, or a company authorization tool.
   The script performs no authorization checks itself.
 
 On a plain Linux host, cross-arch emulation may be missing. If the `arm64` build fails, run:
@@ -73,4 +73,4 @@ the `dist/*.tar.zst` archives plus the assembled Docker build context. The path 
 3. Test the resulting `pr-<id>` image in your pipeline.
 4. The fix ships from the pull request ref; upstream merges follow later through the normal review flow.
 
-No write or maintainer access is needed at any step.
+No step needs write or maintainer access.
