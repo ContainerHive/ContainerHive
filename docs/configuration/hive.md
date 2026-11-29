@@ -1,8 +1,8 @@
 # Configure your project
 
-The `hive.yml` file is the project-level configuration file. It must be placed at the root of your ContainerHive project.
+The `hive.yml` file is the project-level configuration file. Place it at the root of your ContainerHive project.
 
-A JSON schema is published to [SchemaNest](https://schema-nest.timo-reymann.de/schemas/json-schema/containerhive-project/latest?tab=setup) and can be referenced directly at [schema-nest.timo-reymann.de/api/schema/json-schema/containerhive-project/latest](https://schema-nest.timo-reymann.de/api/schema/json-schema/containerhive-project/latest).
+[SchemaNest](https://schema-nest.timo-reymann.de/schemas/json-schema/containerhive-project/latest?tab=setup) hosts a JSON schema, which you can reference directly at [schema-nest.timo-reymann.de/api/schema/json-schema/containerhive-project/latest](https://schema-nest.timo-reymann.de/api/schema/json-schema/containerhive-project/latest).
 
 ## Example
 
@@ -75,11 +75,11 @@ Build cache configuration. Supports S3-compatible storage or registry-based cach
 
 Configuration for ContainerHive's own local cache of external version lookups made by
 [`tag_ranges`](image.md#tag_ranges). This is **not** the build cache configured by
-[`cache`](#cache) above.
+[`cache`](#cache) earlier on this page.
 
 | Field | Type | Description |
 |:------|:-----|:------------|
-| `cache_dir` | string | Directory for the version cache. Relative paths are resolved against the project root. Overridden by the `CONTAINER_HIVE_CACHE_DIR` environment variable, which always wins. Defaults to the XDG cache directory (e.g. `~/.cache/containerhive` on Linux). |
+| `cache_dir` | string | Directory for the version cache. `ch` resolves relative paths against the project root. Overridden by the `CONTAINER_HIVE_CACHE_DIR` environment variable, which always wins. Defaults to the XDG cache directory (e.g. `~/.cache/containerhive` on Linux). |
 | `version_cache_ttl` | string | Default TTL for a cached lookup, as a Go duration (e.g. `6h`). Defaults to `1h`. A `tag_range`'s `source.ttl` overrides this per source. |
 
 ```yaml
@@ -133,13 +133,13 @@ ContainerHive applies the following labels to every image without configuration:
 
 #### Precedence
 
-Custom labels can be declared at four scopes. They merge from least to most specific, so deeper scopes override shallower ones:
+You can declare custom labels at four scopes. They merge from least to most specific, so deeper scopes override shallower ones:
 
 ```
 project labels < image labels < tag labels < variant labels
 ```
 
-Standard auto-derived OCI keys (the table above plus the structured project fields like `vendor`) always win over a custom-map entry with the same key.
+Standard auto-derived OCI keys (the preceding table plus the structured project fields like `vendor`) always win over a custom-map entry with the same key.
 
 ### `template_options`
 
@@ -157,7 +157,7 @@ All values must be strings. Keys prefixed with `ci_` have built-in defaults:
 | Key                                | Default                       | Description                                                                |
 |:-----------------------------------|:------------------------------|:---------------------------------------------------------------------------|
 | `ci_buildkit_image`                | `ghcr.io/containerhive/helper-images/buildkit` | BuildKit container image                                  |
-| `ci_buildkit_version`              | *(release series of the go.mod dependency, e.g. `v0.34`)* | BuildKit image tag. With a custom `ci_buildkit_image` and no version, the exact go.mod version (e.g. `v0.34.0`) is used |
+| `ci_buildkit_version`              | *(release series of the go.mod dependency, e.g. `v0.34`)* | BuildKit image tag. With a custom `ci_buildkit_image` and no version, `ch` uses the exact go.mod version (e.g. `v0.34.0`) |
 | `ci_dind_image`                    | `ghcr.io/containerhive/helper-images/dind:29.9` | Docker-in-Docker image for the test jobs. The default runs privileged. On Kubernetes runners without privileged pods, use the rootless `ghcr.io/containerhive/helper-images/dind-rootless:29.9`, see [Docker-in-Docker for test jobs](../usage/ci-integration.md#docker-in-docker-for-test-jobs). Set `docker:dind` to use the upstream image |
 | `ci_lint`                          | `true`                        | Run hadolint linting in CI pipeline before builds                         |
 | `ci_build_shards`                  | `1`                           | Upper bound on parallel build instances per image (capped to shard unit count) |
@@ -179,7 +179,7 @@ User-provided values override built-in defaults.
 
 ### `lint`
 
-Configuration for [`ch lint`](../usage/cli.md#lint), which runs [hadolint](https://github.com/hadolint/hadolint) against plain Dockerfiles in the project. Templated Dockerfiles (e.g. `Dockerfile.gotpl`) are skipped — hadolint cannot parse Go template syntax.
+Configuration for [`ch lint`](../usage/cli.md#lint), which runs [hadolint](https://github.com/hadolint/hadolint) against plain Dockerfiles in the project. `ch lint` skips templated Dockerfiles (e.g. `Dockerfile.gotpl`) — hadolint cannot parse Go template syntax.
 
 ```yaml
 lint:
