@@ -1,10 +1,10 @@
 # Define your tests
 
-Test definitions validate built images using [container-structure-test](https://github.com/GoogleContainerTools/container-structure-test). They are rendered during `ch generate` and executed by `ch test`.
+Test definitions validate built images using [container-structure-test](https://github.com/GoogleContainerTools/container-structure-test). `ch generate` renders them and `ch test` runs them.
 
 ## File location
 
-Place a `test.yml` or `test.yml.gotpl` file alongside the Dockerfile in the image directory. The `.gotpl` extension is optional — use it when you need Go template variables (versions, build args). Plain `test.yml` files are copied as-is.
+Place a `test.yml` or `test.yml.gotpl` file alongside the Dockerfile in the image directory. The `.gotpl` extension is optional — use it when you need Go template variables (versions, build args). `ch generate` copies plain `test.yml` files as-is.
 
 ```
 images/my-image/
@@ -25,7 +25,7 @@ images/my-image/
     └── test.yml.gotpl
 ```
 
-When both an image-level and variant-level test file exist, both are collected and executed.
+When both an image-level and variant-level test file exist, `ch test` collects and runs both.
 
 ## Template context
 
@@ -41,7 +41,7 @@ Values follow a merge hierarchy: **image defaults -> tag overrides -> variant ov
 
 ## Schema
 
-Test files use the container-structure-test schema version `2.0.0`. The following test types are supported:
+Test files use the container-structure-test schema version `2.0.0`. ContainerHive supports the following test types:
 
 ### Command tests
 
@@ -155,7 +155,7 @@ commandTests:
 
 ## Rendered output
 
-During `ch generate`, test templates are rendered to `dist/<image>/<tag>/tests/`:
+During `ch generate`, ContainerHive renders test templates to `dist/<image>/<tag>/tests/`:
 
 ```
 dist/my-image/latest/tests/
@@ -163,6 +163,6 @@ dist/my-image/latest/tests/
 └── variant.yml     # from variant-level test.yml.gotpl (if present)
 ```
 
-These rendered files are consumed by `ch test` using container-structure-test.
+`ch test` reads these rendered files and runs them with container-structure-test.
 
 For more on running tests, see [Container Structure Tests](../usage/testing.md).
