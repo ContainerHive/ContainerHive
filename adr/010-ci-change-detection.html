@@ -2199,30 +2199,30 @@
 <tr><td><strong>Date</strong></td><td>2026-10-30</td></tr>
 </table>
 <h1 id="change-detection-in-generated-ci-pipelines">Change detection in generated CI pipelines</h1>
-<h2 id="context-and-problem-statement">Context and problem statement</h2>
+<h2 id="context-and-problem-statement">Context and Problem Statement</h2>
 <p>Generated pipelines build every image on every merge or pull request, even when only one leaf image changed. ContainerHive knows the dependency graph, so it can compute the affected images: the changed images and all their dependents. How should the generated pipelines leave out the other images, given that GitHub Actions decides at run time and GitLab decides which jobs exist when it creates the pipeline?</p>
-<h2 id="decision-drivers">Decision drivers</h2>
+<h2 id="decision-drivers">Decision Drivers</h2>
 <ul>
-<li>Only jobs for affected images should run; on GitLab the pipeline should not even contain them.</li>
+<li>Only jobs for affected images should run; on GitLab they should not even be created.</li>
 <li>The set of images a job builds against must match the jobs that exist. A dependent resolves its dependency to the <code>-build.&lt;id&gt;</code> tag only if that dependency is rebuilt in the pipeline.</li>
 <li>Keep the generated pipeline structure and the default branch behavior unchanged.</li>
 </ul>
-<h2 id="considered-options">Considered options</h2>
+<h2 id="considered-options">Considered Options</h2>
 <ul>
 <li>GitLab: static <code>rules:changes</code> per job, generated from the dependency graph</li>
 <li>GitLab: dynamic child pipeline rendered at run time for the affected images</li>
 <li>Jobs always exist and exit early for unaffected images</li>
 </ul>
-<h2 id="decision-outcome">Decision outcome</h2>
+<h2 id="decision-outcome">Decision Outcome</h2>
 <p>Chosen option: "static <code>rules:changes</code> per job" for GitLab, and job <code>if:</code> conditions on a <code>generate</code> job output for GitHub. Both read the same rules from <code>ch changes</code>.</p>
 <p>The <code>generate</code> job writes <code>dist/changes.json</code>. <code>build</code>, <code>test</code>, <code>finalize</code> and <code>sbom</code> only process affected images, and a dependency outside the affected set resolves to its production tag.</p>
-<p>GitLab cannot negate globs in <code>rules:changes</code>, so a rule cannot match any file outside the image directories. GitLab therefore runs <code>ch changes --unmatched ignore --strict</code>, which keeps the affected set within the jobs GitLab created. On GitHub, unmatched files rebuild every image, the safer default. The generated GitLab pipeline runs as branch pipelines, so the rules apply to push pipelines of non-default branches and compare to the default branch.</p>
-<h2 id="pros-and-cons-of-the-options">Pros and cons of the options</h2>
+<p>GitLab cannot negate globs in <code>rules:changes</code>, so a rule cannot match "any file outside the image directories". GitLab therefore runs <code>ch changes --unmatched ignore --strict</code>, which keeps the affected set within the jobs GitLab created. On GitHub, unmatched files rebuild every image, the safer default. The generated GitLab pipeline runs as branch pipelines, so the rules apply to push pipelines of non-default branches and compare to the default branch.</p>
+<h2 id="pros-and-cons-of-the-options">Pros and Cons of the Options</h2>
 <h3 id="gitlab-static-ruleschanges-per-job">GitLab: static <code>rules:changes</code> per job</h3>
 <ul>
 <li>Good, because GitLab never creates the jobs, and the pipeline keeps its shape and its MR widgets.</li>
 <li>Good, because the paths come from the same graph as the build order.</li>
-<li>Bad, because GitLab ignores unmatched files, unlike GitHub.</li>
+<li>Bad, because unmatched files are ignored on GitLab, unlike on GitHub.</li>
 <li>Bad, because <code>compare_to</code> with variables needs GitLab 17.2 or later.</li>
 </ul>
 <h3 id="gitlab-dynamic-child-pipeline">GitLab: dynamic child pipeline</h3>
