@@ -2953,14 +2953,14 @@ YAML by hand.</p>
 <h3 id="how-it-works">How it works</h3>
 <ol>
 <li>ContainerHive discovers your project and resolves image dependencies.</li>
-<li>Jobs run as soon as the jobs they need have finished: an image's build waits for the images it depends on, its tests wait for its build. On GitLab, each image gets one stage, named after the image and ordered by dependency depth, that groups its build, test and manifest jobs.</li>
+<li>Jobs run as soon as the jobs they need have finished: an image's build waits for the images it depends on, its tests wait for its build. On GitLab, each image gets one stage, named after the image and ordered by dependency depth, that groups its build, test, and manifest jobs.</li>
 <li>For each image, the pipeline includes jobs for building (per-platform), creating multi-arch manifests, and running
    tests.</li>
 <li>If an image has a <code>latest_alias</code> configured, the highest semantic version tag is automatically retagged as the
    specified alias (e.g., <code>latest</code>, <code>stable</code>).</li>
 <li>The generated pipeline references the ContainerHive container image to run all commands.</li>
-<li>Before builds, Dockerfiles are linted with hadolint (enabled by default). Lint failures gate the build stage.</li>
-<li>After successful builds, an HTML and JSON report is generated and published to GitHub Pages or GitLab Pages.</li>
+<li>Before builds, hadolint lints the Dockerfiles (enabled by default). Lint failures gate the build stage.</li>
+<li>After successful builds, the pipeline generates an HTML and JSON report and publishes it to GitHub Pages or GitLab Pages.</li>
 </ol>
 <h3 id="options">Options</h3>
 <table>
@@ -2977,7 +2977,7 @@ YAML by hand.</p>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--output</code></td>
-<td style="text-align: left;">Output file path (default: stdout)</td>
+<td style="text-align: left;">Output path (default: stdout)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--template-dir</code></td>
@@ -2989,11 +2989,11 @@ YAML by hand.</p>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--version</code></td>
-<td style="text-align: left;">ContainerHive CLI version to use (default: current version)</td>
+<td style="text-align: left;">ContainerHive version to use (default: current version)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--image-name</code></td>
-<td style="text-align: left;">Container image name for the CLI (default: <code>ghcr.io/containerhive/containerhive</code> for <code>github</code>, <code>registry.gitlab.com/containerhive/containerhive</code> for <code>gitlab</code>)</td>
+<td style="text-align: left;">Container image name for <code>ch</code> (default: <code>ghcr.io/containerhive/containerhive</code> for <code>github</code>, <code>registry.gitlab.com/containerhive/containerhive</code> for <code>gitlab</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -3011,13 +3011,13 @@ context.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ch<span class="w"> </span>template<span class="w"> </span>custom<span class="w"> </span>--template<span class="w"> </span>my-template.gotpl<span class="w"> </span>--output<span class="w"> </span>output.yml
 </span></code></pre></div>
 <p>The <code>--output</code> value is itself rendered as a Go template with the same context as the template file, so the
-destination can be derived from the project:</p>
+destination can use values from the project:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ch<span class="w"> </span>template<span class="w"> </span>custom<span class="w"> </span>--template<span class="w"> </span>image.gotpl<span class="w"> </span>--output<span class="w"> </span><span class="s1">'foo/{{ .Image.Name }}.yml'</span>
 </span></code></pre></div>
-<p>When the output path references <code>.Image</code>, the template is rendered once per image and one file is written per
-image — <code>.Image</code> is bound to the current image in both the output path and the template content. Without
-<code>.Image</code>, a single render writes a single file (and <code>.Image</code> is not available in the content). Missing parent
-directories in the output path are created automatically.</p>
+<p>When the output path references <code>.Image</code>, <code>ch</code> renders the template once per image and writes one file per
+image — <code>.Image</code> refers to the current image in both the output path and the template content. Without
+<code>.Image</code>, a single render writes a single file (and <code>.Image</code> is not available in the content). <code>ch</code> creates missing parent
+directories in the output path automatically.</p>
 <h3 id="template-context">Template context</h3>
 <p>Custom templates receive a <code>CIContext</code> with the following fields:</p>
 <table>
@@ -3052,7 +3052,7 @@ directories in the output path are created automatically.</p>
 <tr>
 <td style="text-align: left;"><code>Artifacts</code></td>
 <td style="text-align: left;">bool</td>
-<td style="text-align: left;">Whether build artifacts are passed between jobs (set by <code>template ci --artifacts</code>)</td>
+<td style="text-align: left;">Whether jobs pass build artifacts to each other (set by <code>template ci --artifacts</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>TemplateOptions</code></td>
@@ -3077,12 +3077,12 @@ directories in the output path are created automatically.</p>
 <tr>
 <td style="text-align: left;"><code>Version</code></td>
 <td style="text-align: left;">string</td>
-<td style="text-align: left;">CH CLI version used in CI templates — only set by <code>template ci</code></td>
+<td style="text-align: left;"><code>ch</code> version used in CI templates — only set by <code>template ci</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>ImageName</code></td>
 <td style="text-align: left;">string</td>
-<td style="text-align: left;">Container image name for the CH CLI — only set by <code>template ci</code></td>
+<td style="text-align: left;">Container image name for <code>ch</code> — only set by <code>template ci</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>ProjectPath</code></td>
@@ -3129,7 +3129,7 @@ directories in the output path are created automatically.</p>
 <tr>
 <td style="text-align: left;"><code>Platforms</code></td>
 <td style="text-align: left;">list</td>
-<td style="text-align: left;">Target platforms: union of the base tag and variant platforms. Plain linux platforms are shortened to the architecture (<code>amd64</code>), others keep their full value (<code>linux/arm/v7</code>); use <code>platform_id</code> for identifiers</td>
+<td style="text-align: left;">Target platforms: union of the base tag and variant platforms. Plain <code>linux</code> platforms shorten to the architecture (<code>amd64</code>), others keep their full value (<code>linux/arm/v7</code>); use <code>platform_id</code> for identifiers</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>ReadmePath</code></td>
@@ -3241,7 +3241,7 @@ directories in the output path are created automatically.</p>
 <tbody>
 <tr>
 <td style="text-align: left;"><code>ChCmd()</code></td>
-<td style="text-align: left;">The <code>ch</code> command prefix, including <code>-p &lt;project&gt;</code> when a project path is set</td>
+<td style="text-align: left;">The <code>ch</code> command prefix, including <code>-p &lt;project&gt;</code> when you set a project path</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>Dist()</code></td>
@@ -3328,9 +3328,9 @@ generates:</p>
 </ul>
 <h3 id="github-pages">GitHub Pages</h3>
 <p>The HTML report is automatically deployed to GitHub Pages. Your repository must have Pages enabled in settings with the
-source set to "GitHub Actions".</p>
+source set to <strong>GitHub Actions</strong>.</p>
 <h3 id="gitlab-pages">GitLab Pages</h3>
-<p>The report is uploaded as a GitLab Pages artifact and exposed as "ContainerHive Report" in the merge request widget. The
+<p>The pipeline uploads the report as a GitLab Pages artifact and exposes it as "ContainerHive Report" in the merge request widget. The
 JSON report is also available as an artifact.</p>
 <h2 id="lint-job">Lint job</h2>
 <p>By default, the generated CI pipeline includes a <code>lint</code> job that runs after the <code>generate</code> stage and before any build
@@ -3348,12 +3348,12 @@ artifact that GitLab renders inline on merge requests. The report uses the <code
 <p>Lint failures still cause the job to fail and gate subsequent build jobs. Without the <code>--format</code> flag, findings only
 appear in the workflow log — using <code>--format github-actions</code> makes them visible on the changed lines in the PR.</p>
 <h3 id="disabling-linting">Disabling linting</h3>
-<p>To disable the lint job entirely, set <code>ci_lint</code> to <code>false</code> in your <code>hive.yml</code>:</p>
+<p>To turn off the lint job entirely, set <code>ci_lint</code> to <code>false</code> in your <code>hive.yml</code>:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nt">template_options</span><span class="p">:</span>
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="nt">ci_lint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 </span></code></pre></div>
 <h2 id="reducing-sbom-size">Reducing SBOM size</h2>
-<p>syft attaches CPEs to every component by default, which is a meaningful contributor to SBOM size on images with
+<p>Syft attaches CPEs to every component by default, which is a meaningful contributor to SBOM size on images with
 many packages. Set <code>ci_sbom_generate_cpes</code> to <code>false</code> to pass <code>--no-cpe</code> to <code>ch sbom</code> in the generated GitLab CI
 pipeline, trading CPE-based vulnerability matching for a smaller artifact — useful if you're running into GitLab's
 SBOM artifact size limits:</p>
@@ -3361,12 +3361,12 @@ SBOM artifact size limits:</p>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="nt">ci_sbom_generate_cpes</span><span class="p">:</span><span class="w"> </span><span class="s">"false"</span>
 </span></code></pre></div>
 <h2 id="cancelling-outdated-pipelines">Cancelling outdated pipelines</h2>
-<p>By default, when a new pipeline is triggered on the same branch, in-progress pipelines from earlier commits are
-automatically cancelled to save CI resources. This behaviour is controlled by the <code>ci_cancel_outdated</code> option.</p>
+<p>By default, when a new pipeline starts on the same branch, the CI system cancels in-progress pipelines from earlier
+commits to save CI resources. The <code>ci_cancel_outdated</code> option controls this behaviour.</p>
 <h3 id="github-actions">GitHub Actions</h3>
 <p>The generated workflow uses a <code>concurrency</code> group scoped to the workflow and branch. On a push to the default branch,
-a new run cancels the previous in-progress run. Pull request runs use a unique group per run, so PR behaviour is
-unchanged (no cancellation, no queueing).</p>
+a new run cancels the previous in-progress run. Pull request runs use a unique group per run, so PR behaviour stays the
+same (no cancellation, no queueing).</p>
 <p>Requires <code>actions: read</code> permission (included in the generated workflow).</p>
 <h3 id="gitlab-ci">GitLab CI</h3>
 <p>The generated pipeline sets <code>workflow:auto_cancel:on_new_commit: interruptible</code> (GitLab 16.9+) and marks all jobs as
@@ -3374,7 +3374,7 @@ unchanged (no cancellation, no queueing).</p>
 pipelines on the same ref, regardless of the project-level "Auto-cancel redundant pipelines" setting.</p>
 <p>Note: GitLab's auto-cancel mechanism applies per ref. A new push to a merge request also cancels that MR's
 superseded pipeline. There is no clean way to restrict cancellation to the default branch only.</p>
-<p>To disable, set <code>ci_cancel_outdated</code> to <code>false</code> in your <code>hive.yml</code>:</p>
+<p>To turn it off, set <code>ci_cancel_outdated</code> to <code>false</code> in your <code>hive.yml</code>:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nt">template_options</span><span class="p">:</span>
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="nt">ci_cancel_outdated</span><span class="p">:</span><span class="w"> </span><span class="s">"false"</span>
 </span></code></pre></div>
@@ -3407,14 +3407,14 @@ It does not start on GitHub-hosted runners, because they restrict unprivileged u
 <a href="https://github.com/ContainerHive/helper-images/blob/main/images/buildkit/README.md"><code>buildkit</code></a> helper image. Use
 <code>ci_buildkit_image</code> and <code>ci_buildkit_version</code> to pin another one, for example the upstream <code>moby/buildkit</code>.</p>
 <h2 id="sharding-build-and-test-jobs">Sharding build and test jobs</h2>
-<p>For GitLab CI, <code>ci_build_shards</code> and <code>ci_test_shards</code> set an upper bound on <code>parallel: N</code> for each build/test job. The
-actual value is capped per image to the number of shard units (base + variant tags) that image has, so images with fewer
+<p>For GitLab CI, <code>ci_build_shards</code> and <code>ci_test_shards</code> set an upper bound on <code>parallel: N</code> for each build/test job. <code>ch</code> caps the
+actual value per image at the number of shard units (base + variant tags) that image has, so images with fewer
 tags than the configured value never spawn empty jobs that no-op. See <a href="sharding.html">Split work across shards</a> for the
-full picture; the template option is set the same way as <code>ci_lint</code> above:</p>
-<p>Generated build and test jobs are split by platform and pass <code>--platform</code> to <code>ch</code>, which skips tags and variants that do
+full picture; you set the template option the same way as <code>ci_lint</code> earlier on this page:</p>
+<p>Generated build and test jobs run once per platform and pass <code>--platform</code> to <code>ch</code>, which skips tags and variants that do
 not support that platform (see <a href="multi-platform.html#selecting-platforms-with-platform">Selecting platforms</a>).
 Generated test jobs run on matching architecture runners. In GitLab, each job extends a shared
-<code>.test-&lt;platform&gt;</code> (and <code>.build-&lt;platform&gt;</code>) base, which can be extended in your root <code>.gitlab-ci.yml</code> to add runner
+<code>.test-&lt;platform&gt;</code> (and <code>.build-&lt;platform&gt;</code>) base, which you can extend in your root <code>.gitlab-ci.yml</code> to add runner
 tags. <code>&lt;platform&gt;</code> is the platform with <code>linux/</code> dropped for plain architectures and <code>/</code> replaced by <code>-</code> otherwise:
 <code>amd64</code>, <code>arm64</code>, <code>linux-arm-v7</code>, <code>windows-amd64</code>. Job IDs and artifact names use the same form.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nt">.test-arm64</span><span class="p">:</span>
@@ -3425,8 +3425,8 @@ tags. <code>&lt;platform&gt;</code> is the platform with <code>linux/</code> dro
 </span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">  </span><span class="nt">ci_test_shards</span><span class="p">:</span><span class="w"> </span><span class="s">"5"</span>
 </span></code></pre></div>
 <h2 id="registry-retention">Registry retention</h2>
-<p>Every generated pipeline pushes per-platform intermediate images and, when using <code>--build-id</code>, snapshot manifests and
-aliases into the registry. These accumulate over time — even for MRs that are never merged. Since <code>ch test</code> and
+<p>Every generated pipeline pushes per-platform intermediate images into the registry, and with <code>--build-id</code> also snapshot
+manifests and aliases. These accumulate over time — even for MRs that are never merged. Since <code>ch test</code> and
 <code>ch finalize</code> need to pull these images, skipping pushes is not an option. Instead, configure a registry-level
 retention policy to automatically clean up snapshot images after a few days.</p>
 <p>See <a href="registry-retention.html">Clean up registry images with retention policies</a> for per-provider setup instructions.</p>
