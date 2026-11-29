@@ -71,13 +71,15 @@ jobs:
           # The detector only sees modules whose source is extracted in the
           # module cache (it skips entries without Dir), so this output
           # depends on the cache state of the machine. Reproduce the NOTICE
-          # locally with a fresh GOPATH so the result matches CI:
-          #   GOPATH=$(mktemp -d) go mod download
-          #   GOPATH=$(mktemp -d) sh -c 'go mod download && go list -m -json all |
-          #     go tool go-licence-detector -includeIndirect \
-          #     -rules .github/licence-rules.json \
-          #     -overrides .github/licence-overrides.json \
-          #     -noticeOut NOTICE_DEPS -noticeTemplate .github/NOTICE.tmpl'
+          # locally with a fresh GOPATH so the result matches CI. This writes
+          # NOTICE the same way the steps below assemble it:
+          #   sh -c 'export GOPATH=$(mktemp -d) && go mod download &&
+          #     go list -m -json all | go tool go-licence-detector -includeIndirect \
+          #       -rules .github/licence-rules.json \
+          #       -overrides .github/licence-overrides.json \
+          #       -noticeOut NOTICE_DEPS -noticeTemplate .github/NOTICE.tmpl &&
+          #     { cat LICENSE; echo ""; echo "----"; echo ""; cat NOTICE_DEPS; } > NOTICE &&
+          #     rm NOTICE_DEPS'
           set -o pipefail
           go list -m -json all | go tool go-licence-detector \
             -includeIndirect \
