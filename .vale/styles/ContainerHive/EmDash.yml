@@ -1,0 +1,22 @@
+# No em dashes in ContainerHive docs. Readers take them as a sign of careless
+# or AI-generated writing. Use a comma, a colon, parentheses, or a new sentence.
+extends: existence
+message: "Don't use an em dash. Use a comma, a colon, parentheses, or a new sentence."
+link: 'https://developers.google.com/style/dashes'
+level: error
+nonword: true
+tokens:
+  - '—'
+tests:
+  - name: flags a spaced em dash
+    input: The registry starts on demand — no setup needed.
+    contains: "Don't use an em dash."
+  - name: flags an unspaced em dash
+    input: The registry starts on demand—no setup needed.
+    contains: "Don't use an em dash."
+  - name: accepts a colon instead
+    input: "The registry starts on demand: no setup needed."
+    want: ''
+  - name: leaves hyphens and en dashes in ranges alone
+    input: Supports versions 1–3 and multi-arch builds.
+    want: ''
