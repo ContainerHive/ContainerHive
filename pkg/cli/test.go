@@ -56,7 +56,11 @@ func testCmd() *cli.Command {
 			// zstd layers need the containerd image store. Fail before any
 			// build or test work when the daemon cannot store them, instead
 			// of an obscure daemon error at docker load time.
-			if project.Config.Registry != nil && project.Config.Registry.Compression == model.CompressionZstd {
+			zstd, err := buildsZstdLayers(project.Config.Registry)
+			if err != nil {
+				return err
+			}
+			if zstd {
 				dockerClient, err := docker.NewClient()
 				if err != nil {
 					return fmt.Errorf("failed to create Docker client: %w", err)
@@ -115,4 +119,24 @@ func testCmd() *cli.Command {
 			return nil
 		},
 	}
+}
+
+// buildsZstdLayers reports whether a build of this config produces zstd
+// layers. It resolves registry.compression against the registry address the
+// build uses (CONTAINER_HIVE_REGISTRY first in CI, then registry.address),
+// so a Docker Hub config that degrades to gzip does not trigger the zstd
+// support check.
+func buildsZstdLayers(config *model.RegistryConfig) (bool, error) {
+	if config == nil {
+		return false, nil
+	}
+	address := config.Address
+	if envAddr := os.Getenv("CONTAINER_HIVE_REGISTRY"); os.Getenv("CI") != "" && envAddr != "" {
+		address = envAddr
+	}
+	compression, _, err := config.EffectiveCompression(address)
+	if err != nil {
+		return false, fmt.Errorf("invalid registry.compression: %w", err)
+	}
+	return compression == model.CompressionZstd, nil
 }
