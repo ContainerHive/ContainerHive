@@ -1,6 +1,6 @@
 # Renovate integration
 
-ContainerHive ships a [Renovate](https://docs.renovatebot.com/) preset that enables automated version bump PRs for the `versions:` entries in your `image.yml` files. It uses the [regex manager](https://docs.renovatebot.com/modules/manager/regex/) together with inline comments to identify which values to track and how.
+ContainerHive ships a [Renovate](https://docs.renovatebot.com/) preset that enables automated version bump PRs for the `versions:` entries in your `image.yml` files. It uses the [`regex` manager](https://docs.renovatebot.com/modules/manager/regex/) together with inline comments to identify which values to track and how.
 
 ## Setup
 
