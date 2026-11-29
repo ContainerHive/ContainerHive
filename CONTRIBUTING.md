@@ -57,7 +57,7 @@ Use `./hack/release-snapshot.sh` to publish a snapshot image from any git ref or
 choice, for example your company registry. See the [snapshot release guide](./docs/development/snapshot-release.md).
 
 ## License
-By contributing, you agree to license your contributions under its GPL-3.0.
+By contributing, you agree to license your contributions under its [AGPL-3.0](https://github.com/ContainerHive/ContainerHive/blob/main/LICENSE).
 
 
 
