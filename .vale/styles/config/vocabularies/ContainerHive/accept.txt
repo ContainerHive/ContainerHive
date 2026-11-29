@@ -18,6 +18,7 @@ Docker Hub
 doublestar
 ECR
 env
+GitHub
 GitHub Actions
 GitHub Container Registry
 GitHub Pages
