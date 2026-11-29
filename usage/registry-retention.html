@@ -1219,10 +1219,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#recommended-retention-windows" class="md-nav__link">
+  <a href="#recommended-retention-periods" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Recommended retention windows
+        Recommended retention periods
       
     </span>
   </a>
@@ -2302,10 +2302,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#recommended-retention-windows" class="md-nav__link">
+  <a href="#recommended-retention-periods" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Recommended retention windows
+        Recommended retention periods
       
     </span>
   </a>
@@ -2483,7 +2483,7 @@ retention policies to keep your registry tidy.</p>
 <ol>
 <li><code>ch build</code> pushes per-platform intermediate images so <code>ch test</code> can pull them back for validation.</li>
 <li><code>ch finalize</code> creates multi-arch manifests and pushes semantic version aliases.</li>
-<li>With <code>--build-id</code>, all tags are suffixed with <code>-build.&lt;id&gt;</code> (e.g. <code>1.0.0-build.mr-42</code>), so each MR/PR run leaves
+<li>With <code>--build-id</code>, every tag gets the suffix <code>-build.&lt;id&gt;</code> (e.g. <code>1.0.0-build.mr-42</code>), so each MR/PR run leaves
    permanent, distinct tags behind — even if the MR is never merged.</li>
 </ol>
 <p>Because skipping these pushes would break the test and finalize steps, the recommended approach is to configure
@@ -2539,7 +2539,7 @@ retention policies on the registry itself to automatically clean up images after
 </table>
 <p>To target snapshot images for cleanup without touching production tags, match tags containing <code>-build.</code> as the
 infix — for example <code>*-build.*</code> — or filter by image name pattern.</p>
-<h2 id="recommended-retention-windows">Recommended retention windows</h2>
+<h2 id="recommended-retention-periods">Recommended retention periods</h2>
 <table>
 <thead>
 <tr>
@@ -2634,13 +2634,13 @@ not accidentally protected — this is rarely an issue since build-ID tags are t
    a <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">personal access token</a>
    (classic) with the <code>delete:packages</code> scope — or a fine-grained token with <code>packages: write</code> on the target org.</li>
 <li>Store it as a repository secret named <code>DELETE_PACKAGES_TOKEN</code>.</li>
-<li>Add the workflow above to <code>.github/workflows/cleanup.yml</code> and adjust <code>org-name</code> and <code>image-name</code> as needed.</li>
+<li>Add the preceding workflow to <code>.github/workflows/cleanup.yml</code> and adjust <code>org-name</code> and <code>image-name</code> as needed.</li>
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">Permissions required</p>
 </div>
-<p>The built-in <code>GITHUB_TOKEN</code> does not have permission to delete packages. A PAT or a fine-grained token
-with <code>packages: write</code> is required. The <code>org-name</code> field is only needed for organization-owned registries —
+<p>The built-in <code>GITHUB_TOKEN</code> does not have permission to delete packages. You need a PAT or a fine-grained token
+with <code>packages: write</code>. Only organization-owned registries need the <code>org-name</code> field —
 remove it for user accounts.</p>
 <h3 id="amazon-elastic-container-registry-ecr">Amazon Elastic Container Registry (ECR)</h3>
 <p>ECR supports <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html">lifecycle policies</a>
@@ -2680,7 +2680,7 @@ that automatically expire images. Create a lifecycle policy JSON file matching t
 </span><span id="__span-2-33"><a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a><span class="w">  </span><span class="p">]</span>
 </span><span id="__span-2-34"><a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>Apply it with the AWS CLI:</p>
+<p>Apply it with the AWS command-line tool:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>aws<span class="w"> </span>ecr<span class="w"> </span>put-lifecycle-policy<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span>--repository-name<span class="w"> </span>your-repo<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span>--lifecycle-policy-text<span class="w"> </span>file://lifecycle-policy.json
@@ -2722,7 +2722,7 @@ delete tags matching your snapshot pattern on a schedule.</p>
 </span></code></pre></div>
 <p>For a ready-made solution, consider the
 <a href="https://github.com/lostutils/docker-hub-delete-tags">docker-hub-delete-tags</a> action or similar community tools
-that support regex-based tag deletion.</p>
+that support regular-expression-based tag deletion.</p>
 <div class="admonition warning">
 <p class="admonition-title">Rate limits</p>
 <p>Docker Hub API rate limits apply. For projects with many tags, batch deletions and space your API calls
@@ -2732,7 +2732,7 @@ to avoid hitting limits.</p>
 <p>For self-hosted OCI registries (zot, Distribution, Quay, JFrog Artifactory, etc.), use the registry's own tag
 management API or a scheduled job that iterates tags and deletes those matching your snapshot pattern.</p>
 <p>If you use BuildKit with a registry cache backend (configured via <code>cache.ref</code> in <code>hive.yml</code>), the cache repository
-will also grow over time. Set up a separate, longer-lived retention policy (e.g. 3 weeks) on the cache repository
+also grows over time. Set up a separate, longer-lived retention policy (e.g. 3 weeks) on the cache repository
 to keep recent layers while discarding stale ones.</p>
 <h2 id="links">Links</h2>
 <ul>
