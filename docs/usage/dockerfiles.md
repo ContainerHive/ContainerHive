@@ -2,11 +2,11 @@
 
 ContainerHive renders Dockerfiles as part of `ch generate`. This page covers how versions, build arguments, secrets, and inter-image dependencies work in your Dockerfiles.
 
-## Plain Dockerfiles vs templates
+## Plain Dockerfiles versus templates
 
 ContainerHive supports both plain Dockerfiles and Go template Dockerfiles:
 
-- **`Dockerfile`** — copied as-is. Versions and build args are passed as Docker `ARG`s.
+- **`Dockerfile`** — copied as-is. `ch` passes versions and build args as Docker `ARG`s.
 - **`Dockerfile.gotpl`** — rendered as a Go template before building. Has access to template variables and functions in addition to Docker `ARG`s.
 
 The `.gotpl` extension is optional. Use it only when you need Go template features like `resolve_base` or conditional logic. For most cases, plain Dockerfiles with `ARG` are sufficient.
@@ -17,7 +17,7 @@ The `.gotpl` extension is optional. Use it only when you need Go template featur
 
 ## Using versions
 
-Versions defined in `image.yml` are automatically converted to Docker build arguments with an uppercase `_VERSION` suffix. Hyphens in the key name are replaced with underscores.
+ContainerHive automatically converts versions defined in `image.yml` to Docker build arguments with an uppercase `_VERSION` suffix, and replaces hyphens in the key name with underscores.
 
 Given this `image.yml`:
 
@@ -51,7 +51,7 @@ tags:
 
 ## Using build arguments
 
-Build arguments from `image.yml` are passed directly to Docker without any name transformation:
+ContainerHive passes build arguments from `image.yml` directly to Docker without any name transformation:
 
 ```yaml
 build_args:
@@ -65,7 +65,7 @@ RUN echo "${foo}"
 
 ## Using secrets
 
-Secrets defined in `image.yml` are mounted via BuildKit's secret mount mechanism:
+BuildKit's secret mount mechanism mounts the secrets defined in `image.yml`:
 
 ```yaml
 secrets:
@@ -98,7 +98,7 @@ FROM __hive__/ubuntu:22.04
 RUN apt-get update && apt-get install -y curl
 ```
 
-ContainerHive resolves these references to local OCI layout contexts during the build, so inter-image dependencies don't need to be pushed to an external registry.
+ContainerHive resolves these references to local OCI layout contexts during the build, so you don't need to push inter-image dependencies to an external registry.
 
 ### Variant parent references
 
