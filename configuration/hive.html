@@ -2609,8 +2609,8 @@
 
 
 <h1 id="configure-your-project">Configure your project</h1>
-<p>The <code>hive.yml</code> file is the project-level configuration file. It must be placed at the root of your ContainerHive project.</p>
-<p>A JSON schema is published to <a href="https://schema-nest.timo-reymann.de/schemas/json-schema/containerhive-project/latest?tab=setup">SchemaNest</a> and can be referenced directly at <a href="https://schema-nest.timo-reymann.de/api/schema/json-schema/containerhive-project/latest">schema-nest.timo-reymann.de/api/schema/json-schema/containerhive-project/latest</a>.</p>
+<p>The <code>hive.yml</code> file is the project-level configuration file. Place it at the root of your ContainerHive project.</p>
+<p><a href="https://schema-nest.timo-reymann.de/schemas/json-schema/containerhive-project/latest?tab=setup">SchemaNest</a> hosts a JSON schema, which you can reference directly at <a href="https://schema-nest.timo-reymann.de/api/schema/json-schema/containerhive-project/latest">schema-nest.timo-reymann.de/api/schema/json-schema/containerhive-project/latest</a>.</p>
 <h2 id="example">Example</h2>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">buildkit</span><span class="p">:</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">address</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tcp://127.0.0.1:8372</span>
@@ -2735,7 +2735,7 @@
 <h3 id="cache_dir-version_cache_ttl"><code>cache_dir</code> / <code>version_cache_ttl</code></h3>
 <p>Configuration for ContainerHive's own local cache of external version lookups made by
 <a href="image.html#tag_ranges"><code>tag_ranges</code></a>. This is <strong>not</strong> the build cache configured by
-<a href="#cache"><code>cache</code></a> above.</p>
+<a href="#cache"><code>cache</code></a> earlier on this page.</p>
 <table>
 <thead>
 <tr>
@@ -2748,7 +2748,7 @@
 <tr>
 <td style="text-align: left;"><code>cache_dir</code></td>
 <td style="text-align: left;">string</td>
-<td style="text-align: left;">Directory for the version cache. Relative paths are resolved against the project root. Overridden by the <code>CONTAINER_HIVE_CACHE_DIR</code> environment variable, which always wins. Defaults to the XDG cache directory (e.g. <code>~/.cache/containerhive</code> on Linux).</td>
+<td style="text-align: left;">Directory for the version cache. <code>ch</code> resolves relative paths against the project root. Overridden by the <code>CONTAINER_HIVE_CACHE_DIR</code> environment variable, which always wins. Defaults to the XDG cache directory (e.g. <code>~/.cache/containerhive</code> on Linux).</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>version_cache_ttl</code></td>
@@ -2865,10 +2865,10 @@
 </tbody>
 </table>
 <h4 id="precedence">Precedence</h4>
-<p>Custom labels can be declared at four scopes. They merge from least to most specific, so deeper scopes override shallower ones:</p>
+<p>You can declare custom labels at four scopes. They merge from least to most specific, so deeper scopes override shallower ones:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>project labels &lt; image labels &lt; tag labels &lt; variant labels
 </span></code></pre></div>
-<p>Standard auto-derived OCI keys (the table above plus the structured project fields like <code>vendor</code>) always win over a custom-map entry with the same key.</p>
+<p>Standard auto-derived OCI keys (the preceding table plus the structured project fields like <code>vendor</code>) always win over a custom-map entry with the same key.</p>
 <h3 id="template_options"><code>template_options</code></h3>
 <p>Custom key-value variables available in CI and custom templates via the <code>option</code> function.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">template_options</span><span class="p">:</span>
@@ -2894,7 +2894,7 @@
 <tr>
 <td style="text-align: left;"><code>ci_buildkit_version</code></td>
 <td style="text-align: left;"><em>(release series of the go.mod dependency, e.g. <code>v0.34</code>)</em></td>
-<td style="text-align: left;">BuildKit image tag. With a custom <code>ci_buildkit_image</code> and no version, the exact go.mod version (e.g. <code>v0.34.0</code>) is used</td>
+<td style="text-align: left;">BuildKit image tag. With a custom <code>ci_buildkit_image</code> and no version, <code>ch</code> uses the exact go.mod version (e.g. <code>v0.34.0</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>ci_dind_image</code></td>
@@ -2980,7 +2980,7 @@
 </table>
 <p>User-provided values override built-in defaults.</p>
 <h3 id="lint"><code>lint</code></h3>
-<p>Configuration for <a href="../usage/cli.html#lint"><code>ch lint</code></a>, which runs <a href="https://github.com/hadolint/hadolint">hadolint</a> against plain Dockerfiles in the project. Templated Dockerfiles (e.g. <code>Dockerfile.gotpl</code>) are skipped — hadolint cannot parse Go template syntax.</p>
+<p>Configuration for <a href="../usage/cli.html#lint"><code>ch lint</code></a>, which runs <a href="https://github.com/hadolint/hadolint">hadolint</a> against plain Dockerfiles in the project. <code>ch lint</code> skips templated Dockerfiles (e.g. <code>Dockerfile.gotpl</code>) — hadolint cannot parse Go template syntax.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">lint</span><span class="p">:</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="nt">failure_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">warning</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="nt">ignored</span><span class="p">:</span>
