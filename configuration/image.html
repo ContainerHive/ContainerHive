@@ -2663,8 +2663,8 @@
 
 
 <h1 id="define-your-images">Define your images</h1>
-<p>Each image is defined by an <code>image.yml</code> file located at <code>images/&lt;image-name&gt;/image.yml</code>.</p>
-<p>A JSON schema is published to <a href="https://schema-nest.timo-reymann.de/schemas/json-schema/containerhive-image/latest?tab=setup">SchemaNest</a> and can be referenced directly at <a href="https://schema-nest.timo-reymann.de/api/schema/json-schema/containerhive-image/latest">schema-nest.timo-reymann.de/api/schema/json-schema/containerhive-image/latest</a>.</p>
+<p>An <code>image.yml</code> file at <code>images/&lt;image-name&gt;/image.yml</code> defines each image.</p>
+<p><a href="https://schema-nest.timo-reymann.de/schemas/json-schema/containerhive-image/latest?tab=setup">SchemaNest</a> hosts a JSON schema, which you can reference directly at <a href="https://schema-nest.timo-reymann.de/api/schema/json-schema/containerhive-image/latest">schema-nest.timo-reymann.de/api/schema/json-schema/containerhive-image/latest</a>.</p>
 <h2 id="example">Example</h2>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">tags</span><span class="p">:</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.13.7</span>
@@ -2739,7 +2739,7 @@
 <h3 id="tag_ranges"><code>tag_ranges</code></h3>
 <p>Generates tags automatically from an external version source (a JSON feed, an OCI
 registry, or GitHub releases), instead of listing every tag by hand. Resolution happens
-at discovery time (<code>ch generate</code>, <code>ch build</code>, ...) and requires network access unless a
+at discovery time (such as <code>ch generate</code> and <code>ch build</code>) and requires network access unless a
 warm cache is available.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">tag_ranges</span><span class="p">:</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">tag_name</span><span class="p">:</span><span class="w"> </span><span class="s">"{{.major}}.{{.minor}}"</span>
@@ -2800,7 +2800,7 @@ patch of each minor — each with its own <code>NODEJS_VERSION</code>, <code>NPM
 <tr>
 <td style="text-align: left;"><code>select</code></td>
 <td style="text-align: left;">object</td>
-<td style="text-align: left;">How many versions to keep per semantic version level. <strong>Required</strong> when <code>source</code> is set. See below.</td>
+<td style="text-align: left;">How many versions to keep per semantic version level. <strong>Required</strong> when you set <code>source</code>. See below.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>filter</code></td>
@@ -2857,12 +2857,12 @@ patch of each minor — each with its own <code>NODEJS_VERSION</code>, <code>NPM
 <tr>
 <td style="text-align: left;"><code>headers</code></td>
 <td style="text-align: left;">map</td>
-<td style="text-align: left;">Extra request headers for <code>type: json</code>. Values support <code>$VAR</code> / <code>${VAR}</code> environment expansion, so a token never has to be inlined.</td>
+<td style="text-align: left;">Extra request headers for <code>type: json</code>. Values support <code>$VAR</code> / <code>${VAR}</code> environment expansion, so you never have to inline a token.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>image</code></td>
 <td style="text-align: left;">string</td>
-<td style="text-align: left;">Repository whose tags are listed, e.g. <code>library/node</code> or <code>ghcr.io/owner/image</code> (<code>type: registry</code>, <code>dockerhub</code>). Uses the same registry credentials as <code>ch login</code>.</td>
+<td style="text-align: left;">Repository whose tags <code>ch</code> lists, e.g. <code>library/node</code> or <code>ghcr.io/owner/image</code> (<code>type: registry</code>, <code>dockerhub</code>). Uses the same registry credentials as <code>ch login</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>repo</code></td>
@@ -2899,7 +2899,7 @@ Each level accepts:</p>
 <p>An <strong>omitted level defaults to <code>latest</code></strong>, never <code>all</code> — a config that forgets a level
 can't silently explode the tag count.</p>
 <h4 id="filter"><code>filter</code></h4>
-<p>Filters are applied, in this fixed order, before selection:</p>
+<p><code>ch</code> applies filters in this fixed order before selection:</p>
 <table>
 <thead>
 <tr>
@@ -2927,7 +2927,7 @@ can't silently explode the tag count.</p>
 <tr>
 <td style="text-align: left;"><code>max_major_increment</code></td>
 <td style="text-align: left;">integer</td>
-<td style="text-align: left;">Sanity guard, not a window: drops a major (and everything above it) only if it's separated from the rest of the set by a gap larger than this. <code>[18, 20, 22, 24]</code> with <code>5</code> keeps everything (gaps of 2); adding <code>99</code> drops it (a gap of 75). <code>0</code> disables the guard.</td>
+<td style="text-align: left;">Sanity guard, not a window: drops a major (and everything higher) only if it's separated from the rest of the set by a gap larger than this. <code>[18, 20, 22, 24]</code> with <code>5</code> keeps everything (gaps of 2); adding <code>99</code> drops it (a gap of 75). <code>0</code> disables the guard.</td>
 </tr>
 </tbody>
 </table>
@@ -3042,11 +3042,11 @@ defaulting to <code>1</code>). Explicit <code>select</code> or <code>filter</cod
 </table>
 <p>Each variant can have its own <code>Dockerfile</code>, <code>test.yml.gotpl</code>, and <code>rootfs/</code> directory in a subdirectory named after the variant.</p>
 <h3 id="depends_on"><code>depends_on</code></h3>
-<p>List of image names this image depends on. ContainerHive resolves dependencies automatically from <code>FROM</code> references in Dockerfiles, but explicit dependencies can be declared here.</p>
+<p>List of image names this image depends on. ContainerHive resolves dependencies automatically from <code>FROM</code> references in Dockerfiles, but you can declare explicit dependencies here.</p>
 <h3 id="platforms"><code>platforms</code></h3>
 <p>Override the project-level platform list for this specific image.</p>
 <h3 id="labels"><code>labels</code></h3>
-<p>Custom OCI image labels applied to every tag and variant of this image. Values are merged with project-, tag-, and variant-level labels following the precedence chain documented in <a href="hive.html#labels">Configure your project › <code>labels</code></a>.</p>
+<p>Custom OCI image labels applied to every tag and variant of this image. <code>ch</code> merges the values with project-, tag-, and variant-level labels following the precedence chain documented in <a href="hive.html#labels">Configure your project › <code>labels</code></a>.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">labels</span><span class="p">:</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">com.acme.layer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">image</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="nt">com.acme.image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python</span>
@@ -3082,7 +3082,7 @@ defaulting to <code>1</code>). Explicit <code>select</code> or <code>filter</cod
 <tr>
 <td style="text-align: left;"><code>on_missing</code></td>
 <td style="text-align: left;">string</td>
-<td style="text-align: left;">Optional. Behavior when no semantic tags are found: <code>error</code> (default), <code>warning</code>, or <code>silent</code></td>
+<td style="text-align: left;">Optional. Behavior when <code>ch</code> finds no semantic tags: <code>error</code> (default), <code>warning</code>, or <code>silent</code></td>
 </tr>
 </tbody>
 </table>
@@ -3091,7 +3091,7 @@ defaulting to <code>1</code>). Explicit <code>select</code> or <code>filter</cod
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">latest</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="nt">on_missing</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">warning</span>
 </span></code></pre></div>
-<p>In this example, the highest semantic version tag will be retagged as <code>latest</code>. If no semantic tags are found, a warning will be logged instead of failing.</p>
+<p>In this example, <code>ch</code> retags the highest semantic version tag as <code>latest</code>. If it finds no semantic tags, it logs a warning instead of failing.</p>
 <div class="admonition note">
 <p class="admonition-title">Report inclusion</p>
 <p>The resolved alias is also included in the report output (<code>ch report</code>) as a separate <code>latestAlias</code> property on each image and variant (JSON: <code>{ "name": "latest", "target": "1.2.3" }</code>). In the web report, it renders as a badge below the tag tabs, with its own pull command. The alias is never merged into the <code>tags</code> array.</p>
@@ -3108,7 +3108,7 @@ defaulting to <code>1</code>). Explicit <code>select</code> or <code>filter</cod
 </span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    ├── test.yml[.gotpl]
 </span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    └── rootfs/
 </span></code></pre></div>
-<p>The <code>.gotpl</code> extension is optional for Dockerfiles and test files. Plain files are copied as-is. Use <code>.gotpl</code> when you need Go template features (e.g. <code>resolve_base</code>, conditionals). See <a href="../usage/dockerfiles.html">Write your Dockerfiles</a> for details.</p>
+<p>The <code>.gotpl</code> extension is optional for Dockerfiles and test files. <code>ch generate</code> copies plain files as-is. Use <code>.gotpl</code> when you need Go template features (e.g. <code>resolve_base</code>, conditionals). See <a href="../usage/dockerfiles.html">Write your Dockerfiles</a> for details.</p>
 
 
 
