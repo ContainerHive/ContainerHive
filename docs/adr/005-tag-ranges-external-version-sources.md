@@ -11,13 +11,15 @@ ticket: "241"
 
 Images that track upstream releases (Node.js, Python, .NET) need every tag hand-listed
 in `image.yml`. That list goes stale and misses new releases; keeping it current is
-manual, repetitive work. Issue #241 asks for `tag_ranges`: a declarative range that
+manual, repetitive work. Issue #241 asks for `tag_ranges`: a declarative range. The range
 queries an external version source (a JSON feed, an OCI registry, GitHub releases) at
 discovery time and generates concrete tags plus their `versions` values. This introduces
-several choices that are easy to get wrong later: a new outbound-network dependency
-inside a previously offline discovery step, a new expression language for extracting
-versions from arbitrary JSON, a cache with a failure policy, and a mechanism for keeping
-sharded CI jobs in agreement about the resolved tag set.
+several choices that are easy to get wrong later:
+
+- a new outbound-network dependency inside a previously offline discovery step
+- a new expression language for extracting versions from arbitrary JSON
+- a cache with a failure policy
+- a mechanism for keeping sharded CI jobs in agreement about the resolved tag set
 
 ## Decision drivers
 
@@ -69,9 +71,9 @@ Chosen option, per-area:
   mode than an explicit error.
 * **Project-relative cache directory**, resolved as `CONTAINER_HIVE_CACHE_DIR` env (wins)
   → `hive.yml`'s `cache_dir` → the XDG cache directory. The XDG default only works for
-  local development; CI's generated jobs run `ch` in a container with just
+  local development. CI's generated jobs run `ch` in a container with just
   `$RUNNER_TEMP/ch`/`$GITHUB_WORKSPACE` (GitHub) or require paths under
-  `$CI_PROJECT_DIR` (GitLab) to be cacheable, so the CI templates set
+  `$CI_PROJECT_DIR` (GitLab) to be cacheable. The CI templates therefore set
   `CONTAINER_HIVE_CACHE_DIR` to a project-relative path (`.ch-cache`, cached across runs
   via `actions/cache` / GitLab's `cache:`).
 * **Resolve-per-invocation with a shared, CI-cached disk cache**, not a `dist/`
@@ -79,15 +81,15 @@ Chosen option, per-area:
   `tag_ranges` themselves; the CI-cached TTL cache (§ earlier) keeps this cheap and, once
   the generate job's cache is warm, keeps other jobs off the network in practice. A
   `dist/tag-ranges.json` resolved manifest with per-command network-mode
-  differentiation (`ModeManifest`/`ModeCache`/`ModeResolve`/`ModeOffline`) has a design
-  and remains the intended follow-up for guaranteeing (not just making likely) that
+  differentiation (`ModeManifest`/`ModeCache`/`ModeResolve`/`ModeOffline`) has a design. It
+  remains the intended follow-up for guaranteeing (not just making likely) that
   read-only commands never use the network (see Open Questions).
 * **Hash-based shard assignment**, changed in the same effort as this feature though
-  logically a prerequisite fix: `Owns` now hashes a unit's own identity
+  logically a prerequisite fix. `Owns` now hashes a unit's own identity
   (`fnv32a(identifier + tagName)`) instead of its position in the sorted `TagIndex`.
   Positional `index % Max` reassigns nearly the entire project to different shards when
-  a single tag appears or disappears (exactly what `tag_ranges` does routinely as
-  upstream publishes new versions), producing shard sets that overlap in some places and
+  a single tag appears or disappears. `tag_ranges` does exactly that routinely as
+  upstream publishes new versions. The result is shard sets that overlap in some places and
   leave gaps in others. Hashing means only the tags that actually changed can move
   shard. This is a one-time reshuffle of existing projects' shard assignment, not a
   correctness regression: coverage (each unit owned exactly once) stays the same.
@@ -101,20 +103,20 @@ Chosen option, per-area:
 * Bad, because `blues/jsonata-go` targets jsonata-js **1.5.4**: an expression a user
   copies from a newer JSONata Exerciser (2.x) may not compile. Documented as a known
   subset in `docs/configuration/image.md` and in the wrapper's own comment.
-* Bad, because `*jsonata.Expr`'s concurrency safety has no documentation, mitigated by
+* Bad, because `*jsonata.Expr`'s concurrency safety has no documentation. Two things mitigate this:
   compiling per evaluation rather than sharing a compiled expression across goroutines,
-  and by a 5-second evaluation timeout (`jsonata-go` has no cancellation of its own).
+  and a 5-second evaluation timeout (`jsonata-go` has no cancellation of its own).
 
 ### Resolve-per-invocation vs. a `dist/` manifest
 
-* Resolve-per-invocation (chosen): simpler to implement and reason about; every command
-  behaves the same way; the CI version cache still keeps steady-state network calls to
+* Resolve-per-invocation (chosen): simpler to implement and reason about. Every command
+  behaves the same way. The CI version cache still keeps steady-state network calls to
   roughly one fetch per source per pipeline.
 * Bad, because a command that never downloads `dist/` in its generated CI job (`ch
   lint`) still performs a cache lookup (and, on a cold cache, a live fetch) rather than
   guaranteeing offline operation.
 * `dist/` manifest (deferred): would make every post-`generate` command provably
-  network-free and immune to a TTL boundary crossed mid-pipeline, at the cost of a mode
+  network-free and immune to a TTL boundary crossed mid-pipeline. The cost is a mode
   parameter threaded through every `ch` command and MCP tool call, and a decision about
   what "stale manifest" means for each of them. Left as a follow-up once real-world
   usage shows whether the simpler cache-based approach is sufficient.

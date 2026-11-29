@@ -32,13 +32,13 @@ user to provide a running BuildKit instance?
 ## Decision outcome
 
 Chosen option: "Option 3 - Bring your own BuildKit daemon" because it cleanly separates daemon lifecycle from
-ContainerHive's responsibility while leveraging the BuildKit Go client API for direct, type-safe integration over gRPC.
+ContainerHive's responsibility. It also uses the BuildKit Go client API for direct, type-safe integration over gRPC.
 The user controls how BuildKit runs (rootless, Docker socket, remote TCP, etc.) and ContainerHive connects to it via an
 endpoint string, following the same convention as `buildctl` with `BUILDKIT_HOST`.
 
 For local development, ContainerHive attempts to connect to standard paths/URLs. CI configuration specifies the
 buildkitd address explicitly. This also leaves the door open for ContainerHive to optionally spin up a buildkitd
-container using the image version specified in the project-wide configuration, though this is subject to further
+container using the image version specified in the project-wide configuration. That option is subject to further
 evaluation.
 
 ## Pros and cons of the options

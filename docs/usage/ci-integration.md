@@ -336,8 +336,8 @@ The BuildKit daemon for the build jobs comes from the
 ## Sharding build and test jobs
 
 For GitLab CI, `ci_build_shards` and `ci_test_shards` set an upper bound on `parallel: N` for each build/test job. `ch` caps the
-actual value per image at the number of shard units (base + variant tags) that image has, so images with fewer
-tags than the configured value never spawn empty jobs that no-op. See [Split work across shards](sharding.md) for the
+actual value per image at the number of shard units (base + variant tags) that image has. Images with fewer
+tags than the configured value therefore never spawn empty jobs that no-op. See [Split work across shards](sharding.md) for the
 full picture; you set the template option the same way as `ci_lint` earlier on this page:
 
 Generated build and test jobs run once per platform and pass `--platform` to `ch`, which skips tags and variants that do

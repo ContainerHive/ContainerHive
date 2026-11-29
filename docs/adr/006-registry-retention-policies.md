@@ -38,7 +38,7 @@ handle cleanup?
 ## Decision outcome
 
 Chosen option: "Option 4: document retention policies" because it addresses the root cause (accumulated images)
-without breaking the existing test/finalize pipeline, applies uniformly across all registries and CI providers,
+without breaking the existing test/finalize pipeline. It applies uniformly across all registries and CI providers,
 and shifts lifecycle management to where it naturally belongs: the registry itself.
 
 The `--build-id` suffix convention (`-build.<id>`) already isolates MR images from production tags, making them

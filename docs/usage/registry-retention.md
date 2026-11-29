@@ -13,7 +13,7 @@ ContainerHive pushes images on every CI run because downstream steps depend on t
 3. With `--build-id`, every tag gets the suffix `-build.<id>` (for example, `1.0.0-build.mr-42`), so each MR/PR run leaves
    permanent, distinct tags behind, even if the MR is never merged.
 
-Because skipping these pushes would break the test and finalize steps, the recommended approach is to configure
+Skipping these pushes would break the test and finalize steps. Instead, configure
 retention policies on the registry itself to automatically clean up images after a suitable grace period.
 
 ## What gets pushed
@@ -219,7 +219,7 @@ that support regular-expression-based tag deletion.
 ### Generic OCI registries
 
 For self-hosted OCI registries (zot, Distribution, Quay, JFrog Artifactory, etc.), use the registry's own tag
-management API or a scheduled job that iterates tags and deletes those matching your snapshot pattern.
+management API. Alternatively, run a scheduled job that iterates tags and deletes those matching your snapshot pattern.
 
 If you use BuildKit with a registry cache backend (configured via `cache.ref` in `hive.yml`), the cache repository
 also grows over time. Set up a separate, longer-lived retention policy (for example, 3 weeks) on the cache repository

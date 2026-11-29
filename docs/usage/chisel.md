@@ -78,7 +78,7 @@ The release supports two forms:
 
 > [!TIP]
 > Rebuilds fetch the release checkout incrementally from a cached clone, so an unchanged release skips the checkout
-> and the deb downloads. The git path also works offline once the clone and the deb cache are warm, and it avoids
+> and the deb downloads. The git path also works offline once the clone and the deb cache are warm. It also avoids
 > the HTTP check that Chisel's built-in release fetch makes on every run.
 
 ## Custom slice definitions

@@ -26,7 +26,7 @@ Only the BuildKit worker needs to pull the builder image. Neither `ch` nor the C
 The default builder image is the `nix` image of
 [ContainerHive/helper-images](https://github.com/ContainerHive/helper-images), the official `nixos/nix` image with
 flakes enabled. That repository is itself a ContainerHive project and publishes one tag per Nix release series
-(such as `2.35` and `2.34`), so you can pin the Nix version your flakes need with a plain tag.
+(such as `2.35` and `2.34`). You can pin the Nix version your flakes need with a plain tag.
 
 ## The flake contract
 

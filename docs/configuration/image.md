@@ -91,7 +91,7 @@ tag_ranges:
 
 For the Node.js LTS feed, this generates tags like `24.11, 24.10, 24.9, 22.22, 22.21,
 20.20, 20.19` (the 3 highest majors, the 3 highest minors within each, and the latest
-patch of each minor), each with its own `NODEJS_VERSION`, `NPM_VERSION` and
+patch of each minor). Each tag gets its own `NODEJS_VERSION`, `NPM_VERSION` and
 `OPENSSL_VERSION` build args.
 
 | Field | Type | Description |
