@@ -5,7 +5,7 @@ ContainerHive generates Software Bills of Materials (SBOMs) for built images usi
 
 ## Approach
 
-Syft is integrated as a Go library rather than invoked as an external tool. This means:
+ContainerHive integrates Syft as a Go library rather than invoking it as an external tool. This means:
 
 ```plantuml {display-align=center}
 @startuml sbom-flow
@@ -38,7 +38,7 @@ syft --> sbom : Generates SBOM
 
 ## Output format
 
-SBOMs are generated in [CycloneDX](https://cyclonedx.org/) JSON format. Each image produces a `cyclonedx.json` file in its output directory.
+`ch sbom` generates SBOMs in [CycloneDX](https://cyclonedx.org/) JSON format. Each image produces a `cyclonedx.json` file in its output directory.
 
 ## Usage
 
