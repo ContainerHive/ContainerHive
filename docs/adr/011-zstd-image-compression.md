@@ -36,10 +36,10 @@ so the pushed image and the tar in `dist/` compress identically. `force-compress
 the build reuses from a gzip parent image or cache; without it those layers would stay gzip and the image
 would mix compression algorithms.
 
-ContainerHive rejects `compression: zstd` when the registry resolves to Docker-scheme media types. BuildKit
-validates the same rule (`compression=zstd` conflicts with `oci-mediatypes=false`). Docker Hub auto-detection
-therefore keeps gzip, and an explicit `docker_media_types: true` with `zstd` fails at registry setup with a
-clear error.
+ContainerHive rejects `compression: zstd` with an explicit `docker_media_types: true`. BuildKit validates
+the same rule (`compression=zstd` conflicts with `oci-mediatypes=false`). The Docker Hub auto-detect path
+degrades `zstd` to gzip with a warning instead of failing, so a project that does not target Docker Hub
+media types explicitly still builds.
 
 ### Consumer compatibility
 
@@ -48,7 +48,7 @@ clear error.
 | containerd, CRI-O, Podman, Kubernetes                 | Yes |
 | Docker Engine 29+ with the containerd image store     | Yes |
 | Docker Engine with the legacy image store             | No: `docker pull` and `docker load` reject zstd layers |
-| `ch test` on a daemon with the legacy image store     | No: the test loads the tar with `docker load` |
+| `ch test` on a daemon with the legacy image store     | No: `ch test` fails early with a clear error |
 
 The legacy Docker image store is the reason this stays opt-in. A project sets `compression: zstd` only when
 its consumers run modern runtimes. The failure mode on an old daemon is an obscure load error, so a project
@@ -59,6 +59,11 @@ should not switch until it knows its consumers.
 A default switch breaks `docker pull` for every consumer on a legacy-store daemon, including MR preview
 images that external testers pull. The gzip default keeps all existing consumers working, and the per-project
 opt-in limits the blast radius to projects that choose it.
+
+## Rejected: lazy-pulling image formats
+
+estargz and zstd:chunked split layers for per-layer lazy pulls on Kubernetes. BuildKit can export estargz,
+but ContainerHive does not build for them: lazy pulling is not a project goal.
 
 ## Pros and Cons of the Options
 
