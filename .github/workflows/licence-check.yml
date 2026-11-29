@@ -67,6 +67,17 @@ jobs:
         run: |
           # pipefail so a detector failure fails this step directly instead of
           # surfacing later as a confusing "missing /tmp/NOTICE_DEPS" error.
+          #
+          # The detector only sees modules whose source is extracted in the
+          # module cache (it skips entries without Dir), so this output
+          # depends on the cache state of the machine. Reproduce the NOTICE
+          # locally with a fresh GOPATH so the result matches CI:
+          #   GOPATH=$(mktemp -d) go mod download
+          #   GOPATH=$(mktemp -d) sh -c 'go mod download && go list -m -json all |
+          #     go tool go-licence-detector -includeIndirect \
+          #     -rules .github/licence-rules.json \
+          #     -overrides .github/licence-overrides.json \
+          #     -noticeOut NOTICE_DEPS -noticeTemplate .github/NOTICE.tmpl'
           set -o pipefail
           go list -m -json all | go tool go-licence-detector \
             -includeIndirect \
