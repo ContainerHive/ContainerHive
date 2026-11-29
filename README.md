@@ -2,7 +2,7 @@ ContainerHive
 ===
 [![LICENSE](https://img.shields.io/github/license/ContainerHive/ContainerHive)](https://github.com/ContainerHive/ContainerHive/blob/main/LICENSE)
 [![CircleCI](https://circleci.com/gh/ContainerHive/ContainerHive.svg?style=shield)](https://app.circleci.com/pipelines/github/ContainerHive/ContainerHive)
-[![codecov](https://codecov.io/gh/ContainerHive/ContainerHive/graph/badge.svg?token=5MGUHVhimo)](https://codecov.io/gh/ContainerHive/ContainerHive)
+[![Codecov](https://codecov.io/gh/ContainerHive/ContainerHive/graph/badge.svg?token=5MGUHVhimo)](https://codecov.io/gh/ContainerHive/ContainerHive)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=ContainerHive_ContainerHive&metric=alert_status)](https://sonarcloud.io/dashboard?id=ContainerHive_ContainerHive)
 [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=ContainerHive_ContainerHive&metric=security_rating)](https://sonarcloud.io/dashboard?id=ContainerHive_ContainerHive)
 [![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=ContainerHive_ContainerHive&metric=sqale_rating)](https://sonarcloud.io/dashboard?id=ContainerHive_ContainerHive)
@@ -13,14 +13,14 @@ ContainerHive
 <p align="center">
 	<img width="512" src="https://raw.githubusercontent.com/ContainerHive/ContainerHive/refs/heads/main/.github/images/logo.png">
     <br />
-    Swarm it. Build it. Run it. — Managing container base and library images has never been easier.
+    Swarm it. Build it. Run it. Managing container base and library images has never been easier.
 </p>
 
 ## Motivation
 
 Managing container base and library images at scale is painful: scattered Dockerfiles, hand-rolled CI, inconsistent
-tagging and no dependency tracking. ContainerHive is a single static Go binary that resolves the dependency graph
-between your images, builds them with BuildKit, tests them and generates the CI pipeline. It is the production-grade
+tagging, and no dependency tracking. ContainerHive is a single static Go binary that resolves the dependency graph
+between your images, builds them with BuildKit, tests them, and generates the CI pipeline. It is the production-grade
 successor of [poc-container-image-manager](https://github.com/timo-reymann/poc-container-image-manager).
 
 ## Why not just do it manually?
@@ -35,13 +35,17 @@ ubuntu-base      curl, wget, zip, internal CI tools
     └── pre-commit      + pre-commit, global dev tools, toolchains hooks rely on
 ```
 
-Doing this by hand means writing the CI pipeline yourself, wiring `needs:` so each child waits for its parent,
-handling tagging and pushing so children find the right parent, writing tests and hooking them into the pipeline,
-and updating all of it whenever an image is added or re-parented.
+Doing this by hand means a lot of work:
+
+- writing the CI pipeline yourself
+- wiring `needs:` so each child waits for its parent
+- handling tagging and pushing so children find the right parent
+- writing tests and hooking them into the pipeline
+- updating all of it whenever you add or re-parent an image
 
 With ContainerHive you drop flat image directories into your project, and each Dockerfile references its parent with
-`FROM __hive__/<image>:<tag>`. ContainerHive resolves the dependency graph, generates the CI pipeline with the right build
-order and parallelism, detects which images have a `test.yml` and adds the test steps for them, and passes parent
+`FROM __hive__/<image>:<tag>`. ContainerHive resolves the dependency graph and generates the CI pipeline with the right build
+order and parallelism. It detects which images have a `test.yml` and adds the test steps for them. It also passes parent
 images to children without a registry round trip.
 
 See [Why use ContainerHive?](https://container-hive.eu/why-containerhive.html) for the full walkthrough with
@@ -49,19 +53,19 @@ diagrams.
 
 ## Features
 
-- **Next-gen builds**: Powered by BuildKit, the modern container image builder behind Docker.
-- **Multi-platform ready**: Build and push images for any architecture in a single workflow.
-- **YAML-driven management**: Define and maintain image sets and variants declaratively.
-- **Reproducible layers**: Guarantee consistent, bit-for-bit identical builds every time (given the same inputs).
-- **Testing built in**: Validate images as part of the build process, no extra tooling needed.
-- **Smart caching**: Optimized caching via S3 or registry backends, no manual tuning required.
-- **SBOM generation**: Generate CycloneDX SBOMs for all built images using Syft.
-- **CI pipeline generation**: Generate GitLab CI and GitHub Actions pipelines from your project definition.
-- **Bring your own BuildKit**: Connect to any BuildKit instance — local daemon, shared cluster service, or sidecar in a
+- **Next-gen builds**: powered by BuildKit, the modern container image builder behind Docker.
+- **Multi-platform ready**: build and push images for any architecture in a single workflow.
+- **YAML-driven management**: define and maintain image sets and variants declaratively.
+- **Reproducible layers**: guarantee consistent, bit-for-bit identical builds every time (given the same inputs).
+- **Testing built in**: validate images as part of the build process, no extra tooling needed.
+- **Smart caching**: optimized caching via S3 or registry backends, no manual tuning required.
+- **SBOM generation**: generate CycloneDX SBOMs for all built images using Syft.
+- **CI pipeline generation**: generate GitLab CI and GitHub Actions pipelines from your project definition.
+- **Bring your own BuildKit**: connect to any BuildKit instance: a local daemon, a shared cluster service, or a sidecar in a
   hardened Kubernetes environment.
-- **Enterprise-ready**: Built for scale, compliance, and integration with enterprise workflows.
-- **Nix and Chisel backends (experimental)**: Define the filesystem with a Nix flake, or cut minimal Ubuntu package
-  slices with chisel — no Dockerfile needed.
+- **Enterprise-ready**: built for scale, compliance, and integration with enterprise workflows.
+- **Nix and Chisel backends (experimental)**: define the filesystem with a Nix flake, or cut minimal Ubuntu package
+  slices with chisel. No Dockerfile needed.
 
 ## Supported platforms
 
@@ -98,16 +102,16 @@ GitHub Pages.
 
 ## Maintainers wanted
 
-ContainerHive currently has a single maintainer ([Timo Reymann](https://github.com/timo-reymann)). To keep development
-healthy — reviews, releases, and urgent fixes even when the maintainer is unavailable — additional maintainers are
-welcome. You do not take over the project; responsibilities and expectations are discussed first, and shared
+ContainerHive currently has a single maintainer ([Timo Reymann](https://github.com/timo-reymann)). Additional maintainers are
+welcome to keep development healthy: reviews, releases, and urgent fixes even when the maintainer is unavailable.
+You do not take over the project. You and the maintainer discuss responsibilities and expectations first, and shared
 ownership is the goal.
 
-If you are interested, reach out to <oss@timo-reymann.de> to talk details.
+If this interests you, reach out to <oss@timo-reymann.de> to talk details.
 
 ## Contributing
 
-I love your input! I want to make contributing to this project as easy and transparent as possible, whether it's:
+Your input is welcome. The goal is to make contributing to this project as easy and transparent as possible, whether it's:
 
 - Reporting a bug
 - Discussing the current state of the configuration
@@ -138,17 +142,17 @@ make test-coverage-report
 make build
 ```
 
-### AI Usage
+### AI usage
 
 This project uses AI tooling to assist with development. All AI-generated or AI-assisted changes are **human-reviewed**
-and applied responsibly — this is not AI slop. Contributors are expected to uphold the same standard: AI tools are
-welcome, but every change must be understood, reviewed, and owned by the person submitting it.
+and applied responsibly. This is not AI slop. Contributors must uphold the same standard. AI tools are
+welcome, but the person submitting a change must understand, review, and own it.
 
 ### Credits
 
 Without these libraries this project would not be possible:
 
-- [syft](https://github.com/anchore/syft) by Anchore
-- [buildkit](https://github.com/moby/buildkit) by the Moby Project
+- [Syft](https://github.com/anchore/syft) by Anchore
+- [BuildKit](https://github.com/moby/buildkit) by the Moby Project
 - [container-structure-test](https://github.com/GoogleContainerTools/container-structure-test) by Google
 - [hadolint](https://github.com/hadolint/hadolint)
