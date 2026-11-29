@@ -42,6 +42,28 @@ Documentation is part of the change, not a follow-up. In the same PR:
 - **Design decisions** with real trade-offs get an ADR in `docs/adr/` (copy `000-TEMPLATE.md`).
 - Keep entry pages (`README.md`, `docs/index.md`, `docs/getting-started.md`) short and working. Details belong in the reference pages. Never duplicate long text between them, link instead.
 
+### Writing style
+
+[Vale](https://vale.sh/) defines the prose style in `docs/`, not taste. `.vale.ini` is the source of truth.
+
+- **Style:** the Google developer documentation style, plus the project's own choices in `.vale.ini`:
+  - Active voice. Name who acts: `ch renders the template`, not `the template is rendered`.
+  - Sentence-case headings. Product names such as GitHub Actions keep their capitals.
+  - Write `specification`, not `spec`.
+  - Spaced em dashes (` — `) are the house style.
+  - Avoid contractions; write `does not`.
+  - Lowercase after a colon in running text and in `**Returns:**`-style labels.
+- **Check before pushing:** run `vale sync` once, then `vale docs` (or `vale <file>` for the pages you changed). New or
+  changed lines must have no errors or warnings. Suggestions are advisory.
+- **Fix the prose, not the config.** Never turn off a rule, lower its level, or raise `MinAlertLevel` to get a clean run.
+  Changing a style choice is a separate change with its reason as a comment in `.vale.ini`.
+- **Correct terms flagged by spell check:** add product names and identifiers to
+  `.vale/styles/config/vocabularies/ContainerHive/accept.txt`. Use a pattern such as `[Cc]hisel` when both casings are
+  correct. Never add a typo.
+- **Preferred terms** live in `.vale/styles/ContainerHive/Terms.yml`. Each pair needs a test;
+  run `vale test --coverage .vale/styles/ContainerHive`.
+- Keep meaning first: if a rewrite would change what a sentence says, leave the alert. Mention it in the PR.
+
 ## Workflow
 
 - GitHub PRs for all changes
