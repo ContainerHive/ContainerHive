@@ -9,7 +9,7 @@ ContainerHive grew out of [poc-container-image-manager](https://github.com/timo-
 
 ## Who is this for?
 
-ContainerHive is built for individuals and teams that maintain a set of container images. Think:
+ContainerHive serves individuals and teams that maintain a set of container images. Think:
 
 - **Base images** — hardened OS layers with security policies, monitoring agents, and standard tooling baked in.
 - **Runtime images** — language-specific environments (Python, Node, Java, .NET) with approved versions, pre-installed dependencies, and consistent configuration.
@@ -17,7 +17,7 @@ ContainerHive is built for individuals and teams that maintain a set of containe
 
 These images form a dependency tree: runtime images depend on the base image, and variant images (e.g., `python:3.13-selenium`) layer on top of the runtime. When a base image changes, everything downstream needs to rebuild — in the right order.
 
-If you're building a single application image from a `Dockerfile`, you probably don't need ContainerHive. But once you're managing a catalog of 10, 50, or 200+ image/tag combinations with interdependencies, tagging conventions, multi-platform builds, and CI pipelines — that's where it shines.
+If you're building a single app image from a `Dockerfile`, you probably don't need ContainerHive. But once you're managing a catalog of 10, 50, or 200+ image/tag combinations with interdependencies, tagging conventions, multi-platform builds, and CI pipelines — that's where it shines.
 
 ## A well-known pattern
 
@@ -41,11 +41,11 @@ Shell scripts are great glue, but they're the wrong abstraction for a build syst
 
 Without a shared tool, each team independently solves the same problems — and makes different trade-offs. You end up with:
 
-- **Duplicated effort**: Three teams, three custom build systems, three sets of bugs to maintain.
-- **Inconsistent tagging**: One team uses `latest`, another uses semver, another uses commit SHAs. Consumers can't rely on conventions.
-- **No shared caching**: Each team's CI pipeline starts from scratch because there's no common caching strategy.
-- **Knowledge silos**: When the person who wrote team A's build scripts leaves, nobody knows how it works.
-- **Compliance gaps**: SBOM generation and reproducibility are either applied inconsistently or not at all.
+- **Duplicated effort**: three teams, three custom build systems, three sets of bugs to maintain.
+- **Inconsistent tagging**: one team uses `latest`, another uses semver, another uses commit SHAs. Consumers can't rely on conventions.
+- **No shared caching**: each team's CI pipeline starts from scratch because there's no common caching strategy.
+- **Knowledge silos**: when the person who wrote team A's build scripts leaves, nobody knows how it works.
+- **Compliance gaps**: teams apply SBOM generation and reproducibility inconsistently or not at all.
 
 The cost isn't just engineering time — it's organizational friction. Onboarding is slower, audits are harder, and every team carries maintenance burden for infrastructure that isn't their core product.
 
@@ -61,9 +61,9 @@ Take a typical set of CI images. Every job in your pipelines runs in one of them
 | `python` | `ubuntu-base` | `uv`, Poetry, `pip`, and friends |
 | `pre-commit` | `python` | `pre-commit`, commonly used global dev tools, and system-level installs of the ecosystems hooks rely on, so hooks don't install them on every run |
 
-### Images stack, layers are reused
+### Images stack and reuse layers
 
-Each image only adds what is specific to it. Everything below comes from its parent, so the parent's layers exist once and are shared by every image built on top.
+Each image only adds what is specific to it. Everything below comes from its parent, so the parent's layers exist once, and every image on top shares them.
 
 ```plantuml
 @startuml ci-image-stack
@@ -82,7 +82,7 @@ python <-- precommit
 @enduml
 ```
 
-A change to `ubuntu-base` ripples down both branches. A change to `python` only affects `python` and `pre-commit`, and `node` and `node-browsers` are left alone.
+A change to `ubuntu-base` ripples down both branches. A change to `python` only affects `python` and `pre-commit`, and `node` and `node-browsers` stay untouched.
 
 ```plantuml
 @startuml ci-image-layers
@@ -95,16 +95,16 @@ nb -[hidden]right- pc
 @enduml
 ```
 
-The bottom two layers of both images, the Ubuntu base and the `ubuntu-base` tools, are identical. They are built once, cached once, and pulled once.
+The bottom two layers of both images, the Ubuntu base and the `ubuntu-base` tools, are identical. The build creates, caches, and pulls them once.
 
 ### Without ContainerHive
 
 You build the machinery yourself:
 
 - A hand-written CI pipeline with a job per image, `needs:` wired up so `node-browsers` waits for `node`, and `node` waits for `ubuntu-base`.
-- Tagging and pushing logic so each child can find the exact parent it was built from.
+- Tagging and pushing logic so each child can find the exact parent it builds on.
 - A test setup for each image, and the glue to run it in the right place in the pipeline.
-- Updates to all of the above whenever you add, rename, or re-parent an image.
+- Updates to all of this whenever you add, rename, or re-parent an image.
 
 ```plantuml
 @startuml without-containerhive
@@ -153,7 +153,7 @@ images/
 There is no hierarchy to model. The directories stay flat, and the stacking is just the `FROM` line in each Dockerfile. From that, ContainerHive:
 
 - **Resolves the dependency graph** and works out the build order.
-- **Generates the CI pipeline** with one stage per depth, so `node` and `python` build in parallel once `ubuntu-base` is done.
+- **Generates the CI pipeline** with one stage per depth, so `node` and `python` build in parallel once `ubuntu-base` finishes.
 - **Detects which images have tests** by looking for a `test.yml` next to the Dockerfile, and adds the test steps for exactly those images.
 - **Passes parent images to children** directly during the build, without a registry round trip.
 
@@ -185,10 +185,10 @@ Adding a new image, say a `go` image on top of `ubuntu-base`, means adding a dir
 ContainerHive gives every team the same declarative workflow:
 
 - **Image definitions in YAML** — no imperative scripts, just data describing what you want.
-- **Automatic dependency resolution** — images are built in the right order based on their `FROM` relationships.
+- **Automatic dependency resolution** — ContainerHive builds images in the right order based on their `FROM` relationships.
 - **CI pipeline generation** — GitLab CI, GitHub Actions, or custom templates, generated from the same source of truth.
-- **Built-in caching** — S3 or registry-backed caching works out of the box, shared across local and CI builds.
-- **Testing lives next to the code** — test definitions live side by side with your image definitions and are generated together, so the build and its validation are always in sync.
+- **Built-in caching** — S3 or registry-backed caching works out of the box, and local and CI builds share it.
+- **Testing lives next to the code** — test definitions live side by side with your image definitions, and `ch generate` renders both together, so the build and its validation are always in sync.
 - **SBOM generation** — CycloneDX SBOMs for every image, every build, without extra tooling.
 - **Single binary, no runtime** — drop it into any environment. No Python, no Node, no dependencies beyond BuildKit.
 - **Bring your own BuildKit** — ContainerHive doesn't manage or bundle a container runtime. Point it at any BuildKit instance via `BUILDKIT_HOST` — whether that's a local daemon, a shared cluster service, or a sidecar container in a hardened Kubernetes environment with custom security policies and restricted privileges.
