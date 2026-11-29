@@ -1,7 +1,11 @@
 (?:arg|ARG)
+(?:ContainerHive|containerhive)
+(?:JSONata|jsonata)
+Amazon Elastic Container Registry
 args
 bool
 bootstrapper
+BuildKit
 buildkitd
 Canonical's
 Chainguard
@@ -9,23 +13,36 @@ cmd
 CPEs
 datasource
 disjointness
+Docker Hub
 doublestar
+ECR
 env
+GitHub Actions
+GitHub Container Registry
+GitHub Pages
 gitignored
+GitLab
+GitLab CI
+GitLab Code Quality
+GitLab Container Registry
+GitLab Pages
+gomega
 hadolint
 interdependencies
 JFrog
-(?:JSONata|jsonata)
-MRs
 MR's
+MRs
 properdocs
-[Rr]eymann
-[Rr]ootfs
+retag(ged|ging)?
 rootful
 rpmdb
-retag(ged|ging)?
+S3
+subtests
 Syft
-[Tt]imo
 unbuilt
 zot
 [a-z]+(?:_[a-z]+)+
+[Cc]hisel
+[Rr]eymann
+[Rr]ootfs
+[Tt]imo
