@@ -2,6 +2,7 @@
 (?:ContainerHive|containerhive)
 (?:JSONata|jsonata)
 Amazon Elastic Container Registry
+Anchore
 args
 bool
 bootstrapper
@@ -30,6 +31,7 @@ gomega
 hadolint
 interdependencies
 JFrog
+Moby
 MR's
 MRs
 properdocs
@@ -43,6 +45,7 @@ unbuilt
 zot
 [a-z]+(?:_[a-z]+)+
 [Cc]hisel
+[Cc]odecov
 [Dd]ocker
 [Rr]eymann
 [Rr]ootfs
