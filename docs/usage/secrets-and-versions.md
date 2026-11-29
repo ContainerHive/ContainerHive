@@ -1,6 +1,6 @@
 # Manage versions and secrets
 
-ContainerHive provides a structured way to manage versions and secrets across your image definitions, with a clear merge hierarchy and multiple secret backends.
+ContainerHive provides a structured way to manage versions and secrets across your image definitions. It has a clear merge hierarchy and multiple secret backends.
 
 ## Versions
 
@@ -8,7 +8,7 @@ Versions are key-value pairs that flow through your entire build pipeline — fr
 
 ### Defining versions
 
-Versions can be set at three levels, with each level overriding the previous:
+You can set versions at three levels, with each level overriding the previous:
 
 **1. Image level** (defaults for all tags):
 
@@ -44,7 +44,7 @@ variants:
 
 ### Using versions in Dockerfiles
 
-Versions are automatically converted to Docker build arguments with an uppercase `_VERSION` suffix. Hyphens are replaced with underscores.
+ContainerHive automatically converts versions to Docker build arguments with an uppercase `_VERSION` suffix and replaces hyphens with underscores.
 
 | Version key | Docker ARG |
 |:------------|:-----------|
@@ -102,7 +102,7 @@ In `.gotpl` templates: `{{ .BuildArgs.foo }}`.
 
 ## Secrets
 
-Secrets are mounted into the build process via BuildKit's secret mount mechanism. They are never baked into image layers.
+BuildKit's secret mount mechanism mounts secrets into the build process. They never end up in image layers.
 
 ### Defining secrets
 
@@ -135,7 +135,7 @@ The `id` must match the key name from your `image.yml` secrets definition.
 
 ### Environment variable resolution
 
-The `env` source supports both `$VAR` and `${VAR}` syntax. The value is resolved at build time from the environment where `ch build` runs.
+The `env` source supports both `$VAR` and `${VAR}` syntax. `ch build` resolves the value at build time from the environment it runs in.
 
 ### Vault integration
 
