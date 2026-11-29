@@ -6,7 +6,7 @@ The terms used throughout the documentation.
 |:-----|:--------|
 | **Project** | A directory with a `hive.yml` at its root and image directories below it. See [Configure your project](configuration/hive.md). |
 | **Image** | A directory with an `image.yml` and a `Dockerfile` (or a Nix `flake.nix`). See [Define your images](configuration/image.md). |
-| **Tag** | A version of an image, e.g. `1.0.0`. Each tag is built separately and can set its own `versions`. |
+| **Tag** | A version of an image, e.g. `1.0.0`. Each tag builds separately and can set its own `versions`. |
 | **Variant** | A flavor of an image (e.g. `-selenium`) that layers on top of its tags. |
 | **Versions** | Key/value pairs from `image.yml` passed to the build as `<KEY>_VERSION` build arguments. |
 | **`__hive__/<image>:<tag>`** | The `FROM` reference to another image of the project. ContainerHive derives the build order from it. |
