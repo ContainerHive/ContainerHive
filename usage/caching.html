@@ -2399,7 +2399,7 @@
 
 
 <h1 id="set-up-build-caching">Set up build caching</h1>
-<p>ContainerHive supports build layer caching through BuildKit, using either S3-compatible storage or a container registry as the cache backend. Caching is configured in <code>hive.yml</code> and applies to all image builds.</p>
+<p>ContainerHive supports build layer caching through BuildKit, using either S3-compatible storage or a container registry as the cache backend. You configure caching in <code>hive.yml</code>, and it applies to all image builds.</p>
 <h2 id="s3-cache">S3 cache</h2>
 <p>S3-compatible storage works with AWS S3, MinIO, Garage, and other S3-compatible services.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># hive.yml</span>
@@ -2520,13 +2520,13 @@ for per-provider setup instructions.</p>
 <p>BuildKit uses the cache configuration for both importing (reading) and exporting (writing) cache layers:</p>
 <ol>
 <li>Before building, BuildKit checks the cache backend for existing layers that match the build context.</li>
-<li>Matching layers are reused, skipping the corresponding build steps.</li>
-<li>After building, all new layers are pushed to the cache backend.</li>
+<li>BuildKit reuses matching layers, skipping the corresponding build steps.</li>
+<li>After building, BuildKit pushes all new layers to the cache backend.</li>
 </ol>
-<p>Caching operates in <code>max</code> mode, meaning all intermediate layers are cached — not just the final image layers. This maximizes cache hits for multi-stage builds.</p>
+<p>Caching operates in <code>max</code> mode, meaning BuildKit caches all intermediate layers — not just the final image layers. This maximizes cache hits for multi-stage builds.</p>
 <p>Cache errors are non-fatal. If the cache backend is unavailable, builds proceed without caching.</p>
 <h2 id="no-caching">No caching</h2>
-<p>If no <code>cache</code> section is defined in <code>hive.yml</code>, builds run without caching. This is fine for local development but not recommended for CI.</p>
+<p>Without a <code>cache</code> section in <code>hive.yml</code>, builds run without caching. This is fine for local development but not recommended for CI.</p>
 
 
 

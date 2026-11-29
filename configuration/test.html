@@ -2531,9 +2531,9 @@
 
 
 <h1 id="define-your-tests">Define your tests</h1>
-<p>Test definitions validate built images using <a href="https://github.com/GoogleContainerTools/container-structure-test">container-structure-test</a>. They are rendered during <code>ch generate</code> and executed by <code>ch test</code>.</p>
+<p>Test definitions validate built images using <a href="https://github.com/GoogleContainerTools/container-structure-test">container-structure-test</a>. <code>ch generate</code> renders them and <code>ch test</code> runs them.</p>
 <h2 id="file-location">File location</h2>
-<p>Place a <code>test.yml</code> or <code>test.yml.gotpl</code> file alongside the Dockerfile in the image directory. The <code>.gotpl</code> extension is optional — use it when you need Go template variables (versions, build args). Plain <code>test.yml</code> files are copied as-is.</p>
+<p>Place a <code>test.yml</code> or <code>test.yml.gotpl</code> file alongside the Dockerfile in the image directory. The <code>.gotpl</code> extension is optional — use it when you need Go template variables (versions, build args). <code>ch generate</code> copies plain <code>test.yml</code> files as-is.</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>images/my-image/
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── image.yml
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── Dockerfile
@@ -2548,7 +2548,7 @@
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    ├── Dockerfile
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    └── test.yml.gotpl
 </span></code></pre></div>
-<p>When both an image-level and variant-level test file exist, both are collected and executed.</p>
+<p>When both an image-level and variant-level test file exist, <code>ch test</code> collects and runs both.</p>
 <h2 id="template-context">Template context</h2>
 <p>The template receives a <code>TemplateContext</code> with the following fields:</p>
 <table>
@@ -2579,7 +2579,7 @@
 </table>
 <p>Values follow a merge hierarchy: <strong>image defaults -&gt; tag overrides -&gt; variant overrides</strong>.</p>
 <h2 id="schema">Schema</h2>
-<p>Test files use the container-structure-test schema version <code>2.0.0</code>. The following test types are supported:</p>
+<p>Test files use the container-structure-test schema version <code>2.0.0</code>. ContainerHive supports the following test types:</p>
 <h3 id="command-tests">Command tests</h3>
 <p>Run a command inside the container and check the output:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">schemaVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0.0</span>
@@ -2673,12 +2673,12 @@
 </span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">    </span><span class="nt">expectedOutput</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"{{</span><span class="nv"> </span><span class="s">.Versions.nodejs</span><span class="nv"> </span><span class="s">}}"</span><span class="p p-Indicator">]</span>
 </span></code></pre></div>
 <h2 id="rendered-output">Rendered output</h2>
-<p>During <code>ch generate</code>, test templates are rendered to <code>dist/&lt;image&gt;/&lt;tag&gt;/tests/</code>:</p>
+<p>During <code>ch generate</code>, ContainerHive renders test templates to <code>dist/&lt;image&gt;/&lt;tag&gt;/tests/</code>:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>dist/my-image/latest/tests/
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>├── image.yml       # from image-level test.yml.gotpl
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>└── variant.yml     # from variant-level test.yml.gotpl (if present)
 </span></code></pre></div>
-<p>These rendered files are consumed by <code>ch test</code> using container-structure-test.</p>
+<p><code>ch test</code> reads these rendered files and runs them with container-structure-test.</p>
 <p>For more on running tests, see <a href="../usage/testing.html">Container Structure Tests</a>.</p>
 
 
