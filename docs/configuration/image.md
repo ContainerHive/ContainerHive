@@ -1,8 +1,8 @@
 # Define your images
 
-Each image is defined by an `image.yml` file located at `images/<image-name>/image.yml`.
+An `image.yml` file at `images/<image-name>/image.yml` defines each image.
 
-A JSON schema is published to [SchemaNest](https://schema-nest.timo-reymann.de/schemas/json-schema/containerhive-image/latest?tab=setup) and can be referenced directly at [schema-nest.timo-reymann.de/api/schema/json-schema/containerhive-image/latest](https://schema-nest.timo-reymann.de/api/schema/json-schema/containerhive-image/latest).
+[SchemaNest](https://schema-nest.timo-reymann.de/schemas/json-schema/containerhive-image/latest?tab=setup) hosts a JSON schema, which you can reference directly at [schema-nest.timo-reymann.de/api/schema/json-schema/containerhive-image/latest](https://schema-nest.timo-reymann.de/api/schema/json-schema/containerhive-image/latest).
 
 ## Example
 
@@ -61,7 +61,7 @@ List of tags to build for this image. Each tag can override versions and build a
 
 Generates tags automatically from an external version source (a JSON feed, an OCI
 registry, or GitHub releases), instead of listing every tag by hand. Resolution happens
-at discovery time (`ch generate`, `ch build`, ...) and requires network access unless a
+at discovery time (such as `ch generate` and `ch build`) and requires network access unless a
 warm cache is available.
 
 ```yaml
@@ -100,7 +100,7 @@ patch of each minor — each with its own `NODEJS_VERSION`, `NPM_VERSION` and
 | `source` | object | External version source. Mutually exclusive with `generator`. See below. |
 | `generator` | string | Named generator to use instead of an explicit `source` (currently only `semver-matrix`). Mutually exclusive with `source`. |
 | `params` | map | Parameters for the named generator. |
-| `select` | object | How many versions to keep per semantic version level. **Required** when `source` is set. See below. |
+| `select` | object | How many versions to keep per semantic version level. **Required** when you set `source`. See below. |
 | `filter` | object | Filters applied to fetched versions before selection. See below. |
 | `max_tags` | integer | Hard cap on generated tags for this range. Exceeding it is an error. Defaults to 50. |
 | `versions` | map | Versions for generated tags. Values are Go templates rendered per resolved version (same syntax as `tag_name`). |
@@ -114,8 +114,8 @@ patch of each minor — each with its own `NODEJS_VERSION`, `NPM_VERSION` and
 | `type` | string | Required. `json`, `registry`, `dockerhub` (alias of `registry`), or `github`. |
 | `url` | string | HTTP(S) URL returning JSON (`type: json`). |
 | `transform` | string | JSONata expression mapping the document to a list of `{version, ...extras}` objects (`type: json`). ContainerHive uses the JSONata **1.5.4** subset — an expression copied from a newer JSONata Exerciser may not compile. |
-| `headers` | map | Extra request headers for `type: json`. Values support `$VAR` / `${VAR}` environment expansion, so a token never has to be inlined. |
-| `image` | string | Repository whose tags are listed, e.g. `library/node` or `ghcr.io/owner/image` (`type: registry`, `dockerhub`). Uses the same registry credentials as `ch login`. |
+| `headers` | map | Extra request headers for `type: json`. Values support `$VAR` / `${VAR}` environment expansion, so you never have to inline a token. |
+| `image` | string | Repository whose tags `ch` lists, e.g. `library/node` or `ghcr.io/owner/image` (`type: registry`, `dockerhub`). Uses the same registry credentials as `ch login`. |
 | `repo` | string | GitHub repository as `owner/name` (`type: github`). |
 | `kind` | string | What to list for `type: github`: `releases` (default, drafts excluded) or `tags`. |
 | `token_env` | string | Name of the environment variable holding an auth token. Never put the token itself here. Falls back to `GITHUB_TOKEN` / `GH_TOKEN` for `type: github`. Anonymous GitHub API access is rate-limited to 60 requests/hour. |
@@ -140,14 +140,14 @@ can't silently explode the tag count.
 
 #### `filter`
 
-Filters are applied, in this fixed order, before selection:
+`ch` applies filters in this fixed order before selection:
 
 | Field | Type | Description |
 |:------|:-----|:------------|
 | `exclude_prerelease` | boolean | Drop versions with a semantic version prerelease component. Defaults to `true`. |
 | `exclude_suffixes` | list | Drop versions whose raw string contains any of these substrings — for **non**-semver flavours like `-alpine`. `exclude_prerelease` already covers `-rc`/`-beta`/`-alpha`. |
 | `min_version` / `max_version` | string | Drop versions outside this inclusive range. |
-| `max_major_increment` | integer | Sanity guard, not a window: drops a major (and everything above it) only if it's separated from the rest of the set by a gap larger than this. `[18, 20, 22, 24]` with `5` keeps everything (gaps of 2); adding `99` drops it (a gap of 75). `0` disables the guard. |
+| `max_major_increment` | integer | Sanity guard, not a window: drops a major (and everything higher) only if it's separated from the rest of the set by a gap larger than this. `[18, 20, 22, 24]` with `5` keeps everything (gaps of 2); adding `99` drops it (a gap of 75). `0` disables the guard. |
 
 #### `generator: semver-matrix`
 
@@ -227,7 +227,7 @@ Each variant can have its own `Dockerfile`, `test.yml.gotpl`, and `rootfs/` dire
 
 ### `depends_on`
 
-List of image names this image depends on. ContainerHive resolves dependencies automatically from `FROM` references in Dockerfiles, but explicit dependencies can be declared here.
+List of image names this image depends on. ContainerHive resolves dependencies automatically from `FROM` references in Dockerfiles, but you can declare explicit dependencies here.
 
 ### `platforms`
 
@@ -235,7 +235,7 @@ Override the project-level platform list for this specific image.
 
 ### `labels`
 
-Custom OCI image labels applied to every tag and variant of this image. Values are merged with project-, tag-, and variant-level labels following the precedence chain documented in [Configure your project › `labels`](hive.md#labels).
+Custom OCI image labels applied to every tag and variant of this image. `ch` merges the values with project-, tag-, and variant-level labels following the precedence chain documented in [Configure your project › `labels`](hive.md#labels).
 
 ```yaml
 labels:
@@ -263,7 +263,7 @@ Configure an alias pointing to the highest semantic version tag. This allows you
 | Field | Type | Description |
 |:------|:-----|:------------|
 | `tag` | string | Required. The alias tag name (e.g., `latest`, `stable`) |
-| `on_missing` | string | Optional. Behavior when no semantic tags are found: `error` (default), `warning`, or `silent` |
+| `on_missing` | string | Optional. Behavior when `ch` finds no semantic tags: `error` (default), `warning`, or `silent` |
 
 **Example:**
 
@@ -273,7 +273,7 @@ latest_alias:
   on_missing: warning
 ```
 
-In this example, the highest semantic version tag will be retagged as `latest`. If no semantic tags are found, a warning will be logged instead of failing.
+In this example, `ch` retags the highest semantic version tag as `latest`. If it finds no semantic tags, it logs a warning instead of failing.
 
 !!! note "Report inclusion"
     The resolved alias is also included in the report output (`ch report`) as a separate `latestAlias` property on each image and variant (JSON: `{ "name": "latest", "target": "1.2.3" }`). In the web report, it renders as a badge below the tag tabs, with its own pull command. The alias is never merged into the `tags` array.
@@ -294,4 +294,4 @@ images/<image-name>/
     └── rootfs/
 ```
 
-The `.gotpl` extension is optional for Dockerfiles and test files. Plain files are copied as-is. Use `.gotpl` when you need Go template features (e.g. `resolve_base`, conditionals). See [Write your Dockerfiles](../usage/dockerfiles.md) for details.
+The `.gotpl` extension is optional for Dockerfiles and test files. `ch generate` copies plain files as-is. Use `.gotpl` when you need Go template features (e.g. `resolve_base`, conditionals). See [Write your Dockerfiles](../usage/dockerfiles.md) for details.
