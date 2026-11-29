@@ -1,4 +1,4 @@
-# Integration with AI Agents
+# Integration with AI agents
 
 ContainerHive provides an MCP (Model Context Protocol) integration that enables AI assistants to manage container images
 programmatically.
@@ -14,7 +14,7 @@ ch mcp --project /path/to/project
 The server uses stdio transport, making it compatible with MCP clients like Claude Code, Cursor, and other AI
 assistants.
 
-## AI Usage
+## AI usage
 
 ContainerHive's MCP server enables AI assistants to interact with your container project. When configured, AI can:
 
@@ -25,16 +25,16 @@ ContainerHive's MCP server enables AI assistants to interact with your container
 - **Query schemas** — Retrieve JSON schemas for validation and autocomplete
 - **Search documentation** — Find relevant docs within your project context
 
-### Typical Workflow
+### Typical workflow
 
-1. **Configure the MCP server** in your AI client's settings (see MCP Client Configuration below)
-2. **Ask the AI to inspect your project** — e.g., "What images are configured in this project?"
+1. **Configure the MCP server** in your AI client's settings (see MCP client configuration below)
+2. **Ask the AI to inspect your project** — e.g., "Which images does this project define?"
 3. **Request builds or modifications** — e.g., "Build the `api` image for linux/amd64"
 4. **Iterate on changes** — The AI can add new images or variants based on your requirements
 
 The MCP server acts as a bridge between the AI's natural language and your container infrastructure.
 
-## MCP Client Configuration
+## MCP client configuration
 
 === "OpenCode"
 
@@ -142,9 +142,9 @@ The MCP server acts as a bridge between the AI's natural language and your conta
 
 List all images in the ContainerHive project.
 
-**Parameters:** None
+**Parameters:** none
 
-**Returns:** Array of images with name, description, tags, variants, versions, and platforms.
+**Returns:** array of images with name, description, tags, variants, versions, and platforms.
 
 ### get_image
 
@@ -152,10 +152,10 @@ Get full configuration details for a specific image.
 
 **Parameters:**
 
-- `name` (string, required): Name of the image
+- `name` (string, required): name of the image
 
-**Returns:** Image configuration including tags, variants, versions, build args, depends_on, and platforms. Secrets are
-excluded.
+**Returns:** image configuration including tags, variants, versions, build args, depends_on, and platforms. The result
+excludes secrets.
 
 ### get_dependencies
 
@@ -163,26 +163,26 @@ Get build dependencies for an image.
 
 **Parameters:**
 
-- `name` (string, required): Name of the image
+- `name` (string, required): name of the image
 - `direction` (string, required): "forward" for dependencies, "reverse" for dependents
 
-**Returns:** Ordered array of image names.
+**Returns:** ordered array of image names.
 
 ### get_image_schema
 
 Get the JSON schema for image.yml configuration files.
 
-**Parameters:** None
+**Parameters:** none
 
-**Returns:** JSON schema string.
+**Returns:** a JSON schema string.
 
 ### get_hive_schema
 
 Get the JSON schema for hive.yml configuration files.
 
-**Parameters:** None
+**Parameters:** none
 
-**Returns:** JSON schema string.
+**Returns:** a JSON schema string.
 
 ### add_image
 
@@ -190,12 +190,12 @@ Create a new image directory with a stub Dockerfile and image.yml.
 
 **Parameters:**
 
-- `name` (string, required): Name of the image to create
-- `description` (string, required): Description of the image
-- `base_tag` (string, required): Base Docker tag (e.g., ubuntu:22.04)
-- `dockerfile_content` (string, optional): Custom Dockerfile content
+- `name` (string, required): name of the image to create
+- `description` (string, required): description of the image
+- `base_tag` (string, required): base Docker tag (e.g., ubuntu:22.04)
+- `dockerfile_content` (string, optional): custom Dockerfile content
 
-**Returns:** Confirmation message.
+**Returns:** a confirmation message.
 
 ### add_image_variant
 
@@ -203,13 +203,13 @@ Add a new variant to an existing image with a stub Dockerfile.
 
 **Parameters:**
 
-- `image_name` (string, required): Name of the image to add variant to
-- `variant_name` (string, required): Name of the variant
-- `tag_suffix` (string, required): Suffix to append to tags (e.g., -slim)
-- `versions` (object, optional): Version overrides for this variant
-- `build_args` (object, optional): Build args for this variant
+- `image_name` (string, required): name of the image to add the variant to
+- `variant_name` (string, required): name of the variant
+- `tag_suffix` (string, required): suffix to append to tags (e.g., -slim)
+- `versions` (object, optional): version overrides for this variant
+- `build_args` (object, optional): build args for this variant
 
-**Returns:** Confirmation message.
+**Returns:** a confirmation message.
 
 ### search_documentation
 
@@ -217,10 +217,10 @@ Search ContainerHive documentation by query text.
 
 **Parameters:**
 
-- `query` (string, required): Search query text
-- `limit` (integer, optional): Max results to return (default 10)
+- `query` (string, required): search query text
+- `limit` (integer, optional): maximum results to return (default 10)
 
-**Returns:** Array of results with title, path, and excerpt.
+**Returns:** array of results with title, path, and excerpt.
 
 ### get_documentation
 
@@ -228,24 +228,24 @@ Fetch full documentation page content by path.
 
 **Parameters:**
 
-- `path` (string, required): Path to the documentation page (e.g., `index.html`, `usage/mcp.html`)
+- `path` (string, required): path to the documentation page (e.g., `index.html`, `usage/mcp.html`)
 
-**Returns:** Object with `title`, `url` (GitHub link), and full `content` (markdown).
+**Returns:** object with `title`, `url` (GitHub link), and full `content` (markdown).
 
 ## Resources
 
-### image://schema
+### `image://schema`
 
 JSON schema for image.yml configuration files.
 
-### project://schema
+### `project://schema`
 
 JSON schema for hive.yml configuration files.
 
-### project://config
+### `project://config`
 
 The project's hive.yml configuration.
 
-### image://{name}
+### `image://{name}`
 
 Image configuration file for a specific image. Use `{name}` as a URI template parameter.
