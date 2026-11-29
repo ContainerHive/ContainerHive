@@ -23,7 +23,7 @@
     
     
       
-        <title>Use the CLI - ContainerHive</title>
+        <title>Use the command-line tool - ContainerHive</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#use-the-cli" class="md-skip">
+        <a href="#use-the-command-line-tool" class="md-skip">
           Skip to content
         </a>
       
@@ -109,7 +109,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Use the CLI
+              Use the command-line tool
             
           </span>
         </div>
@@ -677,7 +677,7 @@
   <span class="md-ellipsis">
     
   
-    Use the CLI
+    Use the command-line tool
   
 
     
@@ -695,7 +695,7 @@
   <span class="md-ellipsis">
     
   
-    Use the CLI
+    Use the command-line tool
   
 
     
@@ -724,7 +724,7 @@
   <a href="#global-flags" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Global Flags
+        Global flags
       
     </span>
   </a>
@@ -2455,7 +2455,7 @@
   <a href="#global-flags" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Global Flags
+        Global flags
       
     </span>
   </a>
@@ -2818,12 +2818,12 @@
   
 
 
-<h1 id="use-the-cli">Use the CLI</h1>
-<p>ContainerHive's behavior can be controlled with various commands and flags.</p>
+<h1 id="use-the-command-line-tool">Use the command-line tool</h1>
+<p>You control ContainerHive's behavior with various commands and flags.</p>
 <p>You can get a full list by running</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ch<span class="w"> </span>--help
 </span></code></pre></div>
-<h2 id="global-flags">Global Flags</h2>
+<h2 id="global-flags">Global flags</h2>
 <table>
 <thead>
 <tr>
@@ -2879,7 +2879,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>--platform</code></td>
-<td style="text-align: left;">Target platform(s) to build (e.g. <code>linux/amd64</code>). Selects within the platforms configured in <code>hive.yml</code>/<code>image.yml</code>; tags and variants that support none of them are skipped. A platform that nothing configures is an error</td>
+<td style="text-align: left;">Target platforms to build (e.g. <code>linux/amd64</code>). Selects within the platforms configured in <code>hive.yml</code>/<code>image.yml</code>; <code>ch</code> skips tags and variants that support none of them. A platform that nothing configures is an error</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--max-shards</code></td>
@@ -2910,7 +2910,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>--platform</code></td>
-<td style="text-align: left;">Target platform(s) to test (e.g. <code>linux/amd64</code>). Selects within the configured platforms like <code>build --platform</code>; also applies to <code>--build</code></td>
+<td style="text-align: left;">Target platforms to test (e.g. <code>linux/amd64</code>). Selects within the configured platforms like <code>build --platform</code>; also applies to <code>--build</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--max-shards</code></td>
@@ -2941,7 +2941,7 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><code>--platform</code></td>
-<td style="text-align: left;">Target platform(s) to generate SBOMs for (e.g. <code>linux/amd64</code>). Selects within the configured platforms like <code>build --platform</code></td>
+<td style="text-align: left;">Target platforms to generate SBOMs for (e.g. <code>linux/amd64</code>). Selects within the configured platforms like <code>build --platform</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--workers</code></td>
@@ -2993,7 +2993,7 @@
 </tr>
 </tbody>
 </table>
-<p>Every image and every variant is a node, named <code>&lt;image&gt;</code> or <code>&lt;image&gt;/&lt;variant&gt;</code>. Tags are not nodes. An arrow points from a node to a node it depends on, which is built first. A dependency comes from a <code>FROM</code> or <code>parent</code> reference or from <code>depends_on</code>, so it does not always mean the image is built from the other one. The graph is read from the project source, so <code>ch generate</code> is not needed first, and <code>tag_ranges</code> are not expanded, so no version source is contacted. See <a href="../how-it-works/dependency-resolution.html#visualizing-the-graph">Dependency resolution</a> for how references map to variants.</p>
+<p>Every image and every variant is a node, named <code>&lt;image&gt;</code> or <code>&lt;image&gt;/&lt;variant&gt;</code>. Tags are not nodes. An arrow points from a node to a node it depends on, which builds first. A dependency comes from a <code>FROM</code> or <code>parent</code> reference or from <code>depends_on</code>, so it does not always mean the image uses the other one as its base. <code>ch</code> reads the graph from the project source, so you do not need to run <code>ch generate</code> first. It does not expand <code>tag_ranges</code>, so it contacts no version source. See <a href="../how-it-works/dependency-resolution.html#visualizing-the-graph">Dependency resolution</a> for how references map to variants.</p>
 <h3 id="changes"><code>changes</code></h3>
 <p>Print the images affected by changes since a base revision.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ch<span class="w"> </span>changes<span class="w"> </span>--base<span class="w"> </span>origin/main
@@ -3032,7 +3032,7 @@
 <tr>
 <td><code>--strict</code></td>
 <td><code>false</code></td>
-<td>Fail when the changed files cannot be computed from git, instead of treating every image as affected</td>
+<td>Fail when git cannot determine the changed files, instead of treating every image as affected</td>
 </tr>
 <tr>
 <td><code>--write</code></td>
@@ -3043,7 +3043,7 @@
 </table>
 <p>Set exactly one of <code>--base</code> and <code>--files-from</code>. Like <code>graph</code>, the command reads the project source and does not expand <code>tag_ranges</code>. See <a href="change-detection.html">Build only changed images</a>.</p>
 <h3 id="lint"><code>lint</code></h3>
-<p>Lint Dockerfiles in the project with <a href="https://github.com/hadolint/hadolint">hadolint</a>. The hadolint binary is embedded in <code>ch</code> — no separate install required.</p>
+<p>Lint Dockerfiles in the project with <a href="https://github.com/hadolint/hadolint">hadolint</a>. <code>ch</code> embeds the hadolint binary — no separate install required.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>ch<span class="w"> </span>lint
 </span></code></pre></div>
 <table>
@@ -3060,23 +3060,23 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>--format</code></td>
-<td style="text-align: left;">Output format(s). Repeatable flag. Supported values: <code>terminal</code>, <code>github-actions</code>, <code>codeclimate=&lt;path&gt;</code>. Default: <code>terminal</code>.</td>
+<td style="text-align: left;">Output formats. Repeatable flag. Supported values: <code>terminal</code>, <code>github-actions</code>, <code>codeclimate=&lt;path&gt;</code>. Default: <code>terminal</code>.</td>
 </tr>
 </tbody>
 </table>
-<p>Findings are printed to stdout in <code>path:line:column level code: message</code> format by default. Templated Dockerfiles (files with a templating extension such as <code>Dockerfile.gotpl</code>) are <strong>skipped</strong> — hadolint cannot parse Go template syntax — and a warning is logged for each skipped file. Per-variant Dockerfiles are linted alongside the parent image.</p>
+<p>By default, <code>ch</code> prints findings to stdout in <code>path:line:column level code: message</code> format. It <strong>skips</strong> templated Dockerfiles (files with a templating extension such as <code>Dockerfile.gotpl</code>) — hadolint cannot parse Go template syntax — and logs a warning for each skipped file. It lints per-variant Dockerfiles alongside the parent image.</p>
 <p>Configure hadolint behaviour with a <code>lint:</code> block in <code>hive.yml</code>. See <a href="../configuration/hive.html#lint">Hive configuration</a>.</p>
 <h4 id="output-formats">Output formats</h4>
-<p>One or more <code>--format</code> flags can be specified:</p>
+<p>You can pass one or more <code>--format</code> flags:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>ch<span class="w"> </span>lint<span class="w"> </span>--format<span class="w"> </span>terminal
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>ch<span class="w"> </span>lint<span class="w"> </span>--format<span class="w"> </span>github-actions
 </span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>ch<span class="w"> </span>lint<span class="w"> </span>--format<span class="w"> </span><span class="nv">codeclimate</span><span class="o">=</span>gl-code-quality-report.json
 </span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>ch<span class="w"> </span>lint<span class="w"> </span>--format<span class="w"> </span>terminal<span class="w"> </span>--format<span class="w"> </span>github-actions<span class="w"> </span>--format<span class="w"> </span><span class="nv">codeclimate</span><span class="o">=</span>gl-code-quality-report.json
 </span></code></pre></div>
 <h5 id="terminal"><code>terminal</code></h5>
-<p>Colored text output to stdout. Used by default when no <code>--format</code> is given.</p>
+<p>Colored text output to stdout. This is the default when you pass no <code>--format</code>.</p>
 <h5 id="github-actions"><code>github-actions</code></h5>
-<p>Emits <a href="https://docs.github.com/en/actions/writing-workflows/workflow-commands-for-github-actions#setting-a-notice-message">GitHub Actions workflow command annotations</a> to stdout, making findings appear inline on the diff in pull requests. Severities are mapped from hadolint to workflow commands as follows:</p>
+<p>Emits <a href="https://docs.github.com/en/actions/writing-workflows/workflow-commands-for-github-actions#setting-a-notice-message">GitHub Actions workflow command annotations</a> to stdout, making findings appear inline on the diff in pull requests. <code>ch</code> maps hadolint severities to workflow commands as follows:</p>
 <table>
 <thead>
 <tr>
@@ -3103,13 +3103,13 @@
 </tr>
 </tbody>
 </table>
-<p>The annotation includes the repo-relative file path, line and column numbers, the rule code as the title, and the finding message as the body. Messages are sanitized to prevent injection of false workflow commands.</p>
+<p>The annotation includes the repo-relative path, line and column numbers, the rule code as the title, and the finding message as the body. <code>ch</code> sanitizes messages to prevent injection of false workflow commands.</p>
 <p>Wire it into a GitHub Actions workflow step:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Lint Dockerfiles</span>
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ch lint --format github-actions</span>
 </span></code></pre></div>
 <h5 id="codeclimatepath"><code>codeclimate=&lt;path&gt;</code></h5>
-<p>Writes a <a href="https://docs.gitlab.com/ee/ci/testing/code_quality.html">Code Climate</a>–compatible JSON report that GitLab CI can render inline on merge requests. Requires a file path suffix (e.g., <code>codeclimate=gl-code-quality-report.json</code>). Severities are mapped from hadolint to Code Climate as follows:</p>
+<p>Writes a <a href="https://docs.gitlab.com/ee/ci/testing/code_quality.html">Code Climate</a>–compatible JSON report that GitLab CI can render inline on merge requests. Requires a path suffix (e.g., <code>codeclimate=gl-code-quality-report.json</code>). <code>ch</code> maps hadolint severities to Code Climate as follows:</p>
 <table>
 <thead>
 <tr>
@@ -3176,11 +3176,11 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>--version</code></td>
-<td style="text-align: left;">CH CLI version to use in CI templates (default: current CLI version)</td>
+<td style="text-align: left;"><code>ch</code> version to use in CI templates (default: current version)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--image-name</code></td>
-<td style="text-align: left;">Container image name for the CH CLI (default: <code>ghcr.io/containerhive/containerhive</code> for <code>--provider github</code>, <code>registry.gitlab.com/containerhive/containerhive</code> for <code>--provider gitlab</code>)</td>
+<td style="text-align: left;">Container image name for <code>ch</code> (default: <code>ghcr.io/containerhive/containerhive</code> for <code>--provider github</code>, <code>registry.gitlab.com/containerhive/containerhive</code> for <code>--provider gitlab</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -3332,7 +3332,7 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><code>--output</code></td>
-<td style="text-align: left;">Output file path (default: <code>dist/report.html</code>)</td>
+<td style="text-align: left;">Output path (default: <code>dist/report.html</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--json</code></td>
@@ -3342,7 +3342,7 @@
 </table>
 <p>Generates a report containing information about all configured images, including their build status, dependencies, and metadata.</p>
 <h4 id="customizing-the-report">Customizing the report</h4>
-<p>To customize the look of the HTML report, set <code>report.styleSheet</code> in your <code>hive.yml</code> to a path pointing at a CSS file. The contents of that file are embedded verbatim into the generated HTML via a <code>&lt;style&gt;</code> block. See <a href="../configuration/report-theme.html">Report theme</a> for the full list of overridable variables.</p>
+<p>To customize the look of the HTML report, set <code>report.styleSheet</code> in your <code>hive.yml</code> to a path pointing at a CSS file. <code>ch</code> embeds the contents of that file verbatim into the generated HTML via a <code>&lt;style&gt;</code> block. See <a href="../configuration/report-theme.html">Report theme</a> for the full list of overridable variables.</p>
 <h4 id="url-parameters">URL parameters</h4>
 <p>The HTML report supports the following query parameters:</p>
 <table>
