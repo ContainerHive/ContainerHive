@@ -1,0 +1,27 @@
+# ContainerHive's preferred terms: the spelling on the right replaces the one
+# on the left. Code spans and identifiers are not checked.
+extends: substitution
+message: "Use '%s' instead of '%s'."
+level: warning
+ignorecase: false
+swap:
+  'specs': specifications
+  'spec': specification
+  'Specs': Specifications
+  'Spec': Specification
+tests:
+  - name: flags spec
+    input: Write a slice spec for the package.
+    contains: "Use 'specification' instead of 'spec'."
+  - name: flags plural specs
+    input: The specs live in a separate repository.
+    contains: "Use 'specifications' instead of 'specs'."
+  - name: flags spec at sentence start
+    input: Spec files are read at build time.
+    contains: "Use 'Specification' instead of 'Spec'."
+  - name: accepts the long form
+    input: Write a slice specification and keep both specifications in sync.
+    want: ''
+  - name: leaves longer words alone
+    input: The special case is specified in the spectrum.
+    want: ''
