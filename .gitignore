@@ -25,6 +25,7 @@ pkg/cli/NOTICE
 # Snapshot builds from hack/release-snapshot.sh
 dist-snapshot/
 
-# Vale: synced style packages (vocabulary under config/ is tracked)
+# Vale: synced style packages (vocabulary and own ContainerHive rules are tracked)
 .vale/styles/*
 !.vale/styles/config/
+!.vale/styles/ContainerHive/
