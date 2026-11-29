@@ -1,9 +1,12 @@
 package registry
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
+	"log/slog"
 	"net/http"
+	"strings"
 	"testing"
 
 	"github.com/ContainerHive/ContainerHive/pkg/model"
@@ -165,10 +168,10 @@ func TestNewRegistry_Compression(t *testing.T) {
 			want:        model.CompressionZstd,
 		},
 		{
-			name:        "zstd on Docker Hub errors",
+			name:        "zstd on Docker Hub auto-detect degrades to gzip",
 			address:     "docker.io/myorg",
 			compression: model.CompressionZstd,
-			wantErr:     true,
+			want:        "",
 		},
 		{
 			name:        "zstd with explicit docker media types errors",
@@ -230,4 +233,52 @@ func TestNewRegistry_Compression(t *testing.T) {
 // boolPtr returns a pointer to b, for the tri-state DockerMediaTypes config.
 func boolPtr(b bool) *bool {
 	return &b
+}
+
+func TestNewRegistry_WarnsOnSilentGzip(t *testing.T) {
+	tests := []struct {
+		name        string
+		address     string
+		compression string
+		wantWarning bool
+	}{
+		{
+			name:        "zstd on Docker Hub auto-detect warns",
+			address:     "docker.io/myorg",
+			compression: model.CompressionZstd,
+			wantWarning: true,
+		},
+		{
+			name:        "zstd on OCI registry does not warn",
+			address:     "ghcr.io/myorg",
+			compression: model.CompressionZstd,
+			wantWarning: false,
+		},
+		{
+			name:        "gzip on Docker Hub does not warn",
+			address:     "docker.io/myorg",
+			compression: model.CompressionGzip,
+			wantWarning: false,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var buf bytes.Buffer
+			previous := slog.Default()
+			slog.SetDefault(slog.New(slog.NewTextHandler(&buf, nil)))
+			t.Cleanup(func() { slog.SetDefault(previous) })
+
+			t.Setenv("CI", "true")
+			t.Setenv("CONTAINER_HIVE_REGISTRY", tt.address)
+			_, err := NewRegistry("", &model.RegistryConfig{Compression: tt.compression})
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+
+			warned := strings.Contains(buf.String(), "is ignored")
+			if warned != tt.wantWarning {
+				t.Errorf("warning logged = %v, want %v (log: %s)", warned, tt.wantWarning, buf.String())
+			}
+		})
+	}
 }

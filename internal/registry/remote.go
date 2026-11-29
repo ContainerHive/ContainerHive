@@ -39,7 +39,7 @@ func NewRemoteRegistryWithMediaTypes(address string, dockerMediaTypes *bool) *Re
 // types: the Docker image spec defines gzip layers only, so BuildKit rejects
 // the combination ("compression=zstd" conflicts with "oci-mediatypes=false").
 func (r *RemoteRegistry) setCompression(compression string) error {
-	normalized, err := validateCompression(compression, r.UseDockerMediaTypes())
+	normalized, err := validateCompression(compression, r.address, r.dockerMediaTypes)
 	if err != nil {
 		return err
 	}
