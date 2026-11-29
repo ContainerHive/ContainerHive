@@ -1,0 +1,30 @@
+name: Vale
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "docs/**"
+      - ".vale.ini"
+      - ".vale/styles/config/**"
+
+permissions:
+  contents: read
+  checks: write
+  pull-requests: read
+
+jobs:
+  vale:
+    name: Lint documentation prose
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Advisory: reports alerts on the lines a pull request adds and never
+      # fails the job. Make it blocking once the remaining errors are fixed.
+      - name: Run Vale
+        uses: vale-cli/vale-action@v3
+        with:
+          files: docs
