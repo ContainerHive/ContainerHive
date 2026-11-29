@@ -2423,13 +2423,13 @@
 <h1 id="test-your-containers">Test your containers</h1>
 <p>ContainerHive integrates <a href="https://github.com/GoogleContainerTools/container-structure-test">container-structure-test</a> by Google to validate built images as part of the build process.</p>
 <h2 id="writing-test-definitions">Writing test definitions</h2>
-<p>Test definitions are written as Go templates (<code>test.yml.gotpl</code>) placed alongside the Dockerfile in the image directory.</p>
+<p>You write test definitions as Go templates (<code>test.yml.gotpl</code>) placed alongside the Dockerfile in the image directory.</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>images/my-image/
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── image.yml
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── Dockerfile
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>└── test.yml.gotpl
 </span></code></pre></div>
-<p>The template is rendered with the image context (versions, build args, etc.) during <code>ch generate</code>, producing the final test YAML in <code>dist/</code>.</p>
+<p><code>ch generate</code> renders the template with the image context (versions, build args, etc.), producing the final test YAML in <code>dist/</code>.</p>
 <h3 id="example">Example</h3>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">schemaVersion</span><span class="p">:</span><span class="w"> </span><span class="s">"2.0.0"</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
@@ -2471,7 +2471,7 @@
 <p>After building images, run tests with:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ch<span class="w"> </span><span class="nb">test</span>
 </span></code></pre></div>
-<p>This will:</p>
+<p>The command runs these steps:</p>
 <ol>
 <li>Collect rendered test definitions from <code>dist/&lt;image&gt;/&lt;tag&gt;/tests/</code>.</li>
 <li>Load or pull the built image for each platform.</li>
@@ -2491,12 +2491,12 @@
 </span></code></pre></div>
 <p>When using <code>--build</code>, the same filters apply to both the build and test steps.</p>
 <h3 id="ci-behavior">CI behavior</h3>
-<p>In CI environments (<code>CI</code> env var is set), ContainerHive automatically starts a local registry and falls back to pulling images from it when no local tar file is found.</p>
+<p>In CI environments (when the <code>CI</code> env var exists), ContainerHive automatically starts a local registry and falls back to pulling images from it when it finds no local tar file.</p>
 <h2 id="test-reports">Test reports</h2>
-<p>JUnit XML reports are written to the platform directory under <code>dist/</code>:</p>
+<p><code>ch test</code> writes JUnit XML reports to the platform directory under <code>dist/</code>:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>dist/my-image/latest/linux-amd64/my-image-latest-cst-report.xml
 </span></code></pre></div>
-<p>These reports can be consumed by CI systems for test result visualization.</p>
+<p>CI systems can read these reports to visualize test results.</p>
 
 
 
