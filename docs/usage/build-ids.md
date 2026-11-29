@@ -15,9 +15,9 @@ The `-build.` infix keeps suffixed tags unambiguous — nobody can mistake `26.0
 
 This applies to:
 
-- Platform-specific push tags (e.g. `1.0.0.linux-amd64-build.mr-42`)
-- Multi-arch manifest tags created by `finalize` (e.g. `1.0.0-build.mr-42`)
-- Semantic version aliases created by `finalize` (e.g. `1-build.mr-42`, `1.0-build.mr-42`)
+- Platform-specific push tags (for example, `1.0.0.linux-amd64-build.mr-42`)
+- Multi-arch manifest tags created by `finalize` (for example, `1.0.0-build.mr-42`)
+- Semantic version aliases created by `finalize` (for example, `1-build.mr-42`, `1.0-build.mr-42`)
 
 ## Recommended MR/PR workflow
 
@@ -60,7 +60,7 @@ This creates the clean `my-image:1.0.0` tag and aliases `my-image:1.0`, `my-imag
 
 ### Dependencies that were not rebuilt
 
-With [change detection](change-detection.md), a pipeline may skip a dependency. A skipped dependency has no `-build.<id>` tag, so dependent images pull its production tag (e.g. `base:1.0`) instead.
+With [change detection](change-detection.md), a pipeline may skip a dependency. A skipped dependency has no `-build.<id>` tag, so dependent images pull its production tag (for example, `base:1.0`) instead.
 
 ## Why use build IDs
 
@@ -87,6 +87,6 @@ Use the same build ID across all commands in a single pipeline run to keep tags 
 
 Build-ID suffixed images accumulate in the registry on every MR/PR run — even if the MR is never merged. Set up a
 retention policy to automatically clean up these snapshots after a few days. Tags containing `-build.` are safe to
-delete because production tags (e.g. `1.0.0`) never carry the `-build.` infix.
+delete because production tags (for example, `1.0.0`) never carry the `-build.` infix.
 
 See [Clean up registry images with retention policies](registry-retention.md) for per-provider setup instructions.

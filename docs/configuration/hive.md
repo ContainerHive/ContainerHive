@@ -35,7 +35,7 @@ Configuration for the BuildKit daemon.
 
 | Field | Type | Description |
 |:------|:-----|:------------|
-| `address` | string | BuildKit daemon address (e.g. `tcp://127.0.0.1:8372`). Takes precedence over `$BUILDKIT_HOST` for `build`, `test` and `sbom`; leave it unset to use the environment variable. `ch wait` reads only `$BUILDKIT_HOST` |
+| `address` | string | BuildKit daemon address (for example, `tcp://127.0.0.1:8372`). Takes precedence over `$BUILDKIT_HOST` for `build`, `test` and `sbom`; leave it unset to use the environment variable. `ch wait` reads only `$BUILDKIT_HOST` |
 
 ### `platforms`
 
@@ -68,7 +68,7 @@ Build cache configuration. Supports S3-compatible storage or registry-based cach
 | Field | Type | Description |
 |:------|:-----|:------------|
 | `type` | string | Must be `registry` |
-| `ref` | string | Registry reference (e.g. `registry:5000/cache`) |
+| `ref` | string | Registry reference (for example, `registry:5000/cache`) |
 | `insecure` | boolean | Allow insecure connections |
 
 ### `cache_dir` / `version_cache_ttl`
@@ -79,8 +79,8 @@ Configuration for ContainerHive's own local cache of external version lookups ma
 
 | Field | Type | Description |
 |:------|:-----|:------------|
-| `cache_dir` | string | Directory for the version cache. `ch` resolves relative paths against the project root. Overridden by the `CONTAINER_HIVE_CACHE_DIR` environment variable, which always wins. Defaults to the XDG cache directory (e.g. `~/.cache/containerhive` on Linux). |
-| `version_cache_ttl` | string | Default TTL for a cached lookup, as a Go duration (e.g. `6h`). Defaults to `1h`. A `tag_range`'s `source.ttl` overrides this per source. |
+| `cache_dir` | string | Directory for the version cache. `ch` resolves relative paths against the project root. Overridden by the `CONTAINER_HIVE_CACHE_DIR` environment variable, which always wins. Defaults to the XDG cache directory (for example, `~/.cache/containerhive` on Linux). |
+| `version_cache_ttl` | string | Default TTL for a cached lookup, as a Go duration (for example, `6h`). Defaults to `1h`. A `tag_range`'s `source.ttl` overrides this per source. |
 
 ```yaml
 cache_dir: .ch-cache
@@ -93,7 +93,7 @@ Local OCI registry used for inter-image dependencies and multi-arch manifest cre
 
 | Field | Type | Description |
 |:------|:-----|:------------|
-| `address` | string | Registry address (e.g. `localhost:8500`) |
+| `address` | string | Registry address (for example, `localhost:8500`) |
 
 ### `labels`
 
@@ -157,7 +157,7 @@ All values must be strings. Keys prefixed with `ci_` have built-in defaults:
 | Key                                | Default                       | Description                                                                |
 |:-----------------------------------|:------------------------------|:---------------------------------------------------------------------------|
 | `ci_buildkit_image`                | `ghcr.io/containerhive/helper-images/buildkit` | BuildKit container image                                  |
-| `ci_buildkit_version`              | *(release series of the go.mod dependency, e.g. `v0.34`)* | BuildKit image tag. With a custom `ci_buildkit_image` and no version, `ch` uses the exact go.mod version (e.g. `v0.34.0`) |
+| `ci_buildkit_version`              | *(release series of the go.mod dependency, for example, `v0.34`)* | BuildKit image tag. With a custom `ci_buildkit_image` and no version, `ch` uses the exact go.mod version (for example, `v0.34.0`) |
 | `ci_dind_image`                    | `ghcr.io/containerhive/helper-images/dind:29.9` | Docker-in-Docker image for the test jobs. The default runs privileged. On Kubernetes runners without privileged pods, use the rootless `ghcr.io/containerhive/helper-images/dind-rootless:29.9`, see [Docker-in-Docker for test jobs](../usage/ci-integration.md#docker-in-docker-for-test-jobs). Set `docker:dind` to use the upstream image |
 | `ci_lint`                          | `true`                        | Run hadolint linting in CI pipeline before builds                         |
 | `ci_build_shards`                  | `1`                           | Upper bound on parallel build instances per image (capped to shard unit count) |
@@ -179,7 +179,7 @@ User-provided values override built-in defaults.
 
 ### `lint`
 
-Configuration for [`ch lint`](../usage/cli.md#lint), which runs [hadolint](https://github.com/hadolint/hadolint) against plain Dockerfiles in the project. `ch lint` skips templated Dockerfiles (e.g. `Dockerfile.gotpl`) — hadolint cannot parse Go template syntax.
+Configuration for [`ch lint`](../usage/cli.md#lint), which runs [hadolint](https://github.com/hadolint/hadolint) against plain Dockerfiles in the project. `ch lint` skips templated Dockerfiles (for example, `Dockerfile.gotpl`) — hadolint cannot parse Go template syntax.
 
 ```yaml
 lint:
@@ -196,7 +196,7 @@ lint:
 | Field                | Type        | Description                                                                                              |
 |:---------------------|:------------|:---------------------------------------------------------------------------------------------------------|
 | `failure_threshold`  | string      | Lowest severity that causes a non-zero exit: `error`, `warning`, `info`, `style`, `ignore`. Default: `error` |
-| `ignored`            | string list | Rule IDs to ignore (e.g. `DL3000`)                                                                       |
+| `ignored`            | string list | Rule IDs to ignore (for example, `DL3000`)                                                                       |
 | `trusted_registries` | string list | Registries hadolint treats as trusted (suppresses `DL3026`)                                              |
 | `label_schema`       | map         | Expected LABEL keys and their validation types (see [hadolint docs](https://github.com/hadolint/hadolint#configure)) |
 | `strict_labels`      | bool        | Fail on labels missing from `label_schema`                                                               |

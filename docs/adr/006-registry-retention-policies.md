@@ -10,7 +10,7 @@ ticket: "268"
 ## Context and problem statement
 
 `ch build` and `ch finalize` push images to the configured registry unconditionally on every pipeline run — including
-merge request (MR) and pull request (PR) pipelines. In projects with high MR churn (e.g. automated dependency-update
+merge request (MR) and pull request (PR) pipelines. In projects with high MR churn (for example, automated dependency-update
 bots), this permanently pushes tagged, semver-aliased images into the production registry via `ch finalize`, plus
 untagged per-platform intermediates via `ch build`. The result is thousands of orphaned, superseded images with no
 built-in mechanism to suppress pushing for non-default branches.

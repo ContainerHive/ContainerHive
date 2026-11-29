@@ -73,7 +73,7 @@ cache:
 | Field | Description |
 |:------|:------------|
 | `type` | Must be `registry` |
-| `ref` | Registry reference for cache storage (e.g. `registry:5000/cache`) |
+| `ref` | Registry reference for cache storage (for example, `registry:5000/cache`) |
 | `insecure` | Allow HTTP connections to the registry |
 
 ### When to use registry cache
@@ -83,7 +83,7 @@ cache:
 - You want cache stored in the same place as your images
 
 !!! note "Cache retention"
-    Registry cache layers grow over time. Set up a retention policy on the cache repository (e.g. 3 weeks) to keep
+    Registry cache layers grow over time. Set up a retention policy on the cache repository (for example, 3 weeks) to keep
     recent layers while discarding stale ones. See [Clean up registry images with retention policies](registry-retention.md)
     for per-provider setup instructions.
 

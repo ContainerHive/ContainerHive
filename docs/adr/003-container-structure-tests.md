@@ -95,7 +95,7 @@ driver when the definition contains only file tests.
 * Good, because command tests still work when Docker is available
 * Bad, because the same test suite runs through different code paths depending on its content, leading to inconsistent
   behavior across environments
-* Bad, because subtle differences between drivers (e.g. file resolution, layer merging) may cause tests to pass with one
+* Bad, because subtle differences between drivers (for example, file resolution, layer merging) may cause tests to pass with one
   driver but fail with the other
 * Bad, because results then depend on the machine - adding a command test to a config silently changes the
   driver and may break in environments without Docker
