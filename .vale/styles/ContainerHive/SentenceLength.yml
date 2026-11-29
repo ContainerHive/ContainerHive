@@ -1,0 +1,19 @@
+# Keep sentences short enough to read in one pass: at most 30 words.
+# Split long sentences, or turn a list of clauses into a bulleted list.
+extends: occurrence
+message: "Keep sentences to 30 words or fewer; split this one."
+link: 'https://developers.google.com/style/translation#shorter'
+scope: sentence
+level: error
+max: 30
+token: \b(\w+)\b
+tests:
+  - name: accepts a short sentence
+    input: ContainerHive builds images in dependency order and pushes them to the registry.
+    want: ''
+  - name: flags a sentence over 30 words
+    input: ContainerHive builds every image in the project in dependency order, runs the structure tests for each tag and variant, generates the SBOMs, and then pushes the results to the configured registry before it writes the report.
+    contains: "Keep sentences to 30 words or fewer"
+  - name: accepts two short sentences of the same length
+    input: ContainerHive builds every image in the project in dependency order and runs the structure tests. It then generates the SBOMs and pushes the results to the configured registry.
+    want: ''
