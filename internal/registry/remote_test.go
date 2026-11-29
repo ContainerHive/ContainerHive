@@ -228,6 +228,14 @@ func TestNewRegistry_Compression(t *testing.T) {
 			t.Errorf("Compression() = %q, want %q", got, model.CompressionZstd)
 		}
 	})
+
+	t.Run("local zot registry rejects unknown compression", func(t *testing.T) {
+		t.Setenv("CI", "")
+		_, err := NewRegistry("", &model.RegistryConfig{Compression: "brotli"})
+		if err == nil {
+			t.Error("expected error for unknown compression without CI")
+		}
+	})
 }
 
 // boolPtr returns a pointer to b, for the tri-state DockerMediaTypes config.

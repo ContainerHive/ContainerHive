@@ -89,7 +89,14 @@ func (n *noopRegistry) Address() string                              { return "1
 func (n *noopRegistry) IsLocal() bool                                { return true }
 func (n *noopRegistry) Push(_ context.Context, _, _, _ string) error { return nil }
 func (n *noopRegistry) UseDockerMediaTypes() bool                    { return false }
-func (n *noopRegistry) Compression() string                          { return "" }
+func (n *noopRegistry) Compression() string                          { return "zstd" }
+
+func TestRegistry_Compression(t *testing.T) {
+	reg := &Registry{inner: &noopRegistry{}}
+	if got := reg.Compression(); got != "zstd" {
+		t.Errorf("Compression() = %q, want the inner registry value \"zstd\"", got)
+	}
+}
 
 // ---------------------------------------------------------------------------
 // pushTag
