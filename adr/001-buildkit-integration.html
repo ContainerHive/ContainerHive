@@ -2201,12 +2201,12 @@
 <tr><td><strong>Date</strong></td><td>2025-06-02</td></tr>
 </table>
 <h1 id="buildkit-integration-for-building-the-container-images">BuildKit integration for building the container images</h1>
-<h2 id="context-and-problem-statement">Context and Problem Statement</h2>
+<h2 id="context-and-problem-statement">Context and problem statement</h2>
 <p>ContainerHive needs to build container images. BuildKit is the modern build engine behind Docker and provides advanced
 features like efficient caching, concurrent build steps, and OCI-compliant output. The question is how ContainerHive
 should integrate with BuildKit: should it embed and manage the daemon itself, shell out to <code>buildctl</code>, or expect the
 user to provide a running BuildKit instance?</p>
-<h2 id="decision-drivers">Decision Drivers</h2>
+<h2 id="decision-drivers">Decision drivers</h2>
 <ul>
 <li>Must work for both local development and CI environments</li>
 <li>Should not force a specific daemon lifecycle on users (rootless, rootful, Docker-managed, remote, etc.)</li>
@@ -2214,25 +2214,25 @@ user to provide a running BuildKit instance?</p>
 <li>Leverage BuildKit's Go client library for type safety and direct gRPC integration</li>
 <li>Keep ContainerHive focused on orchestration, not daemon management</li>
 </ul>
-<h2 id="considered-options">Considered Options</h2>
+<h2 id="considered-options">Considered options</h2>
 <ul>
-<li>Option 1: Embed BuildKit daemon and run directly on the host</li>
-<li>Option 2: Embed daemon for Linux (CI), fall back to Docker for local</li>
+<li>Option 1: embed BuildKit daemon and run directly on the host</li>
+<li>Option 2: embed daemon for Linux (CI), fall back to Docker for local</li>
 <li>Option 3: "Bring your own" - connect to a user-provided BuildKit daemon via endpoint (e.g. <code>BUILDKIT_HOST</code>)</li>
-<li>Option 4: Embed <code>buildctl</code> and run as subprocess</li>
-<li>Option 5: Require users to install <code>buildctl</code> locally</li>
+<li>Option 4: embed <code>buildctl</code> and run as subprocess</li>
+<li>Option 5: require users to install <code>buildctl</code> locally</li>
 </ul>
-<h2 id="decision-outcome">Decision Outcome</h2>
-<p>Chosen option: "Option 3 - Bring your own BuildKit daemon", because it cleanly separates daemon lifecycle from
+<h2 id="decision-outcome">Decision outcome</h2>
+<p>Chosen option: "Option 3 - Bring your own BuildKit daemon" because it cleanly separates daemon lifecycle from
 ContainerHive's responsibility while leveraging the BuildKit Go client API for direct, type-safe integration over gRPC.
 The user controls how BuildKit runs (rootless, Docker socket, remote TCP, etc.) and ContainerHive connects to it via an
 endpoint string, following the same convention as <code>buildctl</code> with <code>BUILDKIT_HOST</code>.</p>
-<p>For local development, ContainerHive will attempt to connect to standard paths/URLs. CI configuration will specify the
+<p>For local development, ContainerHive attempts to connect to standard paths/URLs. CI configuration specifies the
 buildkitd address explicitly. This also leaves the door open for ContainerHive to optionally spin up a buildkitd
 container using the image version specified in the project-wide configuration, though this is subject to further
 evaluation.</p>
-<h2 id="pros-and-cons-of-the-options">Pros and Cons of the Options</h2>
-<h3 id="option-1-embed-buildkit-daemon-and-run-directly-on-the-host">Option 1: Embed BuildKit daemon and run directly on the host</h3>
+<h2 id="pros-and-cons-of-the-options">Pros and cons of the options</h2>
+<h3 id="option-1-embed-buildkit-daemon-and-run-directly-on-the-host">Option 1: embed BuildKit daemon and run directly on the host</h3>
 <p>Run buildkitd in-process on the host machine.</p>
 <ul>
 <li>Good, because no external daemon dependency</li>
@@ -2241,7 +2241,7 @@ evaluation.</p>
 <li>Bad, because requires root or complex rootless setup managed by ContainerHive</li>
 <li>Bad, because tight coupling to daemon lifecycle creates failure modes unrelated to building</li>
 </ul>
-<h3 id="option-2-embed-daemon-for-linux-use-docker-for-local">Option 2: Embed daemon for Linux, use Docker for local</h3>
+<h3 id="option-2-embed-daemon-for-linux-use-docker-for-local">Option 2: embed daemon for Linux, use Docker for local</h3>
 <p>Hybrid approach: embedded buildkitd on Linux (CI), Docker's built-in BuildKit on developer machines.</p>
 <ul>
 <li>Good, because works on all platforms via Docker</li>
@@ -2261,16 +2261,16 @@ evaluation.</p>
 <li>Bad, because requires users to have a running BuildKit daemon before using ContainerHive</li>
 <li>Bad, because the BuildKit Go API is largely undocumented, increasing maintenance burden</li>
 </ul>
-<h3 id="option-4-embed-buildctl-and-run-as-subprocess">Option 4: Embed <code>buildctl</code> and run as subprocess</h3>
+<h3 id="option-4-embed-buildctl-and-run-as-subprocess">Option 4: embed <code>buildctl</code> and run as subprocess</h3>
 <p>Bundle the <code>buildctl</code> binary and invoke it via <code>os/exec</code>.</p>
 <ul>
-<li>Good, because uses the official CLI interface which is stable and documented</li>
+<li>Good, because it uses the official command-line interface, which is stable and documented</li>
 <li>Bad, because requires packaging platform-specific binaries, increasing distribution complexity</li>
 <li>Bad, because subprocess management adds error handling complexity (exit codes, stderr parsing)</li>
 <li>Bad, because loses type safety - build options become string arguments</li>
 <li>Bad, because harder to handle streaming build status updates</li>
 </ul>
-<h3 id="option-5-require-users-to-install-buildctl-locally">Option 5: Require users to install <code>buildctl</code> locally</h3>
+<h3 id="option-5-require-users-to-install-buildctl-locally">Option 5: require users to install <code>buildctl</code> locally</h3>
 <p>Expect <code>buildctl</code> to be on <code>$PATH</code> and shell out to it.</p>
 <ul>
 <li>Good, because zero packaging burden</li>
