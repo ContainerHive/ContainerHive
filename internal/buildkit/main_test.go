@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/ContainerHive/ContainerHive/pkg/cache"
+	"github.com/ContainerHive/ContainerHive/pkg/model"
 )
 
 func TestBuildExports_NoRegistryRef(t *testing.T) {
@@ -117,6 +118,55 @@ func TestBuildExports_WithRegistryRefAndInsecure(t *testing.T) {
 
 	if got := imageEntry.Attrs["registry.insecure"]; got != "true" {
 		t.Errorf("expected attrs[\"registry.insecure\"] = %q, got %q", "true", got)
+	}
+}
+
+func TestBuildExports_WithZstdCompression(t *testing.T) {
+	opts := &BuildOpts{
+		ImageName:   "my-image:latest",
+		TarFile:     "/tmp/unused.tar",
+		RegistryRef: "registry.example.com/my-image:latest",
+		Compression: model.CompressionZstd,
+	}
+
+	exports := buildExports(opts)
+
+	if len(exports) != 2 {
+		t.Fatalf("expected 2 export entries, got %d", len(exports))
+	}
+
+	// Both the OCI tar and the pushed image compress to zstd, so the tar and
+	// the pushed image stay identical.
+	for i, want := range []string{"oci", "image"} {
+		entry := exports[i]
+		if entry.Type != want {
+			t.Fatalf("expected export %d type %q, got %q", i, want, entry.Type)
+		}
+		if got := entry.Attrs["compression"]; got != "zstd" {
+			t.Errorf("expected attrs[\"compression\"] = \"zstd\" on %q export, got %q", want, got)
+		}
+		if got := entry.Attrs["force-compression"]; got != "true" {
+			t.Errorf("expected attrs[\"force-compression\"] = \"true\" on %q export, got %q", want, got)
+		}
+	}
+}
+
+func TestBuildExports_CompressionDefaultOmitted(t *testing.T) {
+	opts := &BuildOpts{
+		ImageName:   "my-image:latest",
+		TarFile:     "/tmp/unused.tar",
+		RegistryRef: "registry.example.com/my-image:latest",
+	}
+
+	exports := buildExports(opts)
+
+	for _, entry := range exports {
+		if _, ok := entry.Attrs["compression"]; ok {
+			t.Errorf("expected no \"compression\" attr on %q export by default", entry.Type)
+		}
+		if _, ok := entry.Attrs["force-compression"]; ok {
+			t.Errorf("expected no \"force-compression\" attr on %q export by default", entry.Type)
+		}
 	}
 }
 

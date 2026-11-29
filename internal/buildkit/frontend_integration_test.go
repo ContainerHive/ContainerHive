@@ -18,6 +18,7 @@ import (
 	"testing"
 
 	"github.com/ContainerHive/ContainerHive/internal/buildkit/build_context"
+	"github.com/klauspost/compress/zstd"
 	ocispecs "github.com/opencontainers/image-spec/specs-go/v1"
 )
 
@@ -122,24 +123,38 @@ func ociBlobPath(digest string) string {
 	return "blobs/" + algorithm + "/" + encoded
 }
 
-// decompressLayer returns the plain layer tar, decompressing gzip layers.
+// decompressLayer returns the plain layer tar, decompressing gzip and zstd
+// layers.
 func decompressLayer(t *testing.T, data []byte, mediaType string) []byte {
 	t.Helper()
-	if !strings.Contains(mediaType, "gzip") {
+	switch {
+	case strings.Contains(mediaType, "gzip"):
+		reader, err := gzip.NewReader(bytes.NewReader(data))
+		if err != nil {
+			t.Fatalf("decompressing layer failed: %v", err)
+		}
+		out, err := io.ReadAll(reader)
+		if err != nil {
+			t.Fatalf("reading decompressed layer failed: %v", err)
+		}
+		if err := reader.Close(); err != nil {
+			t.Fatalf("closing layer reader failed: %v", err)
+		}
+		return out
+	case strings.Contains(mediaType, "zstd"):
+		reader, err := zstd.NewReader(bytes.NewReader(data))
+		if err != nil {
+			t.Fatalf("decompressing layer failed: %v", err)
+		}
+		out, err := io.ReadAll(reader)
+		if err != nil {
+			t.Fatalf("reading decompressed layer failed: %v", err)
+		}
+		reader.Close()
+		return out
+	default:
 		return data
 	}
-	reader, err := gzip.NewReader(bytes.NewReader(data))
-	if err != nil {
-		t.Fatalf("decompressing layer failed: %v", err)
-	}
-	out, err := io.ReadAll(reader)
-	if err != nil {
-		t.Fatalf("reading decompressed layer failed: %v", err)
-	}
-	if err := reader.Close(); err != nil {
-		t.Fatalf("closing layer reader failed: %v", err)
-	}
-	return out
 }
 
 func TestIntegrationChiselFrontend(t *testing.T) {

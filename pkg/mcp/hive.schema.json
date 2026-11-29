@@ -83,6 +83,10 @@
             "boolean"
           ],
           "description": "Force Docker-scheme media types. Omit for auto-detect (Docker Hub auto-enables)."
+        },
+        "compression": {
+          "type": "string",
+          "description": "Layer compression for pushed images (gzip, zstd). Omit for gzip. zstd needs consumers that support zstd layers (containerd, CRI-O, Podman, Kubernetes, or Docker Engine with the containerd image store); the legacy Docker image store cannot pull zstd layers."
         }
       },
       "description": "Container registry configuration",

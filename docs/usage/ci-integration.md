@@ -114,6 +114,7 @@ Each image in `Images` provides:
 |:---------------------------|:-------|:-------------------------------------------------------------------|
 | `Config.Registry.Address`  | string | Container registry address                                         |
 | `Config.Registry.DockerMediaTypes` | bool | Force Docker-scheme media types (`null` = auto-detect)      |
+| `Config.Registry.Compression` | string | Layer compression for pushed images (`gzip`, `zstd`; empty = gzip) |
 | `Config.RegistryHost()`    | string | Registry hostname without path (for example, `docker.io/timoreymann` → `docker.io`) |
 | `Config.Cache.Type`        | string | Cache backend: `s3` or `registry`                                  |
 | `Config.Cache.Endpoint`    | string | S3 endpoint URL                                                    |
@@ -129,6 +130,7 @@ Each image in `Images` provides:
 
     `Config.Registry` and `Config.Cache` are pointers and render as `<no value>` when unset. Guard with
     `{{ with .Config.Cache }}...{{ end }}`. `Registry.DockerMediaTypes` is a tri-state: unset means auto-detect.
+    `Registry.Compression` is empty when unset (gzip default).
 
 The context also provides helper methods, callable like functions:
 

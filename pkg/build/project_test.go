@@ -106,11 +106,13 @@ type mockRegistry struct {
 	address          string
 	local            bool
 	dockerMediaTypes bool
+	compression      string
 }
 
 func (r *mockRegistry) Address() string           { return r.address }
 func (r *mockRegistry) IsLocal() bool             { return r.local }
 func (r *mockRegistry) UseDockerMediaTypes() bool { return r.dockerMediaTypes }
+func (r *mockRegistry) Compression() string       { return r.compression }
 
 func TestPushTag(t *testing.T) {
 	tests := []struct {
@@ -186,6 +188,29 @@ func TestRegistryInsecure(t *testing.T) {
 		opts := &ProjectBuildOpts{Registry: &mockRegistry{local: false}}
 		if opts.registryInsecure() {
 			t.Error("remote registry should not be insecure")
+		}
+	})
+}
+
+func TestLayerCompression(t *testing.T) {
+	t.Run("nil registry returns empty", func(t *testing.T) {
+		opts := &ProjectBuildOpts{Registry: nil}
+		if got := opts.layerCompression(); got != "" {
+			t.Errorf("expected empty compression, got %q", got)
+		}
+	})
+
+	t.Run("registry without compression returns empty", func(t *testing.T) {
+		opts := &ProjectBuildOpts{Registry: &mockRegistry{address: "registry.example.com"}}
+		if got := opts.layerCompression(); got != "" {
+			t.Errorf("expected empty compression, got %q", got)
+		}
+	})
+
+	t.Run("zstd registry returns zstd", func(t *testing.T) {
+		opts := &ProjectBuildOpts{Registry: &mockRegistry{address: "registry.example.com", compression: "zstd"}}
+		if got := opts.layerCompression(); got != "zstd" {
+			t.Errorf("expected \"zstd\", got %q", got)
 		}
 	})
 }

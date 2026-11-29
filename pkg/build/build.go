@@ -47,6 +47,11 @@ type BuildOpts struct {
 	// media types (manifest, config, layers) rather than OCI. Required when
 	// the target registry (e.g. Docker Hub) doesn't accept pure OCI.
 	DockerMediaTypes bool
+	// Compression selects the layer compression for the pushed image and the
+	// OCI tar. "zstd" selects zstd; empty keeps the BuildKit default (gzip).
+	// zstd requires OCI media types; BuildKit rejects the combination with
+	// DockerMediaTypes.
+	Compression string
 
 	// OCIStores maps store IDs to content stores for OCI layout named contexts.
 	OCIStores map[string]content.Store
@@ -122,6 +127,7 @@ func (c *Client) Build(ctx context.Context, opts *BuildOpts, w io.Writer) error 
 		RegistryRef:      opts.RegistryRef,
 		RegistryInsecure: opts.RegistryInsecure,
 		DockerMediaTypes: opts.DockerMediaTypes,
+		Compression:      opts.Compression,
 		OCIStores:        opts.OCIStores,
 		NamedContexts:    opts.NamedContexts,
 		BuildContext:     buildContext,

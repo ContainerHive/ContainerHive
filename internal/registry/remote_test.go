@@ -136,3 +136,98 @@ func TestNewRegistry_CI(t *testing.T) {
 		}
 	})
 }
+
+func TestNewRegistry_Compression(t *testing.T) {
+	tests := []struct {
+		name        string
+		address     string
+		compression string
+		dockerMedia *bool
+		want        string
+		wantErr     bool
+	}{
+		{
+			name:        "unset keeps gzip default",
+			address:     "registry.example.com",
+			compression: "",
+			want:        "",
+		},
+		{
+			name:        "explicit gzip normalizes to empty",
+			address:     "registry.example.com",
+			compression: model.CompressionGzip,
+			want:        "",
+		},
+		{
+			name:        "zstd on OCI registry",
+			address:     "registry.example.com",
+			compression: model.CompressionZstd,
+			want:        model.CompressionZstd,
+		},
+		{
+			name:        "zstd on Docker Hub errors",
+			address:     "docker.io/myorg",
+			compression: model.CompressionZstd,
+			wantErr:     true,
+		},
+		{
+			name:        "zstd with explicit docker media types errors",
+			address:     "registry.example.com",
+			compression: model.CompressionZstd,
+			dockerMedia: boolPtr(true),
+			wantErr:     true,
+		},
+		{
+			name:        "zstd with explicit OCI media types",
+			address:     "docker.io/myorg",
+			compression: model.CompressionZstd,
+			dockerMedia: boolPtr(false),
+			want:        model.CompressionZstd,
+		},
+		{
+			name:        "unknown value errors",
+			address:     "registry.example.com",
+			compression: "brotli",
+			wantErr:     true,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Setenv("CI", "true")
+			t.Setenv("CONTAINER_HIVE_REGISTRY", tt.address)
+			cfg := &model.RegistryConfig{Compression: tt.compression}
+			if tt.dockerMedia != nil {
+				cfg.DockerMediaTypes = tt.dockerMedia
+			}
+			reg, err := NewRegistry("", cfg)
+			if tt.wantErr {
+				if err == nil {
+					t.Fatalf("expected error, got registry with compression %q", reg.Compression())
+				}
+				return
+			}
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			if got := reg.Compression(); got != tt.want {
+				t.Errorf("Compression() = %q, want %q", got, tt.want)
+			}
+		})
+	}
+
+	t.Run("local zot registry accepts zstd", func(t *testing.T) {
+		t.Setenv("CI", "")
+		reg, err := NewRegistry("", &model.RegistryConfig{Compression: model.CompressionZstd})
+		if err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
+		if got := reg.Compression(); got != model.CompressionZstd {
+			t.Errorf("Compression() = %q, want %q", got, model.CompressionZstd)
+		}
+	})
+}
+
+// boolPtr returns a pointer to b, for the tri-state DockerMediaTypes config.
+func boolPtr(b bool) *bool {
+	return &b
+}
