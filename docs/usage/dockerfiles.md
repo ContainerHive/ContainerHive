@@ -6,8 +6,8 @@ ContainerHive renders Dockerfiles as part of `ch generate`. This page covers how
 
 ContainerHive supports both plain Dockerfiles and Go template Dockerfiles:
 
-- **`Dockerfile`** — copied as-is. `ch` passes versions and build args as Docker `ARG`s.
-- **`Dockerfile.gotpl`** — rendered as a Go template before building. Has access to template variables and functions in addition to Docker `ARG`s.
+- **`Dockerfile`**: copied as-is. `ch` passes versions and build args as Docker `ARG`s.
+- **`Dockerfile.gotpl`**: rendered as a Go template before building. Has access to template variables and functions in addition to Docker `ARG`s.
 
 The `.gotpl` extension is optional. Use it only when you need Go template features like `resolve_base` or conditional logic. For most cases, plain Dockerfiles with `ARG` are sufficient.
 
@@ -128,7 +128,7 @@ All [Sprig](http://masterminds.github.io/sprig/) functions are available, plus:
 
 | Function | Description |
 |:---------|:------------|
-| `resolve_base "name" "tag"` | Produces `__hive__/name:tag` — use this instead of hardcoding `__hive__/` references |
+| `resolve_base "name" "tag"` | Produces `__hive__/name:tag`. Use this instead of hardcoding `__hive__/` references |
 
 ### Example
 

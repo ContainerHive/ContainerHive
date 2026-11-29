@@ -1,6 +1,6 @@
 # Clean up registry images with retention policies
 
-Every pipeline run — including merge request (MR) and pull request (PR) pipelines — pushes images to the configured
+Every pipeline run, including merge request (MR) and pull request (PR) pipelines, pushes images to the configured
 registry. Without cleanup, these images accumulate indefinitely. This page explains what gets pushed and how to set up
 retention policies to keep your registry tidy.
 
@@ -11,7 +11,7 @@ ContainerHive pushes images on every CI run because downstream steps depend on t
 1. `ch build` pushes per-platform intermediate images so `ch test` can pull them back for validation.
 2. `ch finalize` creates multi-arch manifests and pushes semantic version aliases.
 3. With `--build-id`, every tag gets the suffix `-build.<id>` (for example, `1.0.0-build.mr-42`), so each MR/PR run leaves
-   permanent, distinct tags behind — even if the MR is never merged.
+   permanent, distinct tags behind, even if the MR is never merged.
 
 Because skipping these pushes would break the test and finalize steps, the recommended approach is to configure
 retention policies on the registry itself to automatically clean up images after a suitable grace period.
@@ -28,7 +28,7 @@ retention policies on the registry itself to automatically clean up images after
 | Registry cache layers      | Under `cache.ref` repository    | Every run                       | Medium-lived (weeks)                              |
 
 To target snapshot images for cleanup without touching production tags, match tags containing `-build.` as the
-infix — for example `*-build.*` — or filter by image name pattern.
+infix (for example `*-build.*`) or filter by image name pattern.
 
 ## Recommended retention periods
 
@@ -75,7 +75,7 @@ cleanup:
 
 !!! note "Protected and shared tags"
 GitLab's cleanup policy skips tags marked as protected or shared. Ensure your MR build-ID tags are
-not accidentally protected — this is rarely an issue since build-ID tags are transient.
+not accidentally protected. This is rarely an issue since build-ID tags are transient.
 
 ### GitHub Container Registry (ghcr.io)
 
@@ -113,13 +113,13 @@ jobs:
 
 1. Create
    a [personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
-   (classic) with the `delete:packages` scope — or a fine-grained token with `packages: write` on the target org.
+   (classic) with the `delete:packages` scope, or a fine-grained token with `packages: write` on the target org.
 2. Store it as a repository secret named `DELETE_PACKAGES_TOKEN`.
 3. Add the preceding workflow to `.github/workflows/cleanup.yml` and adjust `org-name` and `image-name` as needed.
 
 !!! warning "Permissions required"
 The built-in `GITHUB_TOKEN` does not have permission to delete packages. You need a PAT or a fine-grained token
-with `packages: write`. Only organization-owned registries need the `org-name` field —
+with `packages: write`. Only organization-owned registries need the `org-name` field;
 remove it for user accounts.
 
 ### Amazon Elastic Container Registry (ECR)
@@ -230,6 +230,6 @@ to keep recent layers while discarding stale ones.
 - [Use build IDs for merge requests](build-ids.md)
 - [Build caching](caching.md)
 - [CI integration](ci-integration.md)
-- [Issue #268 — Support skipping/gating registry pushes](https://github.com/ContainerHive/ContainerHive/issues/268)
+- [Issue #268 (Support skipping/gating registry pushes)](https://github.com/ContainerHive/ContainerHive/issues/268)
 
 <!-- markdownlint-disable-file MD013 -->

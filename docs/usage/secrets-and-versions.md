@@ -4,7 +4,7 @@ ContainerHive provides a structured way to manage versions and secrets across yo
 
 ## Versions
 
-Versions are key-value pairs that flow through your entire build pipeline — from `image.yml` through Dockerfiles and test definitions.
+Versions are key-value pairs that flow through your entire build pipeline, from `image.yml` through Dockerfiles and test definitions.
 
 ### Defining versions
 

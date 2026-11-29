@@ -30,7 +30,7 @@ Should the feed live on the docs site or somewhere else?
 
 ## Decision outcome
 
-Chosen option: "Option 2 — dedicated feed repository" because it keeps every change isolated. The docs pipeline stays
+Chosen option: "Option 2: dedicated feed repository" because it keeps every change isolated. The docs pipeline stays
 as it is, the feed pipeline owns its branch, and the feed URL stays valid between releases. The cost is a second
 repository and a second URL to document.
 

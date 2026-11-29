@@ -90,8 +90,8 @@ tag_ranges:
 ```
 
 For the Node.js LTS feed, this generates tags like `24.11, 24.10, 24.9, 22.22, 22.21,
-20.20, 20.19` — the 3 highest majors, the 3 highest minors within each, and the latest
-patch of each minor — each with its own `NODEJS_VERSION`, `NPM_VERSION` and
+20.20, 20.19` (the 3 highest majors, the 3 highest minors within each, and the latest
+patch of each minor), each with its own `NODEJS_VERSION`, `NPM_VERSION` and
 `OPENSSL_VERSION` build args.
 
 | Field | Type | Description |
@@ -113,7 +113,7 @@ patch of each minor — each with its own `NODEJS_VERSION`, `NPM_VERSION` and
 |:------|:-----|:------------|
 | `type` | string | Required. `json`, `registry`, `dockerhub` (alias of `registry`), or `github`. |
 | `url` | string | HTTP(S) URL returning JSON (`type: json`). |
-| `transform` | string | JSONata expression mapping the document to a list of `{version, ...extras}` objects (`type: json`). ContainerHive uses the JSONata **1.5.4** subset — an expression copied from a newer JSONata Exerciser may not compile. |
+| `transform` | string | JSONata expression mapping the document to a list of `{version, ...extras}` objects (`type: json`). ContainerHive uses the JSONata **1.5.4** subset, so an expression copied from a newer JSONata Exerciser may not compile. |
 | `headers` | map | Extra request headers for `type: json`. Values support `$VAR` / `${VAR}` environment expansion, so you never have to inline a token. |
 | `image` | string | Repository whose tags `ch` lists, for example, `library/node` or `ghcr.io/owner/image` (`type: registry`, `dockerhub`). Uses the same registry credentials as `ch login`. |
 | `repo` | string | GitHub repository as `owner/name` (`type: github`). |
@@ -135,7 +135,7 @@ select:
   # patch: { last: 2 } # same as above, mapping form
 ```
 
-An **omitted level defaults to `latest`**, never `all` — a config that forgets a level
+An **omitted level defaults to `latest`**, never `all`, so a config that forgets a level
 can't silently explode the tag count.
 
 #### `filter`
@@ -145,7 +145,7 @@ can't silently explode the tag count.
 | Field | Type | Description |
 |:------|:-----|:------------|
 | `exclude_prerelease` | boolean | Drop versions with a semantic version prerelease component. Defaults to `true`. |
-| `exclude_suffixes` | list | Drop versions whose raw string contains any of these substrings — for **non**-semver flavours like `-alpine`. `exclude_prerelease` already covers `-rc`/`-beta`/`-alpha`. |
+| `exclude_suffixes` | list | Drop versions whose raw string contains any of these substrings. Use it for **non**-semver flavours like `-alpine`. `exclude_prerelease` already covers `-rc`/`-beta`/`-alpha`. |
 | `min_version` / `max_version` | string | Drop versions outside this inclusive range. |
 | `max_major_increment` | integer | Sanity guard, not a window: drops a major (and everything higher) only if it's separated from the rest of the set by a gap larger than this. `[18, 20, 22, 24]` with `5` keeps everything (gaps of 2); adding `99` drops it (a gap of 75). `0` disables the guard. |
 
@@ -167,29 +167,29 @@ tag_ranges:
       nodejs: "{{.full}}"
 ```
 
-`params`: `source` (required — any `source.type`), `image` / `repo` / `url` /
+`params`: `source` (required, any `source.type`), `image` / `repo` / `url` /
 `transform` (matching the chosen source type), `majors` / `minors` / `patches` (each
 defaulting to `1`). Explicit `select` or `filter` on the range override the generator's.
 
 #### Collision rules
 
-- A **static** tag in `tags` always wins over a generated tag of the same name — this is
+- A **static** tag in `tags` always wins over a generated tag of the same name. This is
   the pin/escape hatch.
 - Two different `tag_ranges` producing the same tag name is a **hard error**: there's no
   defensible winner.
 - Within one range, if the `tag_name` template is coarser than the `select` granularity
   (for example, `"{{.major}}.{{.minor}}"` with `patch: { last: 2 }`), the **highest version wins**
-  the collision by design — the template is what sets the granularity.
+  the collision by design: the template is what sets the granularity.
 - A generated tag colliding with another tag's variant-suffixed form (`tag +
   variant.tag_suffix`) is a hard error.
 
 #### Known limitations
 
 - `tag_ranges` feed into `versions`, which become build args, which are part of the
-  BuildKit cache key — so an upstream release can change what a tag builds to without a
+  BuildKit cache key, so an upstream release can change what a tag builds to without a
   new commit. The same commit can produce different images over time.
 - A tag-level `build_args` entry (generated or static) can currently be silently
-  overwritten by an image-level `build_args` entry of the same key — see the
+  overwritten by an image-level `build_args` entry of the same key. See the
   `secrets-and-versions` docs for the merge precedence. This is a pre-existing issue,
   tracked separately, not specific to `tag_ranges`.
 

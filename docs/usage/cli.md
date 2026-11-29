@@ -14,9 +14,9 @@ ch --help
 |:-----|:------------|
 | `--project`, `-p` | Project root directory |
 | `--build-id` | Build ID appended to tags as `-build.<id>` |
-| `--log-level` | Log level (`debug`, `info`, `warn`, `error`) — sourced from `LOG_LEVEL` env (default: `info`) |
+| `--log-level` | Log level (`debug`, `info`, `warn`, `error`). Sourced from `LOG_LEVEL` env (default: `info`) |
 | `--generate`, `-g` | Run `ch generate` before the command |
-| `--refresh-versions` | Ignore the [`tag_ranges`](../configuration/image.md#tag_ranges) version cache TTL and refetch every external version source — sourced from `CH_REFRESH_VERSIONS` env |
+| `--refresh-versions` | Ignore the [`tag_ranges`](../configuration/image.md#tag_ranges) version cache TTL and refetch every external version source. Sourced from `CH_REFRESH_VERSIONS` env |
 
 See [Environment variables](../configuration/environment.md) for everything `ch` reads from the environment.
 
@@ -44,8 +44,8 @@ ch build [image:tag patterns...]
 |:-----|:------------|
 | `--registry` | Use registry from config (auto-enabled in CI) |
 | `--platform` | Target platforms to build (for example, `linux/amd64`). Selects within the platforms configured in `hive.yml`/`image.yml`; `ch` skips tags and variants that support none of them. A platform that nothing configures is an error |
-| `--max-shards` | Total number of shards to split work across — sourced from `CI_NODE_TOTAL` env (default: `1`) |
-| `--current-shard` | This shard's 1-based index — sourced from `CI_NODE_INDEX` env (default: `1`) |
+| `--max-shards` | Total number of shards to split work across. Sourced from `CI_NODE_TOTAL` env (default: `1`) |
+| `--current-shard` | This shard's 1-based index. Sourced from `CI_NODE_INDEX` env (default: `1`) |
 
 You can filter which images to build by passing image:tag patterns as arguments. In CI environments, the registry is auto-enabled. See [Sharding](sharding.md) for `--max-shards`/`--current-shard`.
 
@@ -61,8 +61,8 @@ ch test [image:tag patterns...]
 |:-----|:------------|
 | `--build` | Run build before tests |
 | `--platform` | Target platforms to test (for example, `linux/amd64`). Selects within the configured platforms like `build --platform`; also applies to `--build` |
-| `--max-shards` | Total number of shards to split work across — sourced from `CI_NODE_TOTAL` env (default: `1`) |
-| `--current-shard` | This shard's 1-based index — sourced from `CI_NODE_INDEX` env (default: `1`) |
+| `--max-shards` | Total number of shards to split work across. Sourced from `CI_NODE_TOTAL` env (default: `1`) |
+| `--current-shard` | This shard's 1-based index. Sourced from `CI_NODE_INDEX` env (default: `1`) |
 
 See [Sharding](sharding.md) for `--max-shards`/`--current-shard`.
 
@@ -87,10 +87,10 @@ ch sbom [image:tag patterns...]
 | `--platform` | Target platforms to generate SBOMs for (for example, `linux/amd64`). Selects within the configured platforms like `build --platform` |
 | `--workers` | Number of concurrent workers for SBOM generation (default: 4) |
 | `--no-cpe` | Skip CPE generation to reduce SBOM size (may reduce vulnerability match accuracy for CPE-based scanners) |
-| `--max-shards` | Total number of shards to split work across — sourced from `CI_NODE_TOTAL` env (default: `1`) |
-| `--current-shard` | This shard's 1-based index — sourced from `CI_NODE_INDEX` env (default: `1`) |
+| `--max-shards` | Total number of shards to split work across. Sourced from `CI_NODE_TOTAL` env (default: `1`) |
+| `--current-shard` | This shard's 1-based index. Sourced from `CI_NODE_INDEX` env (default: `1`) |
 
-Generates CycloneDX JSON format SBOMs using [Syft](https://github.com/anchore/syft) as a Go library. No external tooling required. See [Sharding](sharding.md) for `--max-shards`/`--current-shard` — useful when many tags and variants push a single job's SBOM artifacts past a CI provider's size limit.
+Generates CycloneDX JSON format SBOMs using [Syft](https://github.com/anchore/syft) as a Go library. No external tooling required. See [Sharding](sharding.md) for `--max-shards`/`--current-shard`, which helps when many tags and variants push a single job's SBOM artifacts past a CI provider's size limit.
 
 ### `finalize`
 
@@ -151,7 +151,7 @@ Set exactly one of `--base` and `--files-from`. Like `graph`, the command reads 
 
 ### `lint`
 
-Lint Dockerfiles in the project with [hadolint](https://github.com/hadolint/hadolint). `ch` embeds the hadolint binary — no separate install required.
+Lint Dockerfiles in the project with [hadolint](https://github.com/hadolint/hadolint). `ch` embeds the hadolint binary, so you need no separate install.
 
 ```bash
 ch lint
@@ -162,7 +162,7 @@ ch lint
 | `--failure-threshold` | Lowest severity that causes a non-zero exit (`error`, `warning`, `info`, `style`, `ignore`). Overrides `lint.failure_threshold` from `hive.yml`. Defaults to `error`. |
 | `--format` | Output formats. Repeatable flag. Supported values: `terminal`, `github-actions`, `codeclimate=<path>`. Default: `terminal`. |
 
-By default, `ch` prints findings to stdout in `path:line:column level code: message` format. It **skips** templated Dockerfiles (files with a templating extension such as `Dockerfile.gotpl`) — hadolint cannot parse Go template syntax — and logs a warning for each skipped file. It lints per-variant Dockerfiles alongside the parent image.
+By default, `ch` prints findings to stdout in `path:line:column level code: message` format. It **skips** templated Dockerfiles (files with a templating extension such as `Dockerfile.gotpl`), because hadolint cannot parse Go template syntax, and logs a warning for each skipped file. It lints per-variant Dockerfiles alongside the parent image.
 
 Configure hadolint behaviour with a `lint:` block in `hive.yml`. See [Hive configuration](../configuration/hive.md#lint).
 
@@ -224,7 +224,7 @@ lint:
       codequality: gl-code-quality-report.json
 ```
 
-Every parsed finding lands in the report — even ones below the failure threshold — so GitLab surfaces the full picture while the command's exit code still reflects the threshold.
+Every parsed finding lands in the report, even ones below the failure threshold, so GitLab surfaces the full picture while the command's exit code still reflects the threshold.
 
 ### `template ci`
 

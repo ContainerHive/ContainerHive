@@ -70,8 +70,8 @@ ch finalize
 
 This does two things:
 
-1. **Creates manifests** — For each image and tag, creates an OCI image index referencing all platform-specific images.
-2. **Creates semantic version aliases** — Generates shorter version tags that point to the full version manifest.
+1. **Creates manifests**: for each image and tag, creates an OCI image index referencing all platform-specific images.
+2. **Creates semantic version aliases**: generates shorter version tags that point to the full version manifest.
 
 ### Semantic version aliases
 
@@ -88,10 +88,10 @@ When multiple tags compete for the same alias, the highest version wins. For exa
 
 ### Supported version formats
 
-- `1.2.3` — standard semver
-- `v1.2.3` — with prefix (preserved in aliases)
-- `1.2.3.4` — four-component versions
-- `1.2.3-alpine` — with suffix (preserved in aliases)
+- `1.2.3`: standard semver
+- `v1.2.3`: with prefix (preserved in aliases)
+- `1.2.3.4`: four-component versions
+- `1.2.3-alpine`: with suffix (preserved in aliases)
 
 ### Filtering
 

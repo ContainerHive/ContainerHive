@@ -18,11 +18,11 @@ dependencies locally without requiring external infrastructure?
 ## Decision drivers
 
 * Local builds must work out of the box without external services beyond BuildKit
-* Developers need a fast feedback loop — spinning up infrastructure slows iteration
+* Developers need a fast feedback loop, and spinning up infrastructure slows iteration
 * The solution must be transparent: the same `__hive__/` Dockerfile syntax should work identically in local and CI
   builds
 * No images should leak to a production registry during local testing
-* In CI builds should use the production registry directly — no extra infrastructure needed
+* In CI builds should use the production registry directly, with no extra infrastructure
 
 ## Considered options
 
@@ -34,7 +34,7 @@ dependencies locally without requiring external infrastructure?
 
 ## Decision outcome
 
-Chosen option: "Option 1 — embedded in-process OCI registry (zot)" because it provides a zero-configuration local
+Chosen option: "Option 1: embedded in-process OCI registry (zot)" because it provides a zero-configuration local
 experience while keeping the same `__hive__/` rewriting mechanism used in CI. The registry starts in-process on a random
 port, lives only for the duration of the build, and disappears afterwards. In CI the same Registry interface switches
 to a remote passthrough that pushes to the production registry instead.
@@ -46,11 +46,11 @@ to a remote passthrough that pushes to the production registry instead.
 Start an embedded zot instance on localhost during builds. The build pushes images to it so that dependent images can
 pull them via standard BuildKit FROM. The `__hive__/` prefix is rewritten to `127.0.0.1:<port>/` at build time.
 
-* Good, because fully self-contained — no external services needed for local builds
+* Good, because fully self-contained: local builds need no external services
 * Good, because the registry is ephemeral: it starts and stops automatically per build session
 * Good, because the same `__hive__/` rewriting works for both local zot and a remote CI registry
 * Good, because zot is a pure Go library, avoiding subprocess or Docker-in-Docker overhead
-* Good, because nothing leaves the machine — safe for testing without polluting a production registry
+* Good, because nothing leaves the machine, which makes testing safe without polluting a production registry
 * Bad, because it adds zot as a dependency, increasing binary size
 * Bad, because the in-process registry must be ready before dependent builds start, adding a small startup delay
 
@@ -79,26 +79,26 @@ Express all inter-image dependencies as a single BuildKit build graph so BuildKi
 Use the built OCI tar / layout path directly in FROM instructions, bypassing a registry entirely.
 
 * Good, because it avoids any network component
-* Bad, because BuildKit does not support `FROM file:///path/to/layout` — there is no standard mechanism for this
+* Bad, because BuildKit does not support `FROM file:///path/to/layout`, and no standard mechanism exists for this
 * Bad, because it would require a custom BuildKit frontend or source provider, adding significant complexity
 
 ### Option 5: always require a real registry, even locally
 
 Require developers to run a registry (for example, via Docker Compose) or point at a remote one for all builds.
 
-* Good, because the build path is identical everywhere — no local/CI divergence
+* Good, because the build path is identical everywhere, with no local/CI divergence
 * Good, because it is simpler to implement (no embedded registry code)
-* Bad, because it breaks the zero-configuration local experience — developers must manage extra infrastructure
+* Bad, because it breaks the zero-configuration local experience: developers must manage extra infrastructure
 * Bad, because pushing to a remote registry during local testing wastes bandwidth and may pollute tag namespaces
 * Bad, because it slows down the feedback loop, especially with large images over the network
 
 ## Links
 
-* [zot registry](https://zotregistry.dev/) — OCI-native container registry used as the embedded implementation
-* Relates to [ADR-001: BuildKit Integration](001-buildkit-integration.md) — BuildKit needs the registry because it
+* [zot registry](https://zotregistry.dev/): the OCI-native container registry used as the embedded implementation
+* Relates to [ADR-001: BuildKit Integration](001-buildkit-integration.md): BuildKit needs the registry because it
   builds each image independently
-* `internal/registry/zot.go` — embedded zot implementation
-* `internal/registry/remote.go` — CI remote registry passthrough
-* `internal/buildkit/build_context/dockerfile.go` — `__hive__/` prefix rewriting
+* `internal/registry/zot.go`: embedded zot implementation
+* `internal/registry/remote.go`: the remote registry passthrough for CI
+* `internal/buildkit/build_context/dockerfile.go`: `__hive__/` prefix rewriting
 
 <!-- markdownlint-disable-file MD013 -->

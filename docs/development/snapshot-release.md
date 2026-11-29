@@ -4,7 +4,7 @@
 your choice. The Go binaries compile inside a Docker container, the build artifacts land on the host, and the image
 builds for `linux/amd64` and `linux/arm64`.
 
-This is the fastest way to consume a fix from a pull request, and it works without any maintainer involvement — for
+This is the fastest way to consume a fix from a pull request, and it works without any maintainer involvement, for
 example when a critical fix has to ship while the maintainer is unavailable.
 
 ## Prerequisites
@@ -37,7 +37,7 @@ docker run --privileged --rm tonistiigi/binfmt --install all
 | `--tag` | Tag for the image. Defaults to `pr-<id>` for `--pr` and `rev-<short-sha>` otherwise. Sanitized to a docker-safe tag. |
 | `--no-push` | Build a single-arch image for the host platform and load it into the local Docker store. |
 
-With no flags at all the script asks interactively: source, target, and tag — using
+With no flags at all the script asks interactively: source, target, and tag, using
 [bash-tui-toolkit](https://github.com/timo-reymann/bash-tui-toolkit).
 
 ## Examples

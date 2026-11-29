@@ -95,7 +95,7 @@ BuildKit uses the cache configuration for both importing (reading) and exporting
 2. BuildKit reuses matching layers, skipping the corresponding build steps.
 3. After building, BuildKit pushes all new layers to the cache backend.
 
-Caching operates in `max` mode, meaning BuildKit caches all intermediate layers — not just the final image layers. This maximizes cache hits for multi-stage builds.
+Caching operates in `max` mode, meaning BuildKit caches all intermediate layers, not just the final image layers. This maximizes cache hits for multi-stage builds.
 
 Cache errors are non-fatal. If the cache backend is unavailable, builds proceed without caching.
 

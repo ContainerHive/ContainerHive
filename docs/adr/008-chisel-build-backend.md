@@ -19,7 +19,7 @@ that warm builds reuse?
 * Match the shape of the existing Nix backend: one entrypoint file per image, builder options in image.yml
 * Keep `ch` and the CI pipeline free of chisel dependencies
 * Cache the chisel-releases input and the deb downloads between builds
-* Keep the maintenance overhead low — no published builder image, no extra release surface
+* Keep the maintenance overhead low: no published builder image, no extra release surface
 * Clear failure modes: non-reproducible builds must warn, ambiguous setups must fail
 
 ## Considered options
@@ -43,7 +43,7 @@ BuildKit frontend pattern as the Nix backend:
 - The release checkout and the deb cache persist in the `hive-chisel-cache` cache mount. `cache: false` opts out.
 - The assembly order of the output filesystem is: parent rootfs, cut files, static `rootfs/` files.
 
-Pro archives stay unsupported until someone requests them — the maintainers cannot test credentials.
+Pro archives stay unsupported until someone requests them, because the maintainers cannot test credentials.
 
 ## Consequences
 

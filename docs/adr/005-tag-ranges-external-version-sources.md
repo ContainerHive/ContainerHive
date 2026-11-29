@@ -65,7 +65,7 @@ Chosen option, per-area:
   only Docker Hub.
 * **Hard-fail on a cold miss.** A fetch failure with no valid cached entry is always an
   error; the cache never serves an expired entry as a silent fallback. Predictable over
-  convenient — a build that silently used week-old versions would be a worse failure
+  convenient: a build that silently used week-old versions would be a worse failure
   mode than an explicit error.
 * **Project-relative cache directory**, resolved as `CONTAINER_HIVE_CACHE_DIR` env (wins)
   → `hive.yml`'s `cache_dir` → the XDG cache directory. The XDG default only works for
@@ -81,13 +81,13 @@ Chosen option, per-area:
   `dist/tag-ranges.json` resolved manifest with per-command network-mode
   differentiation (`ModeManifest`/`ModeCache`/`ModeResolve`/`ModeOffline`) has a design
   and remains the intended follow-up for guaranteeing (not just making likely) that
-  read-only commands never use the network — see Open Questions.
+  read-only commands never use the network (see Open Questions).
 * **Hash-based shard assignment**, changed in the same effort as this feature though
   logically a prerequisite fix: `Owns` now hashes a unit's own identity
   (`fnv32a(identifier + tagName)`) instead of its position in the sorted `TagIndex`.
   Positional `index % Max` reassigns nearly the entire project to different shards when
-  a single tag appears or disappears — exactly what `tag_ranges` does routinely as
-  upstream publishes new versions — producing shard sets that overlap in some places and
+  a single tag appears or disappears (exactly what `tag_ranges` does routinely as
+  upstream publishes new versions), producing shard sets that overlap in some places and
   leave gaps in others. Hashing means only the tags that actually changed can move
   shard. This is a one-time reshuffle of existing projects' shard assignment, not a
   correctness regression: coverage (each unit owned exactly once) stays the same.
@@ -97,11 +97,11 @@ Chosen option, per-area:
 ### JSONata dependency
 
 * Good, because it supports the issue's example verbatim, including predicate filters
-  and object construction — no bespoke DSL could match this for free.
+  and object construction. No bespoke DSL could match this for free.
 * Bad, because `blues/jsonata-go` targets jsonata-js **1.5.4**: an expression a user
   copies from a newer JSONata Exerciser (2.x) may not compile. Documented as a known
   subset in `docs/configuration/image.md` and in the wrapper's own comment.
-* Bad, because `*jsonata.Expr`'s concurrency safety has no documentation — mitigated by
+* Bad, because `*jsonata.Expr`'s concurrency safety has no documentation, mitigated by
   compiling per evaluation rather than sharing a compiled expression across goroutines,
   and by a 5-second evaluation timeout (`jsonata-go` has no cancellation of its own).
 
@@ -111,7 +111,7 @@ Chosen option, per-area:
   behaves the same way; the CI version cache still keeps steady-state network calls to
   roughly one fetch per source per pipeline.
 * Bad, because a command that never downloads `dist/` in its generated CI job (`ch
-  lint`) still performs a cache lookup — and, on a cold cache, a live fetch — rather than
+  lint`) still performs a cache lookup (and, on a cold cache, a live fetch) rather than
   guaranteeing offline operation.
 * `dist/` manifest (deferred): would make every post-`generate` command provably
   network-free and immune to a TTL boundary crossed mid-pipeline, at the cost of a mode
@@ -123,18 +123,18 @@ Chosen option, per-area:
 
 * Hash-based (chosen): adding or removing one tag only moves that tag between shards.
 * Bad, because it reshuffles which CI node builds which unit for every existing project
-  on first use after this change — a one-time cache-locality cost, not a correctness
+  on first use after this change: a one-time cache-locality cost, not a correctness
   issue.
 
 ## Links
 
 * Refined by: the deferred `dist/tag-ranges.json` manifest and command mode
-  differentiation (§ Decision outcome, "Resolve-per-invocation") — tracked for a
+  differentiation (§ Decision outcome, "Resolve-per-invocation"), tracked for a
   follow-up once this iteration has real-world usage.
 * Related: `internal/buildconfig_resolver`'s tag-vs-image `build_args` merge order
   runs opposite to `versions` (image-level values can silently overwrite
   tag-level ones); this affects `tag_ranges`-generated `build_args` the same way as
-  static ones. Not fixed as part of this change — tracked as a separate, pre-existing
+  static ones. Not fixed as part of this change; tracked as a separate, pre-existing
   issue.
 
 <!-- markdownlint-disable-file MD013 -->
