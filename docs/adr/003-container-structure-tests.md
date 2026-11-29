@@ -60,7 +60,7 @@ The implementation:
 Convert OCI tar archives to Docker-compatible images using `go-containerregistry` (OCI layout parsing + `daemon.Write`),
 then run container-structure-test with the Docker driver.
 
-* Good, because all test types are supported: command tests, file existence, file content, metadata, and license tests
+* Good, because it supports all test types: command tests, file existence, file content, metadata, and license tests
 * Good, because command tests verify actual runtime behavior (installed packages work, entrypoints execute correctly,
   etc.)
 * Good, because `go-containerregistry` handles the OCI-to-Docker conversion transparently - users pass a tar file and it just works
