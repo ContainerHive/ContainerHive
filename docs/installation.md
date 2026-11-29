@@ -49,10 +49,9 @@ Continue with [Get started](./getting-started.md). To run ContainerHive from pre
 
 ### Binaries
 
-Binaries for all platforms can be found on
-the [latest release page](https://github.com/ContainerHive/ContainerHive/releases/latest).
+The [latest release page](https://github.com/ContainerHive/ContainerHive/releases/latest) has binaries for all platforms.
 
 ### Docker
 
-The Docker image is published to [Docker Hub](https://hub.docker.com/r/containerhive/containerhive) and mirrored to
+The Docker image lives on [Docker Hub](https://hub.docker.com/r/containerhive/containerhive), with mirrors at
 `ghcr.io/containerhive/containerhive` and `registry.gitlab.com/containerhive/containerhive`.
