@@ -625,10 +625,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#images-stack-layers-are-reused" class="md-nav__link">
+  <a href="#images-stack-and-reuse-layers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Images stack, layers are reused
+        Images stack and reuse layers
       
     </span>
   </a>
@@ -2331,10 +2331,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#images-stack-layers-are-reused" class="md-nav__link">
+  <a href="#images-stack-and-reuse-layers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Images stack, layers are reused
+        Images stack and reuse layers
       
     </span>
   </a>
@@ -2412,14 +2412,14 @@
 <h2 id="where-it-comes-from">Where it comes from</h2>
 <p>ContainerHive grew out of <a href="https://github.com/timo-reymann/poc-container-image-manager">poc-container-image-manager</a>, a Python-based proof of concept that validated the core idea: declarative, YAML-driven image management with dependency resolution, templating, and CI generation. Being Python-based, it required a runtime and wasn't practical to distribute. ContainerHive is the production-grade successor, rewritten in Go as a single static binary with no dependencies beyond BuildKit.</p>
 <h2 id="who-is-this-for">Who is this for?</h2>
-<p>ContainerHive is built for individuals and teams that maintain a set of container images. Think:</p>
+<p>ContainerHive serves individuals and teams that maintain a set of container images. Think:</p>
 <ul>
 <li><strong>Base images</strong> — hardened OS layers with security policies, monitoring agents, and standard tooling baked in.</li>
 <li><strong>Runtime images</strong> — language-specific environments (Python, Node, Java, .NET) with approved versions, pre-installed dependencies, and consistent configuration.</li>
 <li><strong>Library images</strong> — shared middleware, databases, or service meshes packaged as internal images.</li>
 </ul>
 <p>These images form a dependency tree: runtime images depend on the base image, and variant images (e.g., <code>python:3.13-selenium</code>) layer on top of the runtime. When a base image changes, everything downstream needs to rebuild — in the right order.</p>
-<p>If you're building a single application image from a <code>Dockerfile</code>, you probably don't need ContainerHive. But once you're managing a catalog of 10, 50, or 200+ image/tag combinations with interdependencies, tagging conventions, multi-platform builds, and CI pipelines — that's where it shines.</p>
+<p>If you're building a single app image from a <code>Dockerfile</code>, you probably don't need ContainerHive. But once you're managing a catalog of 10, 50, or 200+ image/tag combinations with interdependencies, tagging conventions, multi-platform builds, and CI pipelines — that's where it shines.</p>
 <h2 id="a-well-known-pattern">A well-known pattern</h2>
 <p>The idea behind ContainerHive isn't new. Large organizations like Canonical, Chainguard, and Docker themselves manage their image catalogs through declarative definitions, dependency graphs, and automated pipelines. It's a proven pattern — but the tooling to do it has historically been internal, proprietary, or tightly coupled to a specific CI system.</p>
 <p>ContainerHive brings this pattern to everyone as an open, CI-agnostic tool.</p>
@@ -2436,11 +2436,11 @@
 <h2 id="the-every-team-rolls-their-own-problem">The "every team rolls their own" problem</h2>
 <p>Without a shared tool, each team independently solves the same problems — and makes different trade-offs. You end up with:</p>
 <ul>
-<li><strong>Duplicated effort</strong>: Three teams, three custom build systems, three sets of bugs to maintain.</li>
-<li><strong>Inconsistent tagging</strong>: One team uses <code>latest</code>, another uses semver, another uses commit SHAs. Consumers can't rely on conventions.</li>
-<li><strong>No shared caching</strong>: Each team's CI pipeline starts from scratch because there's no common caching strategy.</li>
-<li><strong>Knowledge silos</strong>: When the person who wrote team A's build scripts leaves, nobody knows how it works.</li>
-<li><strong>Compliance gaps</strong>: SBOM generation and reproducibility are either applied inconsistently or not at all.</li>
+<li><strong>Duplicated effort</strong>: three teams, three custom build systems, three sets of bugs to maintain.</li>
+<li><strong>Inconsistent tagging</strong>: one team uses <code>latest</code>, another uses semver, another uses commit SHAs. Consumers can't rely on conventions.</li>
+<li><strong>No shared caching</strong>: each team's CI pipeline starts from scratch because there's no common caching strategy.</li>
+<li><strong>Knowledge silos</strong>: when the person who wrote team A's build scripts leaves, nobody knows how it works.</li>
+<li><strong>Compliance gaps</strong>: teams apply SBOM generation and reproducibility inconsistently or not at all.</li>
 </ul>
 <p>The cost isn't just engineering time — it's organizational friction. Onboarding is slower, audits are harder, and every team carries maintenance burden for infrastructure that isn't their core product.</p>
 <h2 id="example-a-hierarchy-of-ci-images">Example: a hierarchy of CI images</h2>
@@ -2481,19 +2481,19 @@
 </tr>
 </tbody>
 </table>
-<h3 id="images-stack-layers-are-reused">Images stack, layers are reused</h3>
-<p>Each image only adds what is specific to it. Everything below comes from its parent, so the parent's layers exist once and are shared by every image built on top.</p>
+<h3 id="images-stack-and-reuse-layers">Images stack and reuse layers</h3>
+<p>Each image only adds what is specific to it. Everything below comes from its parent, so the parent's layers exist once, and every image on top shares them.</p>
 <p><img alt="Kroki" src="kroki-generated-a211efba-9513-3e5a-8850-ba43ee9ae496.svg#only-light" /><img alt="Kroki" src="kroki-generated-29d24e4c-c181-3850-a90c-16802763bab3.svg#only-dark" /></p>
-<p>A change to <code>ubuntu-base</code> ripples down both branches. A change to <code>python</code> only affects <code>python</code> and <code>pre-commit</code>, and <code>node</code> and <code>node-browsers</code> are left alone.</p>
+<p>A change to <code>ubuntu-base</code> ripples down both branches. A change to <code>python</code> only affects <code>python</code> and <code>pre-commit</code>, and <code>node</code> and <code>node-browsers</code> stay untouched.</p>
 <p><img alt="Kroki" src="kroki-generated-5a01148c-671f-378d-84f9-e23af74bd1e3.svg#only-light" /><img alt="Kroki" src="kroki-generated-6a5ec4d9-7068-35ac-b223-99ad05e77ba5.svg#only-dark" /></p>
-<p>The bottom two layers of both images, the Ubuntu base and the <code>ubuntu-base</code> tools, are identical. They are built once, cached once, and pulled once.</p>
+<p>The bottom two layers of both images, the Ubuntu base and the <code>ubuntu-base</code> tools, are identical. The build creates, caches, and pulls them once.</p>
 <h3 id="without-containerhive">Without ContainerHive</h3>
 <p>You build the machinery yourself:</p>
 <ul>
 <li>A hand-written CI pipeline with a job per image, <code>needs:</code> wired up so <code>node-browsers</code> waits for <code>node</code>, and <code>node</code> waits for <code>ubuntu-base</code>.</li>
-<li>Tagging and pushing logic so each child can find the exact parent it was built from.</li>
+<li>Tagging and pushing logic so each child can find the exact parent it builds on.</li>
 <li>A test setup for each image, and the glue to run it in the right place in the pipeline.</li>
-<li>Updates to all of the above whenever you add, rename, or re-parent an image.</li>
+<li>Updates to all of this whenever you add, rename, or re-parent an image.</li>
 </ul>
 <p><img alt="Kroki" src="kroki-generated-8f6671ac-2ddf-3035-b5c9-e11f66634682.svg#only-light" /><img alt="Kroki" src="kroki-generated-71066a65-0ae0-320c-b5d2-297923a4749c.svg#only-dark" /></p>
 <h3 id="with-containerhive">With ContainerHive</h3>
@@ -2521,7 +2521,7 @@
 <p>There is no hierarchy to model. The directories stay flat, and the stacking is just the <code>FROM</code> line in each Dockerfile. From that, ContainerHive:</p>
 <ul>
 <li><strong>Resolves the dependency graph</strong> and works out the build order.</li>
-<li><strong>Generates the CI pipeline</strong> with one stage per depth, so <code>node</code> and <code>python</code> build in parallel once <code>ubuntu-base</code> is done.</li>
+<li><strong>Generates the CI pipeline</strong> with one stage per depth, so <code>node</code> and <code>python</code> build in parallel once <code>ubuntu-base</code> finishes.</li>
 <li><strong>Detects which images have tests</strong> by looking for a <code>test.yml</code> next to the Dockerfile, and adds the test steps for exactly those images.</li>
 <li><strong>Passes parent images to children</strong> directly during the build, without a registry round trip.</li>
 </ul>
@@ -2531,10 +2531,10 @@
 <p>ContainerHive gives every team the same declarative workflow:</p>
 <ul>
 <li><strong>Image definitions in YAML</strong> — no imperative scripts, just data describing what you want.</li>
-<li><strong>Automatic dependency resolution</strong> — images are built in the right order based on their <code>FROM</code> relationships.</li>
+<li><strong>Automatic dependency resolution</strong> — ContainerHive builds images in the right order based on their <code>FROM</code> relationships.</li>
 <li><strong>CI pipeline generation</strong> — GitLab CI, GitHub Actions, or custom templates, generated from the same source of truth.</li>
-<li><strong>Built-in caching</strong> — S3 or registry-backed caching works out of the box, shared across local and CI builds.</li>
-<li><strong>Testing lives next to the code</strong> — test definitions live side by side with your image definitions and are generated together, so the build and its validation are always in sync.</li>
+<li><strong>Built-in caching</strong> — S3 or registry-backed caching works out of the box, and local and CI builds share it.</li>
+<li><strong>Testing lives next to the code</strong> — test definitions live side by side with your image definitions, and <code>ch generate</code> renders both together, so the build and its validation are always in sync.</li>
 <li><strong>SBOM generation</strong> — CycloneDX SBOMs for every image, every build, without extra tooling.</li>
 <li><strong>Single binary, no runtime</strong> — drop it into any environment. No Python, no Node, no dependencies beyond BuildKit.</li>
 <li><strong>Bring your own BuildKit</strong> — ContainerHive doesn't manage or bundle a container runtime. Point it at any BuildKit instance via <code>BUILDKIT_HOST</code> — whether that's a local daemon, a shared cluster service, or a sidecar container in a hardened Kubernetes environment with custom security policies and restricted privileges.</li>
