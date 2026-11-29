@@ -11,7 +11,7 @@ When you pass `--build-id`, all tags get a `-build.<id>` suffix:
 | `1.0.0` | `mr-42` | `1.0.0-build.mr-42` |
 | `1.0.0` | `build-1234` | `1.0.0-build.build-1234` |
 
-The `-build.` infix keeps suffixed tags unambiguous — `26.06-build.22` cannot be mistaken for a patch release `26.06.22`.
+The `-build.` infix keeps suffixed tags unambiguous — nobody can mistake `26.06-build.22` for a patch release `26.06.22`.
 
 This applies to:
 
