@@ -2201,45 +2201,45 @@
 <tr><td><strong>Date</strong></td><td>2026-02-21</td></tr>
 </table>
 <h1 id="embedded-local-registry-for-inter-image-dependency-resolution">Embedded local registry for inter-image dependency resolution</h1>
-<h2 id="context-and-problem-statement">Context and Problem Statement</h2>
+<h2 id="context-and-problem-statement">Context and problem statement</h2>
 <p>ContainerHive allows images within a project to depend on each other using <code>__hive__/</code> references in Dockerfiles (e.g.
 <code>FROM __hive__/base:1.0</code>). At build time these references are rewritten to point at a real registry so BuildKit can pull
-the base image. In CI a production registry is available and images will be pushed there with a build-number suffix or
-similar. But during local development and testing, requiring developers to configure and run an external registry just
+the base image. In CI a production registry is available, and the pipeline pushes images there with a build-number suffix or
+similar. But during local development and testing, requiring developers to operate an external registry just
 to build images that reference each other creates unnecessary friction. How should ContainerHive resolve inter-image
 dependencies locally without requiring external infrastructure?</p>
-<h2 id="decision-drivers">Decision Drivers</h2>
+<h2 id="decision-drivers">Decision drivers</h2>
 <ul>
 <li>Local builds must work out of the box without external services beyond BuildKit</li>
 <li>Developers need a fast feedback loop — spinning up infrastructure slows iteration</li>
 <li>The solution must be transparent: the same <code>__hive__/</code> Dockerfile syntax should work identically in local and CI
   builds</li>
 <li>No images should leak to a production registry during local testing</li>
-<li>In CI the production registry should be used directly — no extra infrastructure needed</li>
+<li>In CI builds should use the production registry directly — no extra infrastructure needed</li>
 </ul>
-<h2 id="considered-options">Considered Options</h2>
+<h2 id="considered-options">Considered options</h2>
 <ul>
-<li>Option 1: Embedded in-process OCI registry (zot)</li>
+<li>Option 1: embedded in-process OCI registry (zot)</li>
 <li>Option 2: Docker load + FROM via local Docker daemon</li>
-<li>Option 3: Combine dependent images into a single BuildKit solve call</li>
-<li>Option 4: Reference OCI layout directories directly in FROM</li>
-<li>Option 5: Always require a real registry, even locally</li>
+<li>Option 3: combine dependent images into a single BuildKit solve call</li>
+<li>Option 4: reference OCI layout directories directly in FROM</li>
+<li>Option 5: always require a real registry, even locally</li>
 </ul>
-<h2 id="decision-outcome">Decision Outcome</h2>
-<p>Chosen option: "Option 1 — Embedded in-process OCI registry (zot)", because it provides a zero-configuration local
+<h2 id="decision-outcome">Decision outcome</h2>
+<p>Chosen option: "Option 1 — embedded in-process OCI registry (zot)" because it provides a zero-configuration local
 experience while keeping the same <code>__hive__/</code> rewriting mechanism used in CI. The registry starts in-process on a random
-port, lives only for the duration of the build, and is discarded afterwards. In CI the same Registry interface switches
+port, lives only for the duration of the build, and disappears afterwards. In CI the same Registry interface switches
 to a remote passthrough that pushes to the production registry instead.</p>
-<h2 id="pros-and-cons-of-the-options">Pros and Cons of the Options</h2>
-<h3 id="option-1-embedded-in-process-oci-registry-zot">Option 1: Embedded in-process OCI registry (zot)</h3>
-<p>Start an embedded zot instance on localhost during builds. Built images are pushed to it so that dependent images can
+<h2 id="pros-and-cons-of-the-options">Pros and cons of the options</h2>
+<h3 id="option-1-embedded-in-process-oci-registry-zot">Option 1: embedded in-process OCI registry (zot)</h3>
+<p>Start an embedded zot instance on localhost during builds. The build pushes images to it so that dependent images can
 pull them via standard BuildKit FROM. The <code>__hive__/</code> prefix is rewritten to <code>127.0.0.1:&lt;port&gt;/</code> at build time.</p>
 <ul>
 <li>Good, because fully self-contained — no external services needed for local builds</li>
-<li>Good, because the registry is ephemeral, started and stopped automatically per build session</li>
+<li>Good, because the registry is ephemeral: it starts and stops automatically per build session</li>
 <li>Good, because the same <code>__hive__/</code> rewriting works for both local zot and a remote CI registry</li>
 <li>Good, because zot is a pure Go library, avoiding subprocess or Docker-in-Docker overhead</li>
-<li>Good, because nothing is pushed externally — safe for testing without polluting a production registry</li>
+<li>Good, because nothing leaves the machine — safe for testing without polluting a production registry</li>
 <li>Bad, because it adds zot as a dependency, increasing binary size</li>
 <li>Bad, because the in-process registry must be ready before dependent builds start, adding a small startup delay</li>
 </ul>
@@ -2253,22 +2253,22 @@ them as regular Docker images.</p>
 <li>Bad, because <code>docker load</code> is slow for large images</li>
 <li>Bad, because the rewriting mechanism would differ between local (Docker image names) and CI (registry references)</li>
 </ul>
-<h3 id="option-3-combine-dependent-images-into-a-single-buildkit-solve-call">Option 3: Combine dependent images into a single BuildKit solve call</h3>
+<h3 id="option-3-combine-dependent-images-into-a-single-buildkit-solve-call">Option 3: combine dependent images into a single BuildKit solve call</h3>
 <p>Express all inter-image dependencies as a single BuildKit build graph so BuildKit resolves them internally.</p>
 <ul>
-<li>Good, because no registry or external tooling is needed at all</li>
-<li>Bad, because BuildKit's LLB API does not natively support referencing independently-defined Dockerfiles as stages</li>
+<li>Good, because it needs no registry or external tooling at all</li>
+<li>Bad, because BuildKit's LLB API does not natively support referencing independently defined Dockerfiles as stages</li>
 <li>Bad, because it would require fundamentally changing how ContainerHive renders and builds images</li>
 <li>Bad, because error reporting and caching become harder when everything is a single solve</li>
 </ul>
-<h3 id="option-4-reference-oci-layout-directories-directly-in-from">Option 4: Reference OCI layout directories directly in FROM</h3>
+<h3 id="option-4-reference-oci-layout-directories-directly-in-from">Option 4: reference OCI layout directories directly in FROM</h3>
 <p>Use the built OCI tar / layout path directly in FROM instructions, bypassing a registry entirely.</p>
 <ul>
 <li>Good, because it avoids any network component</li>
 <li>Bad, because BuildKit does not support <code>FROM file:///path/to/layout</code> — there is no standard mechanism for this</li>
 <li>Bad, because it would require a custom BuildKit frontend or source provider, adding significant complexity</li>
 </ul>
-<h3 id="option-5-always-require-a-real-registry-even-locally">Option 5: Always require a real registry, even locally</h3>
+<h3 id="option-5-always-require-a-real-registry-even-locally">Option 5: always require a real registry, even locally</h3>
 <p>Require developers to run a registry (e.g. via Docker Compose) or point at a remote one for all builds.</p>
 <ul>
 <li>Good, because the build path is identical everywhere — no local/CI divergence</li>
@@ -2279,8 +2279,8 @@ them as regular Docker images.</p>
 </ul>
 <h2 id="links">Links</h2>
 <ul>
-<li><a href="https://zotregistry.dev/">Zot registry</a> — OCI-native container registry used as the embedded implementation</li>
-<li>Relates to <a href="001-buildkit-integration.html">ADR-001: BuildKit Integration</a> — the registry is needed because BuildKit
+<li><a href="https://zotregistry.dev/">zot registry</a> — OCI-native container registry used as the embedded implementation</li>
+<li>Relates to <a href="001-buildkit-integration.html">ADR-001: BuildKit Integration</a> — BuildKit needs the registry because it
   builds each image independently</li>
 <li><code>internal/registry/zot.go</code> — embedded zot implementation</li>
 <li><code>internal/registry/remote.go</code> — CI remote registry passthrough</li>
