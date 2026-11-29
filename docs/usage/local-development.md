@@ -4,7 +4,7 @@ The `ch dev` command group provides convenience helpers for running a local deve
 
 ## Prerequisites
 
-A Docker-compatible daemon must be reachable. By default the Docker socket at `/var/run/docker.sock` is used. Set `$DOCKER_HOST` to point at a different daemon, including Podman:
+A Docker-compatible daemon must be reachable. By default `ch` uses the Docker socket at `/var/run/docker.sock`. Set `$DOCKER_HOST` to point at a different daemon, including Podman:
 
 ```bash
 export DOCKER_HOST=unix:///run/user/1000/podman/podman.sock
@@ -20,7 +20,7 @@ export DOCKER_HOST=unix:///run/user/1000/podman/podman.sock
 ch dev buildkitd start
 ```
 
-This will:
+The command runs these steps:
 
 1. Pull the buildkitd image if not present locally.
 2. Create and start a privileged container listening on TCP.
@@ -46,9 +46,9 @@ ch build
 
 ### Image version
 
-By default the image is resolved from your project's `template_options` in `hive.yml`, using the same `ci_buildkit_image` and `ci_buildkit_version` keys that control the version used in generated CI pipelines. This keeps your local daemon in sync with CI.
+By default `ch` resolves the image from your project's `template_options` in `hive.yml`, using the same `ci_buildkit_image` and `ci_buildkit_version` keys that control the version used in generated CI pipelines. This keeps your local daemon in sync with CI.
 
-If no overrides are configured, the [`buildkit` helper image](https://github.com/ContainerHive/helper-images/blob/main/images/buildkit/README.md) is used, in the release series of the `github.com/moby/buildkit` dependency in `go.mod` (for example `v0.34`).
+Without overrides, `ch` uses the [`buildkit` helper image](https://github.com/ContainerHive/helper-images/blob/main/images/buildkit/README.md) in the release series of the `github.com/moby/buildkit` dependency in `go.mod` (for example `v0.34`).
 
 ```yaml
 # hive.yml — pin the same version locally and in CI
@@ -92,4 +92,4 @@ ch dev buildkitd stop --remove
 |:-----|:------------|
 | `--remove` | Also remove the container after stopping |
 
-Without `--remove` the container is only stopped and can be started again with `ch dev buildkitd start`.
+Without `--remove`, `ch` only stops the container, and `ch dev buildkitd start` starts it again.
