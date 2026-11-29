@@ -156,7 +156,7 @@ func (z *ZotRegistry) Compression() string {
 // OCI-native, so zstd needs no media-type exception; only the value itself
 // is validated.
 func (z *ZotRegistry) setCompression(compression string) error {
-	normalized, err := validateCompression(compression, z.UseDockerMediaTypes())
+	normalized, err := validateCompression(compression, "", nil)
 	if err != nil {
 		return err
 	}
