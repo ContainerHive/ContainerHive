@@ -24,6 +24,9 @@ type Registry interface {
 	Address() string
 	IsLocal() bool
 	UseDockerMediaTypes() bool
+	// Compression returns the layer compression for pushed images. Empty
+	// means the BuildKit default (gzip); "zstd" selects zstd.
+	Compression() string
 }
 
 // Filter selects a subset of images/tags to build.
@@ -101,6 +104,15 @@ func (o *ProjectBuildOpts) registryInsecure() bool {
 // Docker-scheme media types for the target registry.
 func (o *ProjectBuildOpts) useDockerMediaTypes() bool {
 	return o.Registry != nil && o.Registry.UseDockerMediaTypes()
+}
+
+// layerCompression returns the configured layer compression for pushed
+// images. Empty keeps the BuildKit default (gzip).
+func (o *ProjectBuildOpts) layerCompression() string {
+	if o.Registry == nil {
+		return ""
+	}
+	return o.Registry.Compression()
 }
 
 // ownsBase/ownsVariant default to match-all when baseOwns/variantOwns were
@@ -353,6 +365,7 @@ func buildTag(ctx context.Context, client *Client, opts *ProjectBuildOpts, image
 		RegistryRef:      opts.registryRef(imageDef.Name, tagName, platformStr),
 		RegistryInsecure: opts.registryInsecure(),
 		DockerMediaTypes: opts.useDockerMediaTypes(),
+		Compression:      opts.layerCompression(),
 		ProgressConfig:   opts.ProgressConfig,
 	}
 	if imageDef.BuildBackend == model.BuildBackendNix {
@@ -487,6 +500,7 @@ func buildVariant(ctx context.Context, client *Client, opts *ProjectBuildOpts, i
 		RegistryRef:      opts.registryRef(imageDef.Name, variantTagName, platformStr),
 		RegistryInsecure: opts.registryInsecure(),
 		DockerMediaTypes: opts.useDockerMediaTypes(),
+		Compression:      opts.layerCompression(),
 		ProgressConfig:   opts.ProgressConfig,
 	}
 	if variantBackend(imageDef, variantDef) == model.BuildBackendNix {

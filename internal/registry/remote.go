@@ -16,6 +16,7 @@ import (
 type RemoteRegistry struct {
 	address          string
 	dockerMediaTypes *bool // explicit override; nil = auto-detect
+	compression      string
 }
 
 // NewRemoteRegistry creates a remote registry with the given address. Media
@@ -31,6 +32,19 @@ func NewRemoteRegistry(address string) *RemoteRegistry {
 // non-nil value to force the choice.
 func NewRemoteRegistryWithMediaTypes(address string, dockerMediaTypes *bool) *RemoteRegistry {
 	return &RemoteRegistry{address: address, dockerMediaTypes: dockerMediaTypes}
+}
+
+// setCompression validates and stores the configured layer compression. An
+// empty value and "gzip" keep the BuildKit default. "zstd" requires OCI media
+// types: the Docker image spec defines gzip layers only, so BuildKit rejects
+// the combination ("compression=zstd" conflicts with "oci-mediatypes=false").
+func (r *RemoteRegistry) setCompression(compression string) error {
+	normalized, err := validateCompression(compression, r.UseDockerMediaTypes())
+	if err != nil {
+		return err
+	}
+	r.compression = normalized
+	return nil
 }
 
 func (r *RemoteRegistry) Start(_ context.Context) error {
@@ -54,6 +68,12 @@ func (r *RemoteRegistry) IsLocal() bool {
 // config wins; otherwise the address is auto-detected.
 func (r *RemoteRegistry) UseDockerMediaTypes() bool {
 	return resolveDockerMediaTypes(r.address, r.dockerMediaTypes)
+}
+
+// Compression returns the layer compression for pushed images. Empty means
+// the BuildKit default (gzip); "zstd" selects zstd.
+func (r *RemoteRegistry) Compression() string {
+	return r.compression
 }
 
 func (r *RemoteRegistry) Push(_ context.Context, imageName, tag, ociTarPath string) error {

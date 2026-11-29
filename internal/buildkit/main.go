@@ -10,6 +10,7 @@ import (
 	"github.com/ContainerHive/ContainerHive/internal/buildkit/build_context"
 	"github.com/ContainerHive/ContainerHive/internal/utils"
 	"github.com/ContainerHive/ContainerHive/pkg/cache"
+	"github.com/ContainerHive/ContainerHive/pkg/model"
 	"github.com/containerd/containerd/v2/core/content"
 	"github.com/docker/cli/cli/config"
 	"github.com/moby/buildkit/client"
@@ -43,6 +44,11 @@ type BuildOpts struct {
 	// types instead of OCI. Set when the target registry rejects pure OCI
 	// (e.g. Docker Hub).
 	DockerMediaTypes bool
+	// Compression selects the layer compression for the pushed image and the
+	// OCI tar. "zstd" selects zstd; empty keeps the BuildKit default (gzip).
+	// zstd requires OCI media types; BuildKit rejects the combination with
+	// DockerMediaTypes.
+	Compression string
 
 	// OCIStores maps store IDs to content stores for OCI layout named contexts.
 	// Used to resolve inter-image dependencies without a registry.
@@ -167,6 +173,11 @@ func (c *Client) buildOnce(ctx context.Context, solveOpts client.SolveOpt, build
 // buildExports returns the BuildKit export entries. It always includes the OCI
 // tar exporter. When RegistryRef is set, it adds an image exporter that pushes
 // directly to the registry.
+//
+// When Compression is "zstd", both exporters re-compress every layer to zstd.
+// force-compression converts layers reused from a gzip parent image or cache
+// instead of passing them through, so the image is uniformly zstd. The OCI tar
+// gets the same treatment, so the tar and the pushed image stay identical.
 func buildExports(opts *BuildOpts) []client.ExportEntry {
 	exports := []client.ExportEntry{
 		{
@@ -181,6 +192,11 @@ func buildExports(opts *BuildOpts) []client.ExportEntry {
 		},
 	}
 
+	if opts.Compression == model.CompressionZstd {
+		exports[0].Attrs["compression"] = model.CompressionZstd
+		exports[0].Attrs["force-compression"] = "true"
+	}
+
 	if opts.RegistryRef != "" {
 		attrs := map[string]string{
 			"name":              opts.RegistryRef,
@@ -192,6 +208,10 @@ func buildExports(opts *BuildOpts) []client.ExportEntry {
 		}
 		if opts.DockerMediaTypes {
 			attrs["oci-mediatypes"] = "false"
+		}
+		if opts.Compression == model.CompressionZstd {
+			attrs["compression"] = model.CompressionZstd
+			attrs["force-compression"] = "true"
 		}
 		exports = append(exports, client.ExportEntry{
 			Type:  "image",

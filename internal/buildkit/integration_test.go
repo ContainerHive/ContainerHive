@@ -5,13 +5,16 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"testing"
 
 	"github.com/ContainerHive/ContainerHive/internal/buildkit/build_context"
+	"github.com/ContainerHive/ContainerHive/pkg/model"
 	"github.com/google/go-containerregistry/pkg/name"
 	"github.com/google/go-containerregistry/pkg/v1/remote"
 	"github.com/moby/buildkit/client"
 	moby_container "github.com/moby/moby/api/types/container"
+	ocispecs "github.com/opencontainers/image-spec/specs-go/v1"
 	"github.com/testcontainers/testcontainers-go"
 	"github.com/testcontainers/testcontainers-go/network"
 	"github.com/testcontainers/testcontainers-go/wait"
@@ -210,4 +213,51 @@ func TestIntegrationBuildWithRegistryPush(t *testing.T) {
 		t.Fatal("failed to fetch image from registry:", err)
 	}
 	t.Logf("Image successfully pushed and verified at %s", externalRef)
+}
+
+func TestIntegrationZstdCompression(t *testing.T) {
+	requireIntegration(t)
+
+	platform := "linux/" + runtime.GOARCH
+	bkClient := startBuildKit(t)
+
+	buildCtxDir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(buildCtxDir, "Dockerfile"), []byte("FROM alpine:latest\nRUN echo hello > /hello.txt\n"), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	tarFile := filepath.Join(t.TempDir(), "image.tar")
+	err := bkClient.Build(t.Context(), &BuildOpts{
+		ImageName:   "integration-zstd:latest",
+		TarFile:     tarFile,
+		Platform:    platform,
+		Compression: model.CompressionZstd,
+		BuildContext: &build_context.DockerfileBuildContext{
+			Root: buildCtxDir,
+		},
+	}, drainStatus)
+	if err != nil {
+		t.Fatal("Build() returned error:", err)
+	}
+
+	// Every layer in the exported tar must be zstd-compressed.
+	entries := readOCIArchive(t, tarFile)
+	var index ocispecs.Index
+	unmarshalOCIEntry(t, entries, "index.json", &index)
+	var manifest ocispecs.Manifest
+	unmarshalOCIEntry(t, entries, ociBlobPath(index.Manifests[0].Digest.String()), &manifest)
+	if len(manifest.Layers) == 0 {
+		t.Fatal("exported image has no layers")
+	}
+	for _, layer := range manifest.Layers {
+		if !strings.Contains(layer.MediaType, "zstd") {
+			t.Errorf("layer media type = %q, want zstd", layer.MediaType)
+		}
+	}
+
+	// The layers must decompress to a valid rootfs.
+	_, _, files := exportedImage(t, tarFile)
+	if _, found := files["hello.txt"]; !found {
+		t.Error("zstd rootfs misses /hello.txt")
+	}
 }

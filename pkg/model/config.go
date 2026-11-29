@@ -172,6 +172,13 @@ type CacheConfig struct {
 	Insecure bool   `yaml:"insecure,omitempty" json:"insecure,omitempty" jsonschema:"Allow insecure registry connections"`
 }
 
+// Layer compression algorithms accepted by registry.compression. An empty
+// value keeps the BuildKit default (gzip).
+const (
+	CompressionGzip = "gzip"
+	CompressionZstd = "zstd"
+)
+
 // RegistryConfig holds the container registry connection settings.
 type RegistryConfig struct {
 	Address string `yaml:"address" json:"address" jsonschema:"Container registry address"`
@@ -182,6 +189,14 @@ type RegistryConfig struct {
 	// OCI. Set explicitly for Docker Hub mirrors or proxies that need the
 	// same handling.
 	DockerMediaTypes *bool `yaml:"docker_media_types,omitempty" json:"docker_media_types,omitempty" jsonschema:"Force Docker-scheme media types. Omit for auto-detect (Docker Hub auto-enables)."`
+	// Compression selects the layer compression algorithm for pushed images:
+	// gzip (default) or zstd. zstd produces smaller images that pull faster,
+	// but only consumers that support zstd layers can pull them: containerd,
+	// CRI-O, Podman, Kubernetes, or Docker Engine with the containerd image
+	// store. Docker Engine with the legacy image store rejects zstd layers.
+	// zstd requires OCI media types and is rejected for Docker-scheme
+	// registries such as Docker Hub.
+	Compression string `yaml:"compression,omitempty" json:"compression,omitempty" jsonschema:"Layer compression for pushed images (gzip, zstd). Omit for gzip. zstd needs consumers that support zstd layers (containerd, CRI-O, Podman, Kubernetes, or Docker Engine with the containerd image store); the legacy Docker image store cannot pull zstd layers."`
 }
 
 // LabelsConfig holds project-level OCI image label values applied to every

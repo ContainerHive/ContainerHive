@@ -20,10 +20,11 @@ import (
 // ZotRegistry is an embedded OCI registry for local development builds.
 // It runs zot in-process on a random port.
 type ZotRegistry struct {
-	ctlr    *api.Controller
-	dataDir string
-	tempDir bool
-	port    int
+	ctlr        *api.Controller
+	dataDir     string
+	tempDir     bool
+	port        int
+	compression string
 }
 
 // NewZotRegistry creates a new ZotRegistry instance.
@@ -143,6 +144,24 @@ func (z *ZotRegistry) IsLocal() bool {
 // no reason to emit Docker-scheme types.
 func (z *ZotRegistry) UseDockerMediaTypes() bool {
 	return false
+}
+
+// Compression returns the layer compression for pushed images. Empty means
+// the BuildKit default (gzip); "zstd" selects zstd.
+func (z *ZotRegistry) Compression() string {
+	return z.compression
+}
+
+// setCompression validates and stores the layer compression. zot is
+// OCI-native, so zstd needs no media-type exception; only the value itself
+// is validated.
+func (z *ZotRegistry) setCompression(compression string) error {
+	normalized, err := validateCompression(compression, z.UseDockerMediaTypes())
+	if err != nil {
+		return err
+	}
+	z.compression = normalized
+	return nil
 }
 
 func (z *ZotRegistry) Push(_ context.Context, imageName, tag, ociTarPath string) error {

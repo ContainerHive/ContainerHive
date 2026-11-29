@@ -59,6 +59,13 @@ func (r *Registry) UseDockerMediaTypes() bool {
 	return r.inner.UseDockerMediaTypes()
 }
 
+// Compression returns the layer compression for pushed images. Empty means
+// the BuildKit default (gzip); "zstd" selects zstd. The value comes from
+// registry.compression in hive.yml and is validated at registry setup.
+func (r *Registry) Compression() string {
+	return r.inner.Compression()
+}
+
 // Push pushes an OCI tar to the registry.
 func (r *Registry) Push(ctx context.Context, imageName, tag, ociTarPath string) error {
 	return r.inner.Push(ctx, imageName, tag, ociTarPath)
