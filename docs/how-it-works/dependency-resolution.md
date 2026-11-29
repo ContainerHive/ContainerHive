@@ -3,18 +3,18 @@ How dependency resolution works
 
 ContainerHive builds images in the correct order by resolving dependencies between them.
 
-## How dependencies are discovered
+## How ContainerHive discovers dependencies
 
-Dependencies are resolved from two sources:
+ContainerHive resolves dependencies from two sources:
 
-1. **Explicit declaration**: The `depends_on` field in `image.yml` lists images this image depends on.
+1. **Explicit declaration**: the `depends_on` field in `image.yml` lists images this image depends on.
 2. **Automatic detection**: ContainerHive scans `FROM` statements in Dockerfiles to detect references to other images in the project.
 
-Both sources are combined to build a directed acyclic graph (DAG) that determines the build order.
+ContainerHive combines both sources into a directed acyclic graph (DAG) that determines the build order.
 
 ## Build order
 
-Images are grouped into layers based on their dependency depth:
+ContainerHive groups images into layers based on their dependency depth:
 
 ```plantuml
 @startuml build-layers
@@ -29,11 +29,11 @@ depth1 --> depth2 : depends on
 @enduml
 ```
 
-1. Images with no dependencies are built first (depth 0).
-2. Images depending only on depth-0 images are built next (depth 1).
-3. This continues until all images are built.
+1. Images with no dependencies build first (depth 0).
+2. Images depending only on depth-0 images build next (depth 1).
+3. This continues until no images remain.
 
-Images at the same depth can be built in parallel.
+Images at the same depth can build in parallel.
 
 ## Visualizing the graph
 
@@ -50,7 +50,7 @@ graph LR
   n1 --> n2
 ```
 
-A reference such as `FROM __hive__/base:1.0-slim`, or a `parent` of that value, points at the variant of `base` whose `tag_suffix` the tag ends with. When several suffixes match, the longest wins. A tag without a matching suffix points at the base image. `depends_on` is set per image, so it applies to the image and to each of its variants. A variant that builds `FROM __hive_parent__` (or sets that as its Nix or Chisel `parent`) points at its own base image.
+A reference such as `FROM __hive__/base:1.0-slim`, or a `parent` of that value, points at the variant of `base` whose `tag_suffix` the tag ends with. When several suffixes match, the longest wins. A tag without a matching suffix points at the base image. You set `depends_on` per image, so it applies to the image and to each of its variants. A variant that builds `FROM __hive_parent__` (or sets that as its Nix or Chisel `parent`) points at its own base image.
 
 ## Inter-image dependencies
 
