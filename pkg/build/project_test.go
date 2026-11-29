@@ -193,7 +193,14 @@ func TestRegistryInsecure(t *testing.T) {
 }
 
 func TestLayerCompression(t *testing.T) {
-	t.Run("nil registry returns empty", func(t *testing.T) {
+	t.Run("nil registry falls back to resolved field", func(t *testing.T) {
+		opts := &ProjectBuildOpts{Registry: nil, Compression: "zstd"}
+		if got := opts.layerCompression(); got != "zstd" {
+			t.Errorf("expected \"zstd\" from resolved field, got %q", got)
+		}
+	})
+
+	t.Run("nil registry without resolution returns empty", func(t *testing.T) {
 		opts := &ProjectBuildOpts{Registry: nil}
 		if got := opts.layerCompression(); got != "" {
 			t.Errorf("expected empty compression, got %q", got)

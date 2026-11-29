@@ -152,18 +152,6 @@ func (z *ZotRegistry) Compression() string {
 	return z.compression
 }
 
-// setCompression validates and stores the layer compression. zot is
-// OCI-native, so zstd needs no media-type exception; only the value itself
-// is validated.
-func (z *ZotRegistry) setCompression(compression string) error {
-	normalized, err := validateCompression(compression, "", nil)
-	if err != nil {
-		return err
-	}
-	z.compression = normalized
-	return nil
-}
-
 func (z *ZotRegistry) Push(_ context.Context, imageName, tag, ociTarPath string) error {
 	tmpDir, err := os.MkdirTemp("", "oci-push-*")
 	if err != nil {

@@ -1,5 +1,10 @@
 package model
 
+import (
+	"fmt"
+	"strings"
+)
+
 const DistDirName = "dist"
 
 // HiveParentPlaceholder is the source-Dockerfile token that pkg/rendering
@@ -178,6 +183,60 @@ const (
 	CompressionGzip = "gzip"
 	CompressionZstd = "zstd"
 )
+
+// IsDockerHubAddress reports whether addr targets Docker Hub. Accepts the
+// three canonical spellings (docker.io, index.docker.io, registry-1.docker.io)
+// with or without a trailing repository path. Docker Hub's frontend rejects
+// PUTs of pure OCI image indexes with an HTML 400; callers use this to decide
+// whether to emit Docker-scheme media types instead.
+func IsDockerHubAddress(addr string) bool {
+	host := addr
+	if i := strings.Index(addr, "/"); i >= 0 {
+		host = addr[:i]
+	}
+	switch host {
+	case "docker.io", "index.docker.io", "registry-1.docker.io":
+		return true
+	}
+	return false
+}
+
+// ZstdDegradedWarning is the log message for a registry.compression "zstd"
+// setting that resolves to Docker-scheme media types: zstd layers exist only
+// in the OCI media-type scheme, so the build degrades to gzip.
+const ZstdDegradedWarning = "registry.compression \"zstd\" is ignored: the registry resolves to Docker-scheme media types, so layers push as gzip"
+
+// ZstdDegradedHint is the fix hint logged with ZstdDegradedWarning.
+const ZstdDegradedHint = "set docker_media_types: false for OCI media types, or keep gzip"
+
+// EffectiveCompression validates and normalizes the compression setting
+// against the registry address (the caller passes the effective address,
+// which may come from the environment rather than this config) and the
+// Docker-media-types override. "gzip" and empty normalize to empty
+// (BuildKit's gzip default). zstd requires OCI media types because the
+// Docker image spec defines gzip layers only:
+//   - an explicit docker_media_types: true is an error
+//   - the Docker Hub auto-detect case (override unset, Docker Hub address)
+//     degrades to gzip; the degraded return tells the caller to warn
+func (c *RegistryConfig) EffectiveCompression(address string) (compression string, degraded bool, err error) {
+	switch c.Compression {
+	case "", CompressionGzip:
+		return "", false, nil
+	case CompressionZstd:
+		if c.DockerMediaTypes != nil {
+			if *c.DockerMediaTypes {
+				return "", false, fmt.Errorf("registry.compression \"zstd\" requires OCI media types: Docker-scheme media types define gzip layers only. Remove docker_media_types or point compression=zstd at an OCI registry")
+			}
+			return CompressionZstd, false, nil
+		}
+		if IsDockerHubAddress(address) {
+			return "", true, nil
+		}
+		return CompressionZstd, false, nil
+	default:
+		return "", false, fmt.Errorf("unknown registry.compression %q (supported: gzip, zstd)", c.Compression)
+	}
+}
 
 // RegistryConfig holds the container registry connection settings.
 type RegistryConfig struct {

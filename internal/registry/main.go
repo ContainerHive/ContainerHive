@@ -46,57 +46,24 @@ func NewRegistry(dataDir string, registryConfig *model.RegistryConfig) (Registry
 		}
 		reg := NewRemoteRegistryWithMediaTypes(remoteAddr, override)
 		if registryConfig != nil {
-			if err := reg.setCompression(registryConfig.Compression); err != nil {
+			compression, degraded, err := registryConfig.EffectiveCompression(remoteAddr)
+			if err != nil {
 				return nil, err
 			}
-			warnOnSilentGzip(registryConfig.Compression, reg.Compression(), remoteAddr)
+			reg.compression = compression
+			if degraded {
+				slog.Warn(model.ZstdDegradedWarning, "registry", remoteAddr, "hint", model.ZstdDegradedHint)
+			}
 		}
 		return reg, nil
 	}
 	zot := NewZotRegistry(dataDir)
 	if registryConfig != nil {
-		if err := zot.setCompression(registryConfig.Compression); err != nil {
+		compression, _, err := registryConfig.EffectiveCompression("")
+		if err != nil {
 			return nil, err
 		}
+		zot.compression = compression
 	}
 	return zot, nil
-}
-
-// warnOnSilentGzip logs when a requested zstd compression silently degrades
-// to gzip. The only path that can degrade is the auto-detected Docker Hub
-// case: an explicit docker_media_types: true fails validation instead. The
-// warning fires once per registry setup, not per build.
-func warnOnSilentGzip(requested, effective, address string) {
-	if requested == model.CompressionZstd && effective == "" {
-		slog.Warn("registry.compression \"zstd\" is ignored: the registry resolves to Docker-scheme media types, so layers push as gzip",
-			"registry", address,
-			"hint", "set docker_media_types: false for OCI media types, or keep gzip")
-	}
-}
-
-// validateCompression checks a registry.compression config value against the
-// Docker-media-types setting. It returns the normalized value: "gzip" and
-// empty both map to empty (BuildKit's gzip default). zstd requires OCI media
-// types because the Docker image spec defines gzip layers only:
-//   - an explicit docker_media_types: true is an error
-//   - the Docker Hub auto-detect case (override nil, Docker Hub address)
-//     degrades to gzip so the caller can warn instead of fail
-func validateCompression(compression string, address string, override *bool) (string, error) {
-	switch compression {
-	case "", model.CompressionGzip:
-		return "", nil
-	case model.CompressionZstd:
-		if override != nil {
-			if *override {
-				return "", fmt.Errorf("registry.compression \"zstd\" requires OCI media types: Docker-scheme media types define gzip layers only. Remove docker_media_types or point compression=zstd at an OCI registry")
-			}
-			return model.CompressionZstd, nil
-		}
-		if IsDockerHubAddress(address) {
-			return "", nil
-		}
-		return model.CompressionZstd, nil
-	default:
-		return "", fmt.Errorf("unknown registry.compression %q (supported: gzip, zstd)", compression)
-	}
 }
