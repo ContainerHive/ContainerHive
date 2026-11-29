@@ -29,7 +29,7 @@ Run an arbitrary ContainerHive command. By default runs `ch` with no subcommand.
 
 ## Example: automated CI pipeline generation
 
-The following example can be used to keep CI pipelines in
+Use the following example to keep CI pipelines in
 sync with the project definition:
 
 ```yaml
