@@ -124,13 +124,13 @@ ch template ci --provider gitlab --output .gitlab-ci.yml
 
 The generated pipeline has one stage per dependency depth, so `my-app` builds first and `my-app-debug` follows. See [Generate CI pipelines](./usage/ci-integration.md) for all options.
 
-Something not working? See [Troubleshooting](./troubleshooting.md). Unfamiliar terms are explained in [Concepts](./concepts.md).
+Something not working? See [Troubleshooting](./troubleshooting.md). [Concepts](./concepts.md) explains unfamiliar terms.
 
 ## Next steps
 
 - [Write your Dockerfiles](./usage/dockerfiles.md) — versions, secrets, and inter-image dependencies
 - [Define your images](./configuration/image.md) — tags, variants, secrets, and dependencies
-- [Use the CLI](./usage/cli.md) — full command reference
+- [Use the command-line tool](./usage/cli.md) — full command reference
 - [Test your containers](./usage/testing.md) — run and filter tests
 - [Generate CI pipelines](./usage/ci-integration.md) — GitLab CI and GitHub Actions
 - [How dependency resolution works](./how-it-works/dependency-resolution.md) — build ordering
