@@ -95,7 +95,7 @@ The lock file stays optional:
 - **With flake.lock**: the build respects it (`--no-update-lock-file`). When the flake input declarations no longer
   match the lock, the build fails with Nix's lock-file error instead of silently re-resolving. A flake.lock also
   stabilizes the BuildKit cache keys, so unchanged images build from cache on every machine that has them.
-- **Without flake.lock**: the build resolves inputs at build time (current `HEAD` of pinned github sources, deterministic
+- **Without flake.lock**: the build resolves inputs at build time (current `HEAD` of pinned GitHub sources, deterministic
   store paths for pins). Discovery logs a warning. Builds are then not reproducible.
 
 Commit a lock file for release workflows: run `nix flake lock` once and commit `flake.lock` next to `flake.nix`.
