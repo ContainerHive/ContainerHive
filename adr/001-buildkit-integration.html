@@ -2218,18 +2218,18 @@ user to provide a running BuildKit instance?</p>
 <ul>
 <li>Option 1: embed BuildKit daemon and run directly on the host</li>
 <li>Option 2: embed daemon for Linux (CI), fall back to Docker for local</li>
-<li>Option 3: "Bring your own" - connect to a user-provided BuildKit daemon via endpoint (e.g. <code>BUILDKIT_HOST</code>)</li>
+<li>Option 3: "Bring your own" - connect to a user-provided BuildKit daemon via endpoint (for example, <code>BUILDKIT_HOST</code>)</li>
 <li>Option 4: embed <code>buildctl</code> and run as subprocess</li>
 <li>Option 5: require users to install <code>buildctl</code> locally</li>
 </ul>
 <h2 id="decision-outcome">Decision outcome</h2>
 <p>Chosen option: "Option 3 - Bring your own BuildKit daemon" because it cleanly separates daemon lifecycle from
-ContainerHive's responsibility while leveraging the BuildKit Go client API for direct, type-safe integration over gRPC.
+ContainerHive's responsibility. It also uses the BuildKit Go client API for direct, type-safe integration over gRPC.
 The user controls how BuildKit runs (rootless, Docker socket, remote TCP, etc.) and ContainerHive connects to it via an
 endpoint string, following the same convention as <code>buildctl</code> with <code>BUILDKIT_HOST</code>.</p>
 <p>For local development, ContainerHive attempts to connect to standard paths/URLs. CI configuration specifies the
 buildkitd address explicitly. This also leaves the door open for ContainerHive to optionally spin up a buildkitd
-container using the image version specified in the project-wide configuration, though this is subject to further
+container using the image version specified in the project-wide configuration. That option is subject to further
 evaluation.</p>
 <h2 id="pros-and-cons-of-the-options">Pros and cons of the options</h2>
 <h3 id="option-1-embed-buildkit-daemon-and-run-directly-on-the-host">Option 1: embed BuildKit daemon and run directly on the host</h3>

@@ -2533,7 +2533,7 @@
 <h1 id="define-your-tests">Define your tests</h1>
 <p>Test definitions validate built images using <a href="https://github.com/GoogleContainerTools/container-structure-test">container-structure-test</a>. <code>ch generate</code> renders them and <code>ch test</code> runs them.</p>
 <h2 id="file-location">File location</h2>
-<p>Place a <code>test.yml</code> or <code>test.yml.gotpl</code> file alongside the Dockerfile in the image directory. The <code>.gotpl</code> extension is optional — use it when you need Go template variables (versions, build args). <code>ch generate</code> copies plain <code>test.yml</code> files as-is.</p>
+<p>Place a <code>test.yml</code> or <code>test.yml.gotpl</code> file alongside the Dockerfile in the image directory. The <code>.gotpl</code> extension is optional. Use it when you need Go template variables (versions, build args). <code>ch generate</code> copies plain <code>test.yml</code> files as-is.</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>images/my-image/
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── image.yml
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── Dockerfile

@@ -2475,7 +2475,7 @@
 
 
 <h1 id="clean-up-registry-images-with-retention-policies">Clean up registry images with retention policies</h1>
-<p>Every pipeline run — including merge request (MR) and pull request (PR) pipelines — pushes images to the configured
+<p>Every pipeline run, including merge request (MR) and pull request (PR) pipelines, pushes images to the configured
 registry. Without cleanup, these images accumulate indefinitely. This page explains what gets pushed and how to set up
 retention policies to keep your registry tidy.</p>
 <h2 id="why-images-accumulate">Why images accumulate</h2>
@@ -2483,10 +2483,10 @@ retention policies to keep your registry tidy.</p>
 <ol>
 <li><code>ch build</code> pushes per-platform intermediate images so <code>ch test</code> can pull them back for validation.</li>
 <li><code>ch finalize</code> creates multi-arch manifests and pushes semantic version aliases.</li>
-<li>With <code>--build-id</code>, every tag gets the suffix <code>-build.&lt;id&gt;</code> (e.g. <code>1.0.0-build.mr-42</code>), so each MR/PR run leaves
-   permanent, distinct tags behind — even if the MR is never merged.</li>
+<li>With <code>--build-id</code>, every tag gets the suffix <code>-build.&lt;id&gt;</code> (for example, <code>1.0.0-build.mr-42</code>), so each MR/PR run leaves
+   permanent, distinct tags behind, even if the MR is never merged.</li>
 </ol>
-<p>Because skipping these pushes would break the test and finalize steps, the recommended approach is to configure
+<p>Skipping these pushes would break the test and finalize steps. Instead, configure
 retention policies on the registry itself to automatically clean up images after a suitable grace period.</p>
 <h2 id="what-gets-pushed">What gets pushed</h2>
 <table>
@@ -2538,7 +2538,7 @@ retention policies on the registry itself to automatically clean up images after
 </tbody>
 </table>
 <p>To target snapshot images for cleanup without touching production tags, match tags containing <code>-build.</code> as the
-infix — for example <code>*-build.*</code> — or filter by image name pattern.</p>
+infix (for example <code>*-build.*</code>) or filter by image name pattern.</p>
 <h2 id="recommended-retention-periods">Recommended retention periods</h2>
 <table>
 <thead>
@@ -2599,7 +2599,7 @@ per repository. It runs on a schedule (daily or weekly) and can remove tags matc
 <p class="admonition-title">Protected and shared tags</p>
 </div>
 <p>GitLab's cleanup policy skips tags marked as protected or shared. Ensure your MR build-ID tags are
-not accidentally protected — this is rarely an issue since build-ID tags are transient.</p>
+not accidentally protected. This is rarely an issue since build-ID tags are transient.</p>
 <h3 id="github-container-registry-ghcrio">GitHub Container Registry (ghcr.io)</h3>
 <p>GitHub does not provide a built-in retention policy for the Container Registry. Use the
 <a href="https://github.com/snok/container-retention-policy">container-retention-policy</a> action in a scheduled workflow:</p>
@@ -2632,7 +2632,7 @@ not accidentally protected — this is rarely an issue since build-ID tags are t
 <ol>
 <li>Create
    a <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">personal access token</a>
-   (classic) with the <code>delete:packages</code> scope — or a fine-grained token with <code>packages: write</code> on the target org.</li>
+   (classic) with the <code>delete:packages</code> scope, or a fine-grained token with <code>packages: write</code> on the target org.</li>
 <li>Store it as a repository secret named <code>DELETE_PACKAGES_TOKEN</code>.</li>
 <li>Add the preceding workflow to <code>.github/workflows/cleanup.yml</code> and adjust <code>org-name</code> and <code>image-name</code> as needed.</li>
 </ol>
@@ -2640,7 +2640,7 @@ not accidentally protected — this is rarely an issue since build-ID tags are t
 <p class="admonition-title">Permissions required</p>
 </div>
 <p>The built-in <code>GITHUB_TOKEN</code> does not have permission to delete packages. You need a PAT or a fine-grained token
-with <code>packages: write</code>. Only organization-owned registries need the <code>org-name</code> field —
+with <code>packages: write</code>. Only organization-owned registries need the <code>org-name</code> field;
 remove it for user accounts.</p>
 <h3 id="amazon-elastic-container-registry-ecr">Amazon Elastic Container Registry (ECR)</h3>
 <p>ECR supports <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html">lifecycle policies</a>
@@ -2703,7 +2703,7 @@ at the project level.</p>
 </ul>
 </li>
 <li>Add a second rule for cache images:<ul>
-<li><strong>Repository matching</strong>: the cache repository (e.g. <code>cache/*</code>)</li>
+<li><strong>Repository matching</strong>: the cache repository (for example, <code>cache/*</code>)</li>
 <li><strong>Tag matching</strong>: <code>**</code></li>
 <li><strong>Retention</strong>: 3 weeks</li>
 </ul>
@@ -2730,16 +2730,16 @@ to avoid hitting limits.</p>
 </div>
 <h3 id="generic-oci-registries">Generic OCI registries</h3>
 <p>For self-hosted OCI registries (zot, Distribution, Quay, JFrog Artifactory, etc.), use the registry's own tag
-management API or a scheduled job that iterates tags and deletes those matching your snapshot pattern.</p>
+management API. Alternatively, run a scheduled job that iterates tags and deletes those matching your snapshot pattern.</p>
 <p>If you use BuildKit with a registry cache backend (configured via <code>cache.ref</code> in <code>hive.yml</code>), the cache repository
-also grows over time. Set up a separate, longer-lived retention policy (e.g. 3 weeks) on the cache repository
+also grows over time. Set up a separate, longer-lived retention policy (for example, 3 weeks) on the cache repository
 to keep recent layers while discarding stale ones.</p>
 <h2 id="links">Links</h2>
 <ul>
 <li><a href="build-ids.html">Use build IDs for merge requests</a></li>
 <li><a href="caching.html">Build caching</a></li>
 <li><a href="ci-integration.html">CI integration</a></li>
-<li><a href="https://github.com/ContainerHive/ContainerHive/issues/268">Issue #268 — Support skipping/gating registry pushes</a></li>
+<li><a href="https://github.com/ContainerHive/ContainerHive/issues/268">Issue #268 (Support skipping/gating registry pushes)</a></li>
 </ul>
 <!-- markdownlint-disable-file MD013 -->
 

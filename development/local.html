@@ -2435,16 +2435,16 @@ the <a href="https://github.com/ContainerHive/ContainerHive/blob/main/CONTRIBUTI
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>properdocs<span class="w"> </span>serve
 </span></code></pre></div>
 <h2 id="lint-documentation-prose">Lint documentation prose</h2>
-<p><a href="https://vale.sh/">Vale</a> checks the prose in <code>docs/</code> against the Google developer documentation style guide, with the
+<p><a href="https://vale.sh/">Vale</a> checks the prose in <code>docs/</code>, <code>README.md</code> and <code>CONTRIBUTING.md</code> against the Google developer documentation style guide, with the
 project's own choices in <code>.vale.ini</code>: active voice, sentence-case headings, and <code>specification</code> rather than <code>spec</code>. <a href="https://vale.sh/docs/install">Install Vale</a>, download the style package once, then lint:</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>vale<span class="w"> </span>sync
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>vale<span class="w"> </span>docs
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>vale<span class="w"> </span>docs<span class="w"> </span>README.md<span class="w"> </span>CONTRIBUTING.md
 </span></code></pre></div>
-<p>Pull requests that change <code>docs/</code> get Vale alerts on the lines they add. The check is advisory and does not fail the
+<p>Pull requests that change these files get Vale alerts on the lines they add. The check is advisory and does not fail the
 build. The pre-commit hook stops a commit only on error-level alerts.</p>
 <p>When Vale flags a correct project term, add it to <code>.vale/styles/config/vocabularies/ContainerHive/accept.txt</code>.</p>
 <h2 id="ai-usage">AI usage</h2>
-<p>This project uses AI tooling (Claude Code and Mistral AI models) to assist with development. All AI-generated or AI-assisted changes are <strong>human-reviewed</strong> and applied responsibly — this is not AI slop. Contributors must uphold the same standard. AI tools are welcome, but the person submitting a change must understand, review, and own it.</p>
+<p>This project uses AI tooling (Claude Code and Mistral AI models) to assist with development. All AI-generated or AI-assisted changes are <strong>human-reviewed</strong> and applied responsibly. This is not AI slop. Contributors must uphold the same standard. AI tools are welcome, but the person submitting a change must understand, review, and own it.</p>
 
 
 

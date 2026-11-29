@@ -2423,7 +2423,7 @@
 <p>[!WARNING]
 The Nix build backend is highly experimental. Testing so far covers small sample images only. Real projects may hit
 behaviors the samples do not cover. Try it, and file feedback at
-<a href="https://github.com/ContainerHive/ContainerHive/issues">the issue tracker</a> — any feedback is welcome.</p>
+<a href="https://github.com/ContainerHive/ContainerHive/issues">the issue tracker</a>. Any feedback is welcome.</p>
 </blockquote>
 <p>Images in a ContainerHive project can define their filesystem with a Nix flake instead of a Dockerfile. ContainerHive
 resolves the project, builds the flake through BuildKit, and pushes, tests, and documents the result like any other
@@ -2443,7 +2443,7 @@ image.</p>
 <p>The default builder image is the <code>nix</code> image of
 <a href="https://github.com/ContainerHive/helper-images">ContainerHive/helper-images</a>, the official <code>nixos/nix</code> image with
 flakes enabled. That repository is itself a ContainerHive project and publishes one tag per Nix release series
-(such as <code>2.35</code> and <code>2.34</code>), so you can pin the Nix version your flakes need with a plain tag.</p>
+(such as <code>2.35</code> and <code>2.34</code>). You can pin the Nix version your flakes need with a plain tag.</p>
 <h2 id="the-flake-contract">The flake contract</h2>
 <p>The build produces a <strong>rootfs directory</strong>. The installed attribute is a convention, never user configured:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>.#packages.&lt;nix-system&gt;.default
@@ -2568,10 +2568,10 @@ variant-level <code>build</code>, <code>nix</code>, and <code>config</code> bloc
 </span></code></pre></div>
 <p>The value takes two forms:</p>
 <ul>
-<li><code>__hive__/&lt;name&gt;:&lt;tag&gt;</code> — another image of the project. ContainerHive resolves it from the local build cache like a
+<li><code>__hive__/&lt;name&gt;:&lt;tag&gt;</code>: another image of the project. ContainerHive resolves it from the local build cache like a
   Dockerfile dependency; CI resolves it from the registry. The build order derives from the reference; an explicit
   <code>depends_on</code> is not required.</li>
-<li><code>__hive_parent__</code> — the variant placeholder. Only valid inside a variant: it resolves to the base tag <code>__hive__/&lt;name&gt;:&lt;tag&gt;</code>
+<li><code>__hive_parent__</code>: the variant placeholder. Only valid inside a variant: it resolves to the base tag <code>__hive__/&lt;name&gt;:&lt;tag&gt;</code>
   of the same image, so a variant of a flake image builds from that tag without more config.</li>
 <li>Any other value is a plain image reference, for example <code>ubuntu:22.04</code>. It resolves through the registry and is
   digest-pinned like the builder image.</li>

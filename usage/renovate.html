@@ -2309,7 +2309,7 @@
 
 
 <h1 id="renovate-integration">Renovate integration</h1>
-<p>ContainerHive ships a <a href="https://docs.renovatebot.com/">Renovate</a> preset that enables automated version bump PRs for the <code>versions:</code> entries in your <code>image.yml</code> files. It uses the <a href="https://docs.renovatebot.com/modules/manager/regex/">regex manager</a> together with inline comments to identify which values to track and how.</p>
+<p>ContainerHive ships a <a href="https://docs.renovatebot.com/">Renovate</a> preset that enables automated version bump PRs for the <code>versions:</code> entries in your <code>image.yml</code> files. It uses the <a href="https://docs.renovatebot.com/modules/manager/regex/"><code>regex</code> manager</a> together with inline comments to identify which values to track and how.</p>
 <h2 id="setup">Setup</h2>
 <p>Add the preset to your <code>renovate.json5</code>:</p>
 <div class="language-json5 highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
@@ -2327,7 +2327,7 @@
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">zig</span><span class="p">:</span><span class="w"> </span><span class="s">"0.14.1"</span><span class="w">       </span><span class="c1"># renovate: datasource=github-releases depName=ziglang/zig</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">nodejs</span><span class="p">:</span><span class="w"> </span><span class="s">"24"</span><span class="w">        </span><span class="c1"># renovate: datasource=node depName=node versioning=node</span>
 </span></code></pre></div>
-<p>Annotations work at all three version levels — image, tag, and variant:</p>
+<p>Annotations work at all three version levels (image, tag, and variant):</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">versions</span><span class="p">:</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">uv</span><span class="p">:</span><span class="w"> </span><span class="s">"0.8.22"</span><span class="w"> </span><span class="c1"># renovate: datasource=pypi depName=uv versioning=pep440</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
@@ -2355,7 +2355,7 @@
 <tr>
 <td style="text-align: left;"><code>datasource=</code></td>
 <td style="text-align: left;">yes</td>
-<td style="text-align: left;">Renovate datasource — e.g. <code>pypi</code>, <code>docker</code>, <code>github-releases</code>, <code>go</code>, <code>node</code></td>
+<td style="text-align: left;">Renovate datasource, for example <code>pypi</code>, <code>docker</code>, <code>github-releases</code>, <code>go</code>, <code>node</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>depName=</code></td>
@@ -2365,7 +2365,7 @@
 <tr>
 <td style="text-align: left;"><code>versioning=</code></td>
 <td style="text-align: left;">no</td>
-<td style="text-align: left;">Versioning scheme (default: <code>semver</code>) — e.g. <code>pep440</code>, <code>docker</code>, <code>node</code></td>
+<td style="text-align: left;">Versioning scheme (default: <code>semver</code>), for example <code>pep440</code>, <code>docker</code>, <code>node</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>registryUrl=</code></td>

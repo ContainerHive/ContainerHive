@@ -2205,13 +2205,16 @@
 <h2 id="context-and-problem-statement">Context and problem statement</h2>
 <p>Images that track upstream releases (Node.js, Python, .NET) need every tag hand-listed
 in <code>image.yml</code>. That list goes stale and misses new releases; keeping it current is
-manual, repetitive work. Issue #241 asks for <code>tag_ranges</code>: a declarative range that
+manual, repetitive work. Issue #241 asks for <code>tag_ranges</code>: a declarative range. The range
 queries an external version source (a JSON feed, an OCI registry, GitHub releases) at
 discovery time and generates concrete tags plus their <code>versions</code> values. This introduces
-several choices that are easy to get wrong later: a new outbound-network dependency
-inside a previously offline discovery step, a new expression language for extracting
-versions from arbitrary JSON, a cache with a failure policy, and a mechanism for keeping
-sharded CI jobs in agreement about the resolved tag set.</p>
+several choices that are easy to get wrong later:</p>
+<ul>
+<li>a new outbound-network dependency inside a previously offline discovery step</li>
+<li>a new expression language for extracting versions from arbitrary JSON</li>
+<li>a cache with a failure policy</li>
+<li>a mechanism for keeping sharded CI jobs in agreement about the resolved tag set</li>
+</ul>
 <h2 id="decision-drivers">Decision drivers</h2>
 <ul>
 <li>Nearly every <code>ch</code> command calls discovery; the feature must not make
@@ -2257,13 +2260,13 @@ sharded CI jobs in agreement about the resolved tag set.</p>
   only Docker Hub.</li>
 <li><strong>Hard-fail on a cold miss.</strong> A fetch failure with no valid cached entry is always an
   error; the cache never serves an expired entry as a silent fallback. Predictable over
-  convenient — a build that silently used week-old versions would be a worse failure
+  convenient: a build that silently used week-old versions would be a worse failure
   mode than an explicit error.</li>
 <li><strong>Project-relative cache directory</strong>, resolved as <code>CONTAINER_HIVE_CACHE_DIR</code> env (wins)
   → <code>hive.yml</code>'s <code>cache_dir</code> → the XDG cache directory. The XDG default only works for
-  local development; CI's generated jobs run <code>ch</code> in a container with just
+  local development. CI's generated jobs run <code>ch</code> in a container with just
   <code>$RUNNER_TEMP/ch</code>/<code>$GITHUB_WORKSPACE</code> (GitHub) or require paths under
-  <code>$CI_PROJECT_DIR</code> (GitLab) to be cacheable, so the CI templates set
+  <code>$CI_PROJECT_DIR</code> (GitLab) to be cacheable. The CI templates therefore set
   <code>CONTAINER_HIVE_CACHE_DIR</code> to a project-relative path (<code>.ch-cache</code>, cached across runs
   via <code>actions/cache</code> / GitLab's <code>cache:</code>).</li>
 <li><strong>Resolve-per-invocation with a shared, CI-cached disk cache</strong>, not a <code>dist/</code>
@@ -2271,15 +2274,15 @@ sharded CI jobs in agreement about the resolved tag set.</p>
   <code>tag_ranges</code> themselves; the CI-cached TTL cache (§ earlier) keeps this cheap and, once
   the generate job's cache is warm, keeps other jobs off the network in practice. A
   <code>dist/tag-ranges.json</code> resolved manifest with per-command network-mode
-  differentiation (<code>ModeManifest</code>/<code>ModeCache</code>/<code>ModeResolve</code>/<code>ModeOffline</code>) has a design
-  and remains the intended follow-up for guaranteeing (not just making likely) that
-  read-only commands never use the network — see Open Questions.</li>
+  differentiation (<code>ModeManifest</code>/<code>ModeCache</code>/<code>ModeResolve</code>/<code>ModeOffline</code>) has a design. It
+  remains the intended follow-up for guaranteeing (not just making likely) that
+  read-only commands never use the network (see Open Questions).</li>
 <li><strong>Hash-based shard assignment</strong>, changed in the same effort as this feature though
-  logically a prerequisite fix: <code>Owns</code> now hashes a unit's own identity
+  logically a prerequisite fix. <code>Owns</code> now hashes a unit's own identity
   (<code>fnv32a(identifier + tagName)</code>) instead of its position in the sorted <code>TagIndex</code>.
   Positional <code>index % Max</code> reassigns nearly the entire project to different shards when
-  a single tag appears or disappears — exactly what <code>tag_ranges</code> does routinely as
-  upstream publishes new versions — producing shard sets that overlap in some places and
+  a single tag appears or disappears. <code>tag_ranges</code> does exactly that routinely as
+  upstream publishes new versions. The result is shard sets that overlap in some places and
   leave gaps in others. Hashing means only the tags that actually changed can move
   shard. This is a one-time reshuffle of existing projects' shard assignment, not a
   correctness regression: coverage (each unit owned exactly once) stays the same.</li>
@@ -2288,24 +2291,24 @@ sharded CI jobs in agreement about the resolved tag set.</p>
 <h3 id="jsonata-dependency">JSONata dependency</h3>
 <ul>
 <li>Good, because it supports the issue's example verbatim, including predicate filters
-  and object construction — no bespoke DSL could match this for free.</li>
+  and object construction. No bespoke DSL could match this for free.</li>
 <li>Bad, because <code>blues/jsonata-go</code> targets jsonata-js <strong>1.5.4</strong>: an expression a user
   copies from a newer JSONata Exerciser (2.x) may not compile. Documented as a known
   subset in <code>docs/configuration/image.md</code> and in the wrapper's own comment.</li>
-<li>Bad, because <code>*jsonata.Expr</code>'s concurrency safety has no documentation — mitigated by
+<li>Bad, because <code>*jsonata.Expr</code>'s concurrency safety has no documentation. Two things mitigate this:
   compiling per evaluation rather than sharing a compiled expression across goroutines,
-  and by a 5-second evaluation timeout (<code>jsonata-go</code> has no cancellation of its own).</li>
+  and a 5-second evaluation timeout (<code>jsonata-go</code> has no cancellation of its own).</li>
 </ul>
 <h3 id="resolve-per-invocation-vs-a-dist-manifest">Resolve-per-invocation vs. a <code>dist/</code> manifest</h3>
 <ul>
-<li>Resolve-per-invocation (chosen): simpler to implement and reason about; every command
-  behaves the same way; the CI version cache still keeps steady-state network calls to
+<li>Resolve-per-invocation (chosen): simpler to implement and reason about. Every command
+  behaves the same way. The CI version cache still keeps steady-state network calls to
   roughly one fetch per source per pipeline.</li>
 <li>Bad, because a command that never downloads <code>dist/</code> in its generated CI job (<code>ch
-  lint</code>) still performs a cache lookup — and, on a cold cache, a live fetch — rather than
+  lint</code>) still performs a cache lookup (and, on a cold cache, a live fetch) rather than
   guaranteeing offline operation.</li>
 <li><code>dist/</code> manifest (deferred): would make every post-<code>generate</code> command provably
-  network-free and immune to a TTL boundary crossed mid-pipeline, at the cost of a mode
+  network-free and immune to a TTL boundary crossed mid-pipeline. The cost is a mode
   parameter threaded through every <code>ch</code> command and MCP tool call, and a decision about
   what "stale manifest" means for each of them. Left as a follow-up once real-world
   usage shows whether the simpler cache-based approach is sufficient.</li>
@@ -2314,18 +2317,18 @@ sharded CI jobs in agreement about the resolved tag set.</p>
 <ul>
 <li>Hash-based (chosen): adding or removing one tag only moves that tag between shards.</li>
 <li>Bad, because it reshuffles which CI node builds which unit for every existing project
-  on first use after this change — a one-time cache-locality cost, not a correctness
+  on first use after this change: a one-time cache-locality cost, not a correctness
   issue.</li>
 </ul>
 <h2 id="links">Links</h2>
 <ul>
 <li>Refined by: the deferred <code>dist/tag-ranges.json</code> manifest and command mode
-  differentiation (§ Decision outcome, "Resolve-per-invocation") — tracked for a
+  differentiation (§ Decision outcome, "Resolve-per-invocation"), tracked for a
   follow-up once this iteration has real-world usage.</li>
 <li>Related: <code>internal/buildconfig_resolver</code>'s tag-vs-image <code>build_args</code> merge order
   runs opposite to <code>versions</code> (image-level values can silently overwrite
   tag-level ones); this affects <code>tag_ranges</code>-generated <code>build_args</code> the same way as
-  static ones. Not fixed as part of this change — tracked as a separate, pre-existing
+  static ones. Not fixed as part of this change; tracked as a separate, pre-existing
   issue.</li>
 </ul>
 <!-- markdownlint-disable-file MD013 -->

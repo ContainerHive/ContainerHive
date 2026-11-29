@@ -2686,19 +2686,19 @@ assistants.</p>
 <h2 id="ai-usage">AI usage</h2>
 <p>ContainerHive's MCP server enables AI assistants to interact with your container project. When configured, AI can:</p>
 <ul>
-<li><strong>List and inspect images</strong> — Query all configured images, their variants, tags, and versions</li>
-<li><strong>Get dependencies</strong> — Understand build order by retrieving forward/reverse dependencies</li>
-<li><strong>Add new images</strong> — Create new image directories with starter Dockerfiles and configuration</li>
-<li><strong>Add variants</strong> — Extend existing images with new variants (e.g., <code>-slim</code>, <code>-alpine</code>)</li>
-<li><strong>Query schemas</strong> — Retrieve JSON schemas for validation and autocomplete</li>
-<li><strong>Search documentation</strong> — Find relevant docs within your project context</li>
+<li><strong>List and inspect images</strong>: query all configured images, their variants, tags, and versions</li>
+<li><strong>Get dependencies</strong>: understand build order by retrieving forward/reverse dependencies</li>
+<li><strong>Add new images</strong>: create new image directories with starter Dockerfiles and configuration</li>
+<li><strong>Add variants</strong>: extend existing images with new variants (for example, <code>-slim</code>, <code>-alpine</code>)</li>
+<li><strong>Query schemas</strong>: retrieve JSON schemas for validation and autocomplete</li>
+<li><strong>Search documentation</strong>: find relevant docs within your project context</li>
 </ul>
 <h3 id="typical-workflow">Typical workflow</h3>
 <ol>
 <li><strong>Configure the MCP server</strong> in your AI client's settings (see MCP client configuration below)</li>
-<li><strong>Ask the AI to inspect your project</strong> — e.g., "Which images does this project define?"</li>
-<li><strong>Request builds or modifications</strong> — e.g., "Build the <code>api</code> image for linux/amd64"</li>
-<li><strong>Iterate on changes</strong> — The AI can add new images or variants based on your requirements</li>
+<li><strong>Ask the AI to inspect your project</strong>: for example, "Which images does this project define?"</li>
+<li><strong>Request builds or modifications</strong>: for example, "Build the <code>api</code> image for linux/amd64"</li>
+<li><strong>Iterate on changes</strong>: the AI can add new images or variants based on your requirements</li>
 </ol>
 <p>The MCP server acts as a bridge between the AI's natural language and your container infrastructure.</p>
 <h2 id="mcp-client-configuration">MCP client configuration</h2>
@@ -2825,7 +2825,7 @@ excludes secrets.</p>
 <ul>
 <li><code>name</code> (string, required): name of the image to create</li>
 <li><code>description</code> (string, required): description of the image</li>
-<li><code>base_tag</code> (string, required): base Docker tag (e.g., ubuntu:22.04)</li>
+<li><code>base_tag</code> (string, required): base Docker tag (for example, ubuntu:22.04)</li>
 <li><code>dockerfile_content</code> (string, optional): custom Dockerfile content</li>
 </ul>
 <p><strong>Returns:</strong> a confirmation message.</p>
@@ -2835,7 +2835,7 @@ excludes secrets.</p>
 <ul>
 <li><code>image_name</code> (string, required): name of the image to add the variant to</li>
 <li><code>variant_name</code> (string, required): name of the variant</li>
-<li><code>tag_suffix</code> (string, required): suffix to append to tags (e.g., -slim)</li>
+<li><code>tag_suffix</code> (string, required): suffix to append to tags (for example, -slim)</li>
 <li><code>versions</code> (object, optional): version overrides for this variant</li>
 <li><code>build_args</code> (object, optional): build args for this variant</li>
 </ul>
@@ -2852,7 +2852,7 @@ excludes secrets.</p>
 <p>Fetch full documentation page content by path.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>path</code> (string, required): path to the documentation page (e.g., <code>index.html</code>, <code>usage/mcp.html</code>)</li>
+<li><code>path</code> (string, required): path to the documentation page (for example, <code>index.html</code>, <code>usage/mcp.html</code>)</li>
 </ul>
 <p><strong>Returns:</strong> object with <code>title</code>, <code>url</code> (GitHub link), and full <code>content</code> (markdown).</p>
 <h2 id="resources">Resources</h2>

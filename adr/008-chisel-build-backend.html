@@ -2212,7 +2212,7 @@ that warm builds reuse?</p>
 <li>Match the shape of the existing Nix backend: one entrypoint file per image, builder options in image.yml</li>
 <li>Keep <code>ch</code> and the CI pipeline free of chisel dependencies</li>
 <li>Cache the chisel-releases input and the deb downloads between builds</li>
-<li>Keep the maintenance overhead low — no published builder image, no extra release surface</li>
+<li>Keep the maintenance overhead low: no published builder image, no extra release surface</li>
 <li>Clear failure modes: non-reproducible builds must warn, ambiguous setups must fail</li>
 </ul>
 <h2 id="considered-options">Considered options</h2>
@@ -2235,7 +2235,7 @@ BuildKit frontend pattern as the Nix backend:</p>
 <li>The release checkout and the deb cache persist in the <code>hive-chisel-cache</code> cache mount. <code>cache: false</code> opts out.</li>
 <li>The assembly order of the output filesystem is: parent rootfs, cut files, static <code>rootfs/</code> files.</li>
 </ul>
-<p>Pro archives stay unsupported until someone requests them — the maintainers cannot test credentials.</p>
+<p>Pro archives stay unsupported until someone requests them, because the maintainers cannot test credentials.</p>
 <h2 id="consequences">Consequences</h2>
 <ul>
 <li>Good, because chisel images get caching, testing, SBOMs, and pipelines without a Dockerfile.</li>

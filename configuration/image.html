@@ -2765,8 +2765,8 @@ warm cache is available.</p>
 </span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="w">      </span><span class="nt">openssl</span><span class="p">:</span><span class="w"> </span><span class="s">"{{.extra.openssl}}"</span>
 </span></code></pre></div>
 <p>For the Node.js LTS feed, this generates tags like <code>24.11, 24.10, 24.9, 22.22, 22.21,
-20.20, 20.19</code> — the 3 highest majors, the 3 highest minors within each, and the latest
-patch of each minor — each with its own <code>NODEJS_VERSION</code>, <code>NPM_VERSION</code> and
+20.20, 20.19</code> (the 3 highest majors, the 3 highest minors within each, and the latest
+patch of each minor). Each tag gets its own <code>NODEJS_VERSION</code>, <code>NPM_VERSION</code> and
 <code>OPENSSL_VERSION</code> build args.</p>
 <table>
 <thead>
@@ -2852,7 +2852,7 @@ patch of each minor — each with its own <code>NODEJS_VERSION</code>, <code>NPM
 <tr>
 <td style="text-align: left;"><code>transform</code></td>
 <td style="text-align: left;">string</td>
-<td style="text-align: left;">JSONata expression mapping the document to a list of <code>{version, ...extras}</code> objects (<code>type: json</code>). ContainerHive uses the JSONata <strong>1.5.4</strong> subset — an expression copied from a newer JSONata Exerciser may not compile.</td>
+<td style="text-align: left;">JSONata expression mapping the document to a list of <code>{version, ...extras}</code> objects (<code>type: json</code>). ContainerHive uses the JSONata <strong>1.5.4</strong> subset, so an expression copied from a newer JSONata Exerciser may not compile.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>headers</code></td>
@@ -2862,7 +2862,7 @@ patch of each minor — each with its own <code>NODEJS_VERSION</code>, <code>NPM
 <tr>
 <td style="text-align: left;"><code>image</code></td>
 <td style="text-align: left;">string</td>
-<td style="text-align: left;">Repository whose tags <code>ch</code> lists, e.g. <code>library/node</code> or <code>ghcr.io/owner/image</code> (<code>type: registry</code>, <code>dockerhub</code>). Uses the same registry credentials as <code>ch login</code>.</td>
+<td style="text-align: left;">Repository whose tags <code>ch</code> lists, for example, <code>library/node</code> or <code>ghcr.io/owner/image</code> (<code>type: registry</code>, <code>dockerhub</code>). Uses the same registry credentials as <code>ch login</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>repo</code></td>
@@ -2882,7 +2882,7 @@ patch of each minor — each with its own <code>NODEJS_VERSION</code>, <code>NPM
 <tr>
 <td style="text-align: left;"><code>ttl</code></td>
 <td style="text-align: left;">string</td>
-<td style="text-align: left;">Cache TTL override for this source, as a Go duration (e.g. <code>6h</code>).</td>
+<td style="text-align: left;">Cache TTL override for this source, as a Go duration (for example, <code>6h</code>).</td>
 </tr>
 </tbody>
 </table>
@@ -2896,7 +2896,7 @@ Each level accepts:</p>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">patch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span><span class="w">             </span><span class="c1"># keep the 2 highest distinct values (equivalent to { last: 2 })</span>
 </span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="c1"># patch: { last: 2 } # same as above, mapping form</span>
 </span></code></pre></div>
-<p>An <strong>omitted level defaults to <code>latest</code></strong>, never <code>all</code> — a config that forgets a level
+<p>An <strong>omitted level defaults to <code>latest</code></strong>, never <code>all</code>, so a config that forgets a level
 can't silently explode the tag count.</p>
 <h4 id="filter"><code>filter</code></h4>
 <p><code>ch</code> applies filters in this fixed order before selection:</p>
@@ -2917,7 +2917,7 @@ can't silently explode the tag count.</p>
 <tr>
 <td style="text-align: left;"><code>exclude_suffixes</code></td>
 <td style="text-align: left;">list</td>
-<td style="text-align: left;">Drop versions whose raw string contains any of these substrings — for <strong>non</strong>-semver flavours like <code>-alpine</code>. <code>exclude_prerelease</code> already covers <code>-rc</code>/<code>-beta</code>/<code>-alpha</code>.</td>
+<td style="text-align: left;">Drop versions whose raw string contains any of these substrings. Use it for <strong>non</strong>-semver flavours like <code>-alpine</code>. <code>exclude_prerelease</code> already covers <code>-rc</code>/<code>-beta</code>/<code>-alpha</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>min_version</code> / <code>max_version</code></td>
@@ -2945,28 +2945,28 @@ equivalent <code>source</code>/<code>select</code>/<code>filter</code>:</p>
 </span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span><span class="nt">versions</span><span class="p">:</span>
 </span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">      </span><span class="nt">nodejs</span><span class="p">:</span><span class="w"> </span><span class="s">"{{.full}}"</span>
 </span></code></pre></div>
-<p><code>params</code>: <code>source</code> (required — any <code>source.type</code>), <code>image</code> / <code>repo</code> / <code>url</code> /
+<p><code>params</code>: <code>source</code> (required, any <code>source.type</code>), <code>image</code> / <code>repo</code> / <code>url</code> /
 <code>transform</code> (matching the chosen source type), <code>majors</code> / <code>minors</code> / <code>patches</code> (each
 defaulting to <code>1</code>). Explicit <code>select</code> or <code>filter</code> on the range override the generator's.</p>
 <h4 id="collision-rules">Collision rules</h4>
 <ul>
-<li>A <strong>static</strong> tag in <code>tags</code> always wins over a generated tag of the same name — this is
+<li>A <strong>static</strong> tag in <code>tags</code> always wins over a generated tag of the same name. This is
   the pin/escape hatch.</li>
 <li>Two different <code>tag_ranges</code> producing the same tag name is a <strong>hard error</strong>: there's no
   defensible winner.</li>
 <li>Within one range, if the <code>tag_name</code> template is coarser than the <code>select</code> granularity
-  (e.g. <code>"{{.major}}.{{.minor}}"</code> with <code>patch: { last: 2 }</code>), the <strong>highest version wins</strong>
-  the collision by design — the template is what sets the granularity.</li>
+  (for example, <code>"{{.major}}.{{.minor}}"</code> with <code>patch: { last: 2 }</code>), the <strong>highest version wins</strong>
+  the collision by design: the template is what sets the granularity.</li>
 <li>A generated tag colliding with another tag's variant-suffixed form (<code>tag +
   variant.tag_suffix</code>) is a hard error.</li>
 </ul>
 <h4 id="known-limitations">Known limitations</h4>
 <ul>
 <li><code>tag_ranges</code> feed into <code>versions</code>, which become build args, which are part of the
-  BuildKit cache key — so an upstream release can change what a tag builds to without a
+  BuildKit cache key, so an upstream release can change what a tag builds to without a
   new commit. The same commit can produce different images over time.</li>
 <li>A tag-level <code>build_args</code> entry (generated or static) can currently be silently
-  overwritten by an image-level <code>build_args</code> entry of the same key — see the
+  overwritten by an image-level <code>build_args</code> entry of the same key. See the
   <code>secrets-and-versions</code> docs for the merge precedence. This is a pre-existing issue,
   tracked separately, not specific to <code>tag_ranges</code>.</li>
 </ul>
@@ -2998,7 +2998,7 @@ defaulting to <code>1</code>). Explicit <code>select</code> or <code>filter</cod
 </tbody>
 </table>
 <h3 id="variants"><code>variants</code></h3>
-<p>Variants allow building multiple flavors of the same image (e.g. slim, debug).</p>
+<p>Variants allow building multiple flavors of the same image (for example, slim, debug).</p>
 <table>
 <thead>
 <tr>
@@ -3064,7 +3064,7 @@ defaulting to <code>1</code>). Explicit <code>select</code> or <code>filter</cod
 </span></code></pre></div>
 <p>Standard auto-derived OCI keys (<code>title</code>, <code>version</code>, <code>created</code>, etc.) always win over custom map entries with the same key.</p>
 <h3 id="latest_alias"><code>latest_alias</code></h3>
-<p>Configure an alias pointing to the highest semantic version tag. This allows you to automatically retag the highest semantic version as a configurable alias (e.g., <code>latest</code>, <code>stable</code>).</p>
+<p>Configure an alias pointing to the highest semantic version tag. This allows you to automatically retag the highest semantic version as a configurable alias (for example, <code>latest</code>, <code>stable</code>).</p>
 <table>
 <thead>
 <tr>
@@ -3077,7 +3077,7 @@ defaulting to <code>1</code>). Explicit <code>select</code> or <code>filter</cod
 <tr>
 <td style="text-align: left;"><code>tag</code></td>
 <td style="text-align: left;">string</td>
-<td style="text-align: left;">Required. The alias tag name (e.g., <code>latest</code>, <code>stable</code>)</td>
+<td style="text-align: left;">Required. The alias tag name (for example, <code>latest</code>, <code>stable</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>on_missing</code></td>
@@ -3108,7 +3108,7 @@ defaulting to <code>1</code>). Explicit <code>select</code> or <code>filter</cod
 </span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    ├── test.yml[.gotpl]
 </span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    └── rootfs/
 </span></code></pre></div>
-<p>The <code>.gotpl</code> extension is optional for Dockerfiles and test files. <code>ch generate</code> copies plain files as-is. Use <code>.gotpl</code> when you need Go template features (e.g. <code>resolve_base</code>, conditionals). See <a href="../usage/dockerfiles.html">Write your Dockerfiles</a> for details.</p>
+<p>The <code>.gotpl</code> extension is optional for Dockerfiles and test files. <code>ch generate</code> copies plain files as-is. Use <code>.gotpl</code> when you need Go template features (for example, <code>resolve_base</code>, conditionals). See <a href="../usage/dockerfiles.html">Write your Dockerfiles</a> for details.</p>
 
 
 

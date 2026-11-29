@@ -2203,8 +2203,8 @@
 </table>
 <h1 id="use-registry-retention-policies-instead-of-push-gating">Use registry retention policies instead of push-gating</h1>
 <h2 id="context-and-problem-statement">Context and problem statement</h2>
-<p><code>ch build</code> and <code>ch finalize</code> push images to the configured registry unconditionally on every pipeline run — including
-merge request (MR) and pull request (PR) pipelines. In projects with high MR churn (e.g. automated dependency-update
+<p><code>ch build</code> and <code>ch finalize</code> push images to the configured registry unconditionally on every pipeline run, including
+merge request (MR) and pull request (PR) pipelines. In projects with high MR churn (for example, automated dependency-update
 bots), this permanently pushes tagged, semver-aliased images into the production registry via <code>ch finalize</code>, plus
 untagged per-platform intermediates via <code>ch build</code>. The result is thousands of orphaned, superseded images with no
 built-in mechanism to suppress pushing for non-default branches.</p>
@@ -2218,7 +2218,7 @@ handle cleanup?</p>
 <li>Tag namespacing via <code>--build-id</code> already isolates MR tags from production tags (<code>-build.&lt;id&gt;</code> suffix)</li>
 <li>Retention policies are available across all major container registries and operate at the registry level,
   independent of the build tool</li>
-<li>Users already configure registry access — adding retention policies is a natural extension of that configuration</li>
+<li>Users already configure registry access, so adding retention policies is a natural extension of that configuration</li>
 </ul>
 <h2 id="considered-options">Considered options</h2>
 <ul>
@@ -2228,18 +2228,18 @@ handle cleanup?</p>
 <li>Option 4: document and recommend registry-level retention policies as the supported approach</li>
 </ul>
 <h2 id="decision-outcome">Decision outcome</h2>
-<p>Chosen option: "Option 4 — document retention policies" because it addresses the root cause (accumulated images)
-without breaking the existing test/finalize pipeline, applies uniformly across all registries and CI providers,
-and shifts lifecycle management to where it naturally belongs — the registry itself.</p>
+<p>Chosen option: "Option 4: document retention policies" because it addresses the root cause (accumulated images)
+without breaking the existing test/finalize pipeline. It applies uniformly across all registries and CI providers,
+and shifts lifecycle management to where it naturally belongs: the registry itself.</p>
 <p>The <code>--build-id</code> suffix convention (<code>-build.&lt;id&gt;</code>) already isolates MR images from production tags, making them
 ideal targets for age-based or pattern-based retention rules.</p>
 <h2 id="pros-and-cons-of-the-options">Pros and cons of the options</h2>
 <h3 id="option-1-skip-push-dry-run-flag">Option 1: <code>--skip-push</code> / <code>--dry-run</code> flag</h3>
 <p>A <code>ch</code> flag to suppress pushing during build and finalize.</p>
 <ul>
-<li>Good, because simple UX — single flag</li>
+<li>Good, because simple UX: a single flag</li>
 <li>Good, because zero registry-level configuration needed</li>
-<li>Bad, because <code>ch test</code> cannot pull intermediates that were not pushed — breaks the standard MR pipeline</li>
+<li>Bad, because <code>ch test</code> cannot pull intermediates that were not pushed, which breaks the standard MR pipeline</li>
 <li>Bad, because <code>ch finalize</code> needs platform images in the registry to assemble manifests</li>
 <li>Bad, because users must manually orchestrate partial builds to avoid pushing, losing the full pipeline validation</li>
 </ul>
@@ -2248,14 +2248,14 @@ ideal targets for age-based or pattern-based retention rules.</p>
 <ul>
 <li>Good, because declarative and version-controlled</li>
 <li>Good, because works across all CI providers via environment variable detection</li>
-<li>Bad, because same fundamental issue — <code>ch test</code>/<code>finalize</code> still need pushed intermediates</li>
+<li>Bad, because same fundamental issue: <code>ch test</code>/<code>finalize</code> still need pushed intermediates</li>
 <li>Bad, because introduces branch-awareness into ContainerHive's core, coupling it to CI semantics</li>
 <li>Bad, because per-branch behavior is hard to test and document</li>
 </ul>
 <h3 id="option-3-ci_finalize_default_branch_only-template-option">Option 3: <code>ci_finalize_default_branch_only</code> template option</h3>
 <p>A template option that adds branch conditions to the generated CI pipeline's finalize job.</p>
 <ul>
-<li>Good, because scoped to CI pipeline generation — no core changes</li>
+<li>Good, because scoped to CI pipeline generation, with no core changes</li>
 <li>Good, because preserves full MR pipeline validation (build + test still run)</li>
 <li>Bad, because only gates the finalize step, not the per-platform intermediate pushes from <code>ch build</code></li>
 <li>Bad, because it adds provider-specific condition logic to templates that someone must maintain per CI provider</li>
@@ -2263,13 +2263,13 @@ ideal targets for age-based or pattern-based retention rules.</p>
 </ul>
 <h3 id="option-4-document-retention-policies">Option 4: document retention policies</h3>
 <ul>
-<li>Good, because works with the existing push behavior — no pipeline breakage</li>
+<li>Good, because works with the existing push behavior, with no pipeline breakage</li>
 <li>Good, because addresses both snapshot images and cache accumulation</li>
-<li>Good, because registry-native — lifecycle management belongs in the registry, not the build tool</li>
+<li>Good, because registry-native: lifecycle management belongs in the registry, not the build tool</li>
 <li>Good, because applies uniformly across all registries and CI providers</li>
-<li>Good, because no code changes — docs-only, ships immediately</li>
+<li>Good, because no code changes: docs-only, ships immediately</li>
 <li>Bad, because requires user action to set up retention policies (not automatic out of the box)</li>
-<li>Bad, because registry-specific configuration varies — requires documentation per provider</li>
+<li>Bad, because registry-specific configuration varies, which requires documentation per provider</li>
 </ul>
 <h2 id="links">Links</h2>
 <ul>

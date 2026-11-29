@@ -2646,7 +2646,7 @@
 <tr>
 <td style="text-align: left;"><code>address</code></td>
 <td style="text-align: left;">string</td>
-<td style="text-align: left;">BuildKit daemon address (e.g. <code>tcp://127.0.0.1:8372</code>). Takes precedence over <code>$BUILDKIT_HOST</code> for <code>build</code>, <code>test</code> and <code>sbom</code>; leave it unset to use the environment variable. <code>ch wait</code> reads only <code>$BUILDKIT_HOST</code></td>
+<td style="text-align: left;">BuildKit daemon address (for example, <code>tcp://127.0.0.1:8372</code>). Takes precedence over <code>$BUILDKIT_HOST</code> for <code>build</code>, <code>test</code> and <code>sbom</code>; leave it unset to use the environment variable. <code>ch wait</code> reads only <code>$BUILDKIT_HOST</code></td>
 </tr>
 </tbody>
 </table>
@@ -2723,7 +2723,7 @@
 <tr>
 <td style="text-align: left;"><code>ref</code></td>
 <td style="text-align: left;">string</td>
-<td style="text-align: left;">Registry reference (e.g. <code>registry:5000/cache</code>)</td>
+<td style="text-align: left;">Registry reference (for example, <code>registry:5000/cache</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>insecure</code></td>
@@ -2748,12 +2748,12 @@
 <tr>
 <td style="text-align: left;"><code>cache_dir</code></td>
 <td style="text-align: left;">string</td>
-<td style="text-align: left;">Directory for the version cache. <code>ch</code> resolves relative paths against the project root. Overridden by the <code>CONTAINER_HIVE_CACHE_DIR</code> environment variable, which always wins. Defaults to the XDG cache directory (e.g. <code>~/.cache/containerhive</code> on Linux).</td>
+<td style="text-align: left;">Directory for the version cache. <code>ch</code> resolves relative paths against the project root. Overridden by the <code>CONTAINER_HIVE_CACHE_DIR</code> environment variable, which always wins. Defaults to the XDG cache directory (for example, <code>~/.cache/containerhive</code> on Linux).</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>version_cache_ttl</code></td>
 <td style="text-align: left;">string</td>
-<td style="text-align: left;">Default TTL for a cached lookup, as a Go duration (e.g. <code>6h</code>). Defaults to <code>1h</code>. A <code>tag_range</code>'s <code>source.ttl</code> overrides this per source.</td>
+<td style="text-align: left;">Default TTL for a cached lookup, as a Go duration (for example, <code>6h</code>). Defaults to <code>1h</code>. A <code>tag_range</code>'s <code>source.ttl</code> overrides this per source.</td>
 </tr>
 </tbody>
 </table>
@@ -2774,7 +2774,7 @@
 <tr>
 <td style="text-align: left;"><code>address</code></td>
 <td style="text-align: left;">string</td>
-<td style="text-align: left;">Registry address (e.g. <code>localhost:8500</code>)</td>
+<td style="text-align: left;">Registry address (for example, <code>localhost:8500</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -2893,8 +2893,8 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>ci_buildkit_version</code></td>
-<td style="text-align: left;"><em>(release series of the go.mod dependency, e.g. <code>v0.34</code>)</em></td>
-<td style="text-align: left;">BuildKit image tag. With a custom <code>ci_buildkit_image</code> and no version, <code>ch</code> uses the exact go.mod version (e.g. <code>v0.34.0</code>)</td>
+<td style="text-align: left;"><em>(release series of the go.mod dependency, for example, <code>v0.34</code>)</em></td>
+<td style="text-align: left;">BuildKit image tag. With a custom <code>ci_buildkit_image</code> and no version, <code>ch</code> uses the exact go.mod version (for example, <code>v0.34.0</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>ci_dind_image</code></td>
@@ -2939,7 +2939,7 @@
 <tr>
 <td style="text-align: left;"><code>ci_version_cache_dir</code></td>
 <td style="text-align: left;"><code>.ch-cache</code></td>
-<td style="text-align: left;">Cache directory for <code>tag_ranges</code> version lookups, relative to the project root — add it to <code>.gitignore</code></td>
+<td style="text-align: left;">Cache directory for <code>tag_ranges</code> version lookups, relative to the project root. Add it to <code>.gitignore</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>actions_checkout_version</code></td>
@@ -2980,7 +2980,7 @@
 </table>
 <p>User-provided values override built-in defaults.</p>
 <h3 id="lint"><code>lint</code></h3>
-<p>Configuration for <a href="../usage/cli.html#lint"><code>ch lint</code></a>, which runs <a href="https://github.com/hadolint/hadolint">hadolint</a> against plain Dockerfiles in the project. <code>ch lint</code> skips templated Dockerfiles (e.g. <code>Dockerfile.gotpl</code>) — hadolint cannot parse Go template syntax.</p>
+<p>Configuration for <a href="../usage/cli.html#lint"><code>ch lint</code></a>, which runs <a href="https://github.com/hadolint/hadolint">hadolint</a> against plain Dockerfiles in the project. <code>ch lint</code> skips templated Dockerfiles (for example, <code>Dockerfile.gotpl</code>) because hadolint cannot parse Go template syntax.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">lint</span><span class="p">:</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="nt">failure_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">warning</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="nt">ignored</span><span class="p">:</span>
@@ -3008,7 +3008,7 @@
 <tr>
 <td style="text-align: left;"><code>ignored</code></td>
 <td style="text-align: left;">string list</td>
-<td style="text-align: left;">Rule IDs to ignore (e.g. <code>DL3000</code>)</td>
+<td style="text-align: left;">Rule IDs to ignore (for example, <code>DL3000</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>trusted_registries</code></td>

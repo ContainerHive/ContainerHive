@@ -2477,12 +2477,12 @@
 </tr>
 </tbody>
 </table>
-<p>The <code>-build.</code> infix keeps suffixed tags unambiguous — <code>26.06-build.22</code> cannot be mistaken for a patch release <code>26.06.22</code>.</p>
+<p>The <code>-build.</code> infix keeps suffixed tags unambiguous: nobody can mistake <code>26.06-build.22</code> for a patch release <code>26.06.22</code>.</p>
 <p>This applies to:</p>
 <ul>
-<li>Platform-specific push tags (e.g. <code>1.0.0.linux-amd64-build.mr-42</code>)</li>
-<li>Multi-arch manifest tags created by <code>finalize</code> (e.g. <code>1.0.0-build.mr-42</code>)</li>
-<li>Semantic version aliases created by <code>finalize</code> (e.g. <code>1-build.mr-42</code>, <code>1.0-build.mr-42</code>)</li>
+<li>Platform-specific push tags (for example, <code>1.0.0.linux-amd64-build.mr-42</code>)</li>
+<li>Multi-arch manifest tags created by <code>finalize</code> (for example, <code>1.0.0-build.mr-42</code>)</li>
+<li>Semantic version aliases created by <code>finalize</code> (for example, <code>1-build.mr-42</code>, <code>1.0-build.mr-42</code>)</li>
 </ul>
 <h2 id="recommended-mrpr-workflow">Recommended MR/PR workflow</h2>
 <h3 id="1-build-with-a-build-id">1. Build with a build ID</h3>
@@ -2507,13 +2507,13 @@
 </span></code></pre></div>
 <p>This creates the clean <code>my-image:1.0.0</code> tag and aliases <code>my-image:1.0</code>, <code>my-image:1</code>.</p>
 <h3 id="dependencies-that-were-not-rebuilt">Dependencies that were not rebuilt</h3>
-<p>With <a href="change-detection.html">change detection</a>, a pipeline may skip a dependency. A skipped dependency has no <code>-build.&lt;id&gt;</code> tag, so dependent images pull its production tag (e.g. <code>base:1.0</code>) instead.</p>
+<p>With <a href="change-detection.html">change detection</a>, a pipeline may skip a dependency. A skipped dependency has no <code>-build.&lt;id&gt;</code> tag, so dependent images pull its production tag (for example, <code>base:1.0</code>) instead.</p>
 <h2 id="why-use-build-ids">Why use build IDs</h2>
 <p>Without build IDs, concurrent MR builds would overwrite each other's tags in the registry. Build IDs solve this by namespacing tags per MR:</p>
 <ul>
-<li><strong>MR 42</strong> pushes <code>1.0.0-build.mr-42</code> — safe to test and preview</li>
-<li><strong>MR 43</strong> pushes <code>1.0.0-build.mr-43</code> — doesn't conflict with MR 42</li>
-<li><strong>Main branch</strong> pushes <code>1.0.0</code> — the final, clean tag after merge</li>
+<li><strong>MR 42</strong> pushes <code>1.0.0-build.mr-42</code>, which is safe to test and preview</li>
+<li><strong>MR 43</strong> pushes <code>1.0.0-build.mr-43</code>, which doesn't conflict with MR 42</li>
+<li><strong>Main branch</strong> pushes <code>1.0.0</code>, the final, clean tag after merge</li>
 </ul>
 <h2 id="flag-placement">Flag placement</h2>
 <p><code>--build-id</code> is a global flag, placed before the subcommand:</p>
@@ -2524,9 +2524,9 @@
 </span></code></pre></div>
 <p>Use the same build ID across all commands in a single pipeline run to keep tags consistent.</p>
 <h2 id="cleanup">Cleanup</h2>
-<p>Build-ID suffixed images accumulate in the registry on every MR/PR run — even if the MR is never merged. Set up a
+<p>Build-ID suffixed images accumulate in the registry on every MR/PR run, even if the MR is never merged. Set up a
 retention policy to automatically clean up these snapshots after a few days. Tags containing <code>-build.</code> are safe to
-delete because production tags (e.g. <code>1.0.0</code>) never carry the <code>-build.</code> infix.</p>
+delete because production tags (for example, <code>1.0.0</code>) never carry the <code>-build.</code> infix.</p>
 <p>See <a href="registry-retention.html">Clean up registry images with retention policies</a> for per-provider setup instructions.</p>
 
 

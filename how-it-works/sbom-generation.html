@@ -2289,7 +2289,7 @@
 <h1 id="how-sbom-generation-works">How SBOM generation works</h1>
 <p>ContainerHive generates Software Bills of Materials (SBOMs) for built images using <a href="https://github.com/anchore/syft">Syft</a>.</p>
 <h2 id="approach">Approach</h2>
-<p>Syft is integrated as a Go library rather than invoked as an external tool. This means:</p>
+<p>ContainerHive integrates Syft as a Go library rather than invoking it as an external tool. This means:</p>
 <p><span style="display: block; text-align: center"><img alt="Kroki" src="kroki-generated-7b4b9d1a-86c9-336b-8e52-9d215af516ce.svg#only-light" /><img alt="Kroki" src="kroki-generated-eac615f6-adcf-373e-8572-a430674848b9.svg#only-dark" /></span></p>
 <ul>
 <li>No additional runtime dependencies or Docker-in-Docker setup needed.</li>
@@ -2297,7 +2297,7 @@
 <li>Operates directly on local OCI tar files produced during the build.</li>
 </ul>
 <h2 id="output-format">Output format</h2>
-<p>SBOMs are generated in <a href="https://cyclonedx.org/">CycloneDX</a> JSON format. Each image produces a <code>cyclonedx.json</code> file in its output directory.</p>
+<p><code>ch sbom</code> generates SBOMs in <a href="https://cyclonedx.org/">CycloneDX</a> JSON format. Each image produces a <code>cyclonedx.json</code> file in its output directory.</p>
 <h2 id="usage">Usage</h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ch<span class="w"> </span>sbom
 </span></code></pre></div>

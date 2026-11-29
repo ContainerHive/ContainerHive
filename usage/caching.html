@@ -2496,7 +2496,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>ref</code></td>
-<td style="text-align: left;">Registry reference for cache storage (e.g. <code>registry:5000/cache</code>)</td>
+<td style="text-align: left;">Registry reference for cache storage (for example, <code>registry:5000/cache</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>insecure</code></td>
@@ -2512,7 +2512,7 @@
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Cache retention</p>
-<p>Registry cache layers grow over time. Set up a retention policy on the cache repository (e.g. 3 weeks) to keep
+<p>Registry cache layers grow over time. Set up a retention policy on the cache repository (for example, 3 weeks) to keep
 recent layers while discarding stale ones. See <a href="registry-retention.html">Clean up registry images with retention policies</a>
 for per-provider setup instructions.</p>
 </div>
@@ -2523,7 +2523,7 @@ for per-provider setup instructions.</p>
 <li>BuildKit reuses matching layers, skipping the corresponding build steps.</li>
 <li>After building, BuildKit pushes all new layers to the cache backend.</li>
 </ol>
-<p>Caching operates in <code>max</code> mode, meaning BuildKit caches all intermediate layers — not just the final image layers. This maximizes cache hits for multi-stage builds.</p>
+<p>Caching operates in <code>max</code> mode, meaning BuildKit caches all intermediate layers, not just the final image layers. This maximizes cache hits for multi-stage builds.</p>
 <p>Cache errors are non-fatal. If the cache backend is unavailable, builds proceed without caching.</p>
 <h2 id="no-caching">No caching</h2>
 <p>Without a <code>cache</code> section in <code>hive.yml</code>, builds run without caching. This is fine for local development but not recommended for CI.</p>

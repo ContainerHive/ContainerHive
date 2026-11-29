@@ -2408,33 +2408,33 @@
 
 
 <h1 id="why-use-containerhive">Why use ContainerHive?</h1>
-<p>Whether you're an individual maintaining a personal image catalog or a platform team providing base and runtime images across an organization — once you manage more than a handful of container images, the "simple" approach stops working.</p>
+<p>You might be an individual maintaining a personal image catalog or a platform team providing base and runtime images across an organization. Either way, once you manage more than a handful of container images, the "simple" approach stops working.</p>
 <h2 id="where-it-comes-from">Where it comes from</h2>
-<p>ContainerHive grew out of <a href="https://github.com/timo-reymann/poc-container-image-manager">poc-container-image-manager</a>, a Python-based proof of concept that validated the core idea: declarative, YAML-driven image management with dependency resolution, templating, and CI generation. Being Python-based, it required a runtime and wasn't practical to distribute. ContainerHive is the production-grade successor, rewritten in Go as a single static binary with no dependencies beyond BuildKit.</p>
+<p>ContainerHive grew out of <a href="https://github.com/timo-reymann/poc-container-image-manager">poc-container-image-manager</a>, a Python-based proof of concept. It validated the core idea: declarative, YAML-driven image management with dependency resolution, templating, and CI generation. Being Python-based, it required a runtime and wasn't practical to distribute. ContainerHive is the production-grade successor, rewritten in Go as a single static binary with no dependencies beyond BuildKit.</p>
 <h2 id="who-is-this-for">Who is this for?</h2>
 <p>ContainerHive serves individuals and teams that maintain a set of container images. Think:</p>
 <ul>
-<li><strong>Base images</strong> — hardened OS layers with security policies, monitoring agents, and standard tooling baked in.</li>
-<li><strong>Runtime images</strong> — language-specific environments (Python, Node, Java, .NET) with approved versions, pre-installed dependencies, and consistent configuration.</li>
-<li><strong>Library images</strong> — shared middleware, databases, or service meshes packaged as internal images.</li>
+<li><strong>Base images</strong>: hardened OS layers with security policies, monitoring agents, and standard tooling baked in.</li>
+<li><strong>Runtime images</strong>: language-specific environments (Python, Node, Java, .NET) with approved versions, pre-installed dependencies, and consistent configuration.</li>
+<li><strong>Library images</strong>: shared middleware, databases, or service meshes packaged as internal images.</li>
 </ul>
-<p>These images form a dependency tree: runtime images depend on the base image, and variant images (e.g., <code>python:3.13-selenium</code>) layer on top of the runtime. When a base image changes, everything downstream needs to rebuild — in the right order.</p>
-<p>If you're building a single app image from a <code>Dockerfile</code>, you probably don't need ContainerHive. But once you're managing a catalog of 10, 50, or 200+ image/tag combinations with interdependencies, tagging conventions, multi-platform builds, and CI pipelines — that's where it shines.</p>
+<p>These images form a dependency tree: runtime images depend on the base image, and variant images (for example, <code>python:3.13-selenium</code>) layer on top of the runtime. When a base image changes, everything downstream needs to rebuild, in the right order.</p>
+<p>If you're building a single app image from a <code>Dockerfile</code>, you probably don't need ContainerHive. But once you're managing a catalog of 10, 50, or 200+ image/tag combinations with interdependencies, tagging conventions, multi-platform builds, and CI pipelines, that's where it shines.</p>
 <h2 id="a-well-known-pattern">A well-known pattern</h2>
-<p>The idea behind ContainerHive isn't new. Large organizations like Canonical, Chainguard, and Docker themselves manage their image catalogs through declarative definitions, dependency graphs, and automated pipelines. It's a proven pattern — but the tooling to do it has historically been internal, proprietary, or tightly coupled to a specific CI system.</p>
+<p>The idea behind ContainerHive isn't new. Large organizations like Canonical, Chainguard, and Docker themselves manage their image catalogs through declarative definitions, dependency graphs, and automated pipelines. It's a proven pattern, but the tooling to do it has historically been internal, proprietary, or tightly coupled to a specific CI system.</p>
 <p>ContainerHive brings this pattern to everyone as an open, CI-agnostic tool.</p>
 <h2 id="the-bash-script-trap">The bash script trap</h2>
 <p>It usually starts with a <code>build.sh</code> that calls <code>docker build</code> in a loop. Then someone adds tagging logic. Then caching flags. Then multi-platform support. Then dependency ordering because image B depends on image A. Before long, you have hundreds of lines of brittle shell scripts that:</p>
 <ul>
-<li><strong>Break silently</strong> when edge cases hit — whitespace in tags, failed pushes, partial builds.</li>
-<li><strong>Lack proper error handling</strong> — a failed build halfway through leaves your registry in an inconsistent state.</li>
+<li><strong>Break silently</strong> when edge cases hit: whitespace in tags, failed pushes, partial builds.</li>
+<li><strong>Lack proper error handling</strong>: a failed build halfway through leaves your registry in an inconsistent state.</li>
 <li><strong>Are impossible to test</strong> without actually running builds.</li>
 <li><strong>Drift between environments</strong> because every developer has a slightly different local version.</li>
-<li><strong>Can't reason about dependencies</strong> — you either build everything every time or maintain a fragile manual ordering.</li>
+<li><strong>Can't reason about dependencies</strong>: you either build everything every time or maintain a fragile manual ordering.</li>
 </ul>
 <p>Shell scripts are great glue, but they're the wrong abstraction for a build system with dependency graphs, caching strategies, and multi-platform coordination.</p>
 <h2 id="the-every-team-rolls-their-own-problem">The "every team rolls their own" problem</h2>
-<p>Without a shared tool, each team independently solves the same problems — and makes different trade-offs. You end up with:</p>
+<p>Without a shared tool, each team independently solves the same problems and makes different trade-offs. You end up with:</p>
 <ul>
 <li><strong>Duplicated effort</strong>: three teams, three custom build systems, three sets of bugs to maintain.</li>
 <li><strong>Inconsistent tagging</strong>: one team uses <code>latest</code>, another uses semver, another uses commit SHAs. Consumers can't rely on conventions.</li>
@@ -2442,7 +2442,7 @@
 <li><strong>Knowledge silos</strong>: when the person who wrote team A's build scripts leaves, nobody knows how it works.</li>
 <li><strong>Compliance gaps</strong>: teams apply SBOM generation and reproducibility inconsistently or not at all.</li>
 </ul>
-<p>The cost isn't just engineering time — it's organizational friction. Onboarding is slower, audits are harder, and every team carries maintenance burden for infrastructure that isn't their core product.</p>
+<p>The cost isn't just engineering time. It's organizational friction. Onboarding is slower, audits are harder, and every team carries maintenance burden for infrastructure that isn't their core product.</p>
 <h2 id="example-a-hierarchy-of-ci-images">Example: a hierarchy of CI images</h2>
 <p>Take a typical set of CI images. Every job in your pipelines runs in one of them, and they build on each other:</p>
 <table>
@@ -2530,14 +2530,14 @@
 <h2 id="what-containerhive-does-instead">What ContainerHive does instead</h2>
 <p>ContainerHive gives every team the same declarative workflow:</p>
 <ul>
-<li><strong>Image definitions in YAML</strong> — no imperative scripts, just data describing what you want.</li>
-<li><strong>Automatic dependency resolution</strong> — ContainerHive builds images in the right order based on their <code>FROM</code> relationships.</li>
-<li><strong>CI pipeline generation</strong> — GitLab CI, GitHub Actions, or custom templates, generated from the same source of truth.</li>
-<li><strong>Built-in caching</strong> — S3 or registry-backed caching works out of the box, and local and CI builds share it.</li>
-<li><strong>Testing lives next to the code</strong> — test definitions live side by side with your image definitions, and <code>ch generate</code> renders both together, so the build and its validation are always in sync.</li>
-<li><strong>SBOM generation</strong> — CycloneDX SBOMs for every image, every build, without extra tooling.</li>
-<li><strong>Single binary, no runtime</strong> — drop it into any environment. No Python, no Node, no dependencies beyond BuildKit.</li>
-<li><strong>Bring your own BuildKit</strong> — ContainerHive doesn't manage or bundle a container runtime. Point it at any BuildKit instance via <code>BUILDKIT_HOST</code> — whether that's a local daemon, a shared cluster service, or a sidecar container in a hardened Kubernetes environment with custom security policies and restricted privileges.</li>
+<li><strong>Image definitions in YAML</strong>: no imperative scripts, just data describing what you want.</li>
+<li><strong>Automatic dependency resolution</strong>: ContainerHive builds images in the right order based on their <code>FROM</code> relationships.</li>
+<li><strong>CI pipeline generation</strong>: GitLab CI, GitHub Actions, or custom templates, generated from the same source of truth.</li>
+<li><strong>Built-in caching</strong>: S3 or registry-backed caching works out of the box, and local and CI builds share it.</li>
+<li><strong>Testing lives next to the code</strong>: test definitions live side by side with your image definitions, and <code>ch generate</code> renders both together, so the build and its validation are always in sync.</li>
+<li><strong>SBOM generation</strong>: a CycloneDX SBOM for every image, every build, without extra tooling.</li>
+<li><strong>Single binary, no runtime</strong>: drop it into any environment. No Python, no Node, no dependencies beyond BuildKit.</li>
+<li><strong>Bring your own BuildKit</strong>: ContainerHive doesn't manage or bundle a container runtime. Point it at any BuildKit instance via <code>BUILDKIT_HOST</code>: a local daemon, a shared cluster service, or a sidecar container. That sidecar can run in a hardened Kubernetes environment with custom security policies and restricted privileges.</li>
 </ul>
 <p>Effort goes into building images, not building build systems.</p>
 

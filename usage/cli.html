@@ -2842,7 +2842,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>--log-level</code></td>
-<td style="text-align: left;">Log level (<code>debug</code>, <code>info</code>, <code>warn</code>, <code>error</code>) — sourced from <code>LOG_LEVEL</code> env (default: <code>info</code>)</td>
+<td style="text-align: left;">Log level (<code>debug</code>, <code>info</code>, <code>warn</code>, <code>error</code>). Sourced from <code>LOG_LEVEL</code> env (default: <code>info</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--generate</code>, <code>-g</code></td>
@@ -2850,7 +2850,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>--refresh-versions</code></td>
-<td style="text-align: left;">Ignore the <a href="../configuration/image.html#tag_ranges"><code>tag_ranges</code></a> version cache TTL and refetch every external version source — sourced from <code>CH_REFRESH_VERSIONS</code> env</td>
+<td style="text-align: left;">Ignore the <a href="../configuration/image.html#tag_ranges"><code>tag_ranges</code></a> version cache TTL and refetch every external version source. Sourced from <code>CH_REFRESH_VERSIONS</code> env</td>
 </tr>
 </tbody>
 </table>
@@ -2879,15 +2879,15 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>--platform</code></td>
-<td style="text-align: left;">Target platforms to build (e.g. <code>linux/amd64</code>). Selects within the platforms configured in <code>hive.yml</code>/<code>image.yml</code>; <code>ch</code> skips tags and variants that support none of them. A platform that nothing configures is an error</td>
+<td style="text-align: left;">Target platforms to build (for example, <code>linux/amd64</code>). Selects within the platforms configured in <code>hive.yml</code>/<code>image.yml</code>; <code>ch</code> skips tags and variants that support none of them. A platform that nothing configures is an error</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--max-shards</code></td>
-<td style="text-align: left;">Total number of shards to split work across — sourced from <code>CI_NODE_TOTAL</code> env (default: <code>1</code>)</td>
+<td style="text-align: left;">Total number of shards to split work across. Sourced from <code>CI_NODE_TOTAL</code> env (default: <code>1</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--current-shard</code></td>
-<td style="text-align: left;">This shard's 1-based index — sourced from <code>CI_NODE_INDEX</code> env (default: <code>1</code>)</td>
+<td style="text-align: left;">This shard's 1-based index. Sourced from <code>CI_NODE_INDEX</code> env (default: <code>1</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -2910,15 +2910,15 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>--platform</code></td>
-<td style="text-align: left;">Target platforms to test (e.g. <code>linux/amd64</code>). Selects within the configured platforms like <code>build --platform</code>; also applies to <code>--build</code></td>
+<td style="text-align: left;">Target platforms to test (for example, <code>linux/amd64</code>). Selects within the configured platforms like <code>build --platform</code>; also applies to <code>--build</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--max-shards</code></td>
-<td style="text-align: left;">Total number of shards to split work across — sourced from <code>CI_NODE_TOTAL</code> env (default: <code>1</code>)</td>
+<td style="text-align: left;">Total number of shards to split work across. Sourced from <code>CI_NODE_TOTAL</code> env (default: <code>1</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--current-shard</code></td>
-<td style="text-align: left;">This shard's 1-based index — sourced from <code>CI_NODE_INDEX</code> env (default: <code>1</code>)</td>
+<td style="text-align: left;">This shard's 1-based index. Sourced from <code>CI_NODE_INDEX</code> env (default: <code>1</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -2941,7 +2941,7 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><code>--platform</code></td>
-<td style="text-align: left;">Target platforms to generate SBOMs for (e.g. <code>linux/amd64</code>). Selects within the configured platforms like <code>build --platform</code></td>
+<td style="text-align: left;">Target platforms to generate SBOMs for (for example, <code>linux/amd64</code>). Selects within the configured platforms like <code>build --platform</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--workers</code></td>
@@ -2953,15 +2953,15 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>--max-shards</code></td>
-<td style="text-align: left;">Total number of shards to split work across — sourced from <code>CI_NODE_TOTAL</code> env (default: <code>1</code>)</td>
+<td style="text-align: left;">Total number of shards to split work across. Sourced from <code>CI_NODE_TOTAL</code> env (default: <code>1</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--current-shard</code></td>
-<td style="text-align: left;">This shard's 1-based index — sourced from <code>CI_NODE_INDEX</code> env (default: <code>1</code>)</td>
+<td style="text-align: left;">This shard's 1-based index. Sourced from <code>CI_NODE_INDEX</code> env (default: <code>1</code>)</td>
 </tr>
 </tbody>
 </table>
-<p>Generates CycloneDX JSON format SBOMs using <a href="https://github.com/anchore/syft">Syft</a> as a Go library. No external tooling required. See <a href="sharding.html">Sharding</a> for <code>--max-shards</code>/<code>--current-shard</code> — useful when many tags and variants push a single job's SBOM artifacts past a CI provider's size limit.</p>
+<p>Generates CycloneDX JSON format SBOMs using <a href="https://github.com/anchore/syft">Syft</a> as a Go library. No external tooling required. See <a href="sharding.html">Sharding</a> for <code>--max-shards</code>/<code>--current-shard</code>, which helps when many tags and variants push a single job's SBOM artifacts past a CI provider's size limit.</p>
 <h3 id="finalize"><code>finalize</code></h3>
 <p>Create multi-arch manifests and semantic version alias tags in the registry.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>ch<span class="w"> </span>finalize<span class="w"> </span><span class="o">[</span>image:tag<span class="w"> </span>patterns...<span class="o">]</span>
@@ -3043,7 +3043,7 @@
 </table>
 <p>Set exactly one of <code>--base</code> and <code>--files-from</code>. Like <code>graph</code>, the command reads the project source and does not expand <code>tag_ranges</code>. See <a href="change-detection.html">Build only changed images</a>.</p>
 <h3 id="lint"><code>lint</code></h3>
-<p>Lint Dockerfiles in the project with <a href="https://github.com/hadolint/hadolint">hadolint</a>. <code>ch</code> embeds the hadolint binary — no separate install required.</p>
+<p>Lint Dockerfiles in the project with <a href="https://github.com/hadolint/hadolint">hadolint</a>. <code>ch</code> embeds the hadolint binary, so you need no separate install.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>ch<span class="w"> </span>lint
 </span></code></pre></div>
 <table>
@@ -3064,7 +3064,7 @@
 </tr>
 </tbody>
 </table>
-<p>By default, <code>ch</code> prints findings to stdout in <code>path:line:column level code: message</code> format. It <strong>skips</strong> templated Dockerfiles (files with a templating extension such as <code>Dockerfile.gotpl</code>) — hadolint cannot parse Go template syntax — and logs a warning for each skipped file. It lints per-variant Dockerfiles alongside the parent image.</p>
+<p>By default, <code>ch</code> prints findings to stdout in <code>path:line:column level code: message</code> format. It <strong>skips</strong> templated Dockerfiles (files with a templating extension such as <code>Dockerfile.gotpl</code>), because hadolint cannot parse Go template syntax, and logs a warning for each skipped file. It lints per-variant Dockerfiles alongside the parent image.</p>
 <p>Configure hadolint behaviour with a <code>lint:</code> block in <code>hive.yml</code>. See <a href="../configuration/hive.html#lint">Hive configuration</a>.</p>
 <h4 id="output-formats">Output formats</h4>
 <p>You can pass one or more <code>--format</code> flags:</p>
@@ -3109,7 +3109,7 @@
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ch lint --format github-actions</span>
 </span></code></pre></div>
 <h5 id="codeclimatepath"><code>codeclimate=&lt;path&gt;</code></h5>
-<p>Writes a <a href="https://docs.gitlab.com/ee/ci/testing/code_quality.html">Code Climate</a>–compatible JSON report that GitLab CI can render inline on merge requests. Requires a path suffix (e.g., <code>codeclimate=gl-code-quality-report.json</code>). <code>ch</code> maps hadolint severities to Code Climate as follows:</p>
+<p>Writes a <a href="https://docs.gitlab.com/ee/ci/testing/code_quality.html">Code Climate</a>–compatible JSON report that GitLab CI can render inline on merge requests. Requires a path suffix (for example, <code>codeclimate=gl-code-quality-report.json</code>). <code>ch</code> maps hadolint severities to Code Climate as follows:</p>
 <table>
 <thead>
 <tr>
@@ -3145,7 +3145,7 @@
 </span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">    </span><span class="nt">reports</span><span class="p">:</span>
 </span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">      </span><span class="nt">codequality</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gl-code-quality-report.json</span>
 </span></code></pre></div>
-<p>Every parsed finding lands in the report — even ones below the failure threshold — so GitLab surfaces the full picture while the command's exit code still reflects the threshold.</p>
+<p>Every parsed finding lands in the report, even ones below the failure threshold, so GitLab surfaces the full picture while the command's exit code still reflects the threshold.</p>
 <h3 id="template-ci"><code>template ci</code></h3>
 <p>Generate CI pipeline configuration.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>ch<span class="w"> </span>template<span class="w"> </span>ci<span class="w"> </span>--provider<span class="w"> </span>&lt;provider&gt;<span class="w"> </span>--output<span class="w"> </span>&lt;path&gt;

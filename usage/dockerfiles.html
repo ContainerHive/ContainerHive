@@ -2503,8 +2503,8 @@
 <h2 id="plain-dockerfiles-versus-templates">Plain Dockerfiles versus templates</h2>
 <p>ContainerHive supports both plain Dockerfiles and Go template Dockerfiles:</p>
 <ul>
-<li><strong><code>Dockerfile</code></strong> — copied as-is. <code>ch</code> passes versions and build args as Docker <code>ARG</code>s.</li>
-<li><strong><code>Dockerfile.gotpl</code></strong> — rendered as a Go template before building. Has access to template variables and functions in addition to Docker <code>ARG</code>s.</li>
+<li><strong><code>Dockerfile</code></strong>: copied as-is. <code>ch</code> passes versions and build args as Docker <code>ARG</code>s.</li>
+<li><strong><code>Dockerfile.gotpl</code></strong>: rendered as a Go template before building. Has access to template variables and functions in addition to Docker <code>ARG</code>s.</li>
 </ul>
 <p>The <code>.gotpl</code> extension is optional. Use it only when you need Go template features like <code>resolve_base</code> or conditional logic. For most cases, plain Dockerfiles with <code>ARG</code> are sufficient.</p>
 <div class="admonition info">
@@ -2625,7 +2625,7 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><code>resolve_base "name" "tag"</code></td>
-<td style="text-align: left;">Produces <code>__hive__/name:tag</code> — use this instead of hardcoding <code>__hive__/</code> references</td>
+<td style="text-align: left;">Produces <code>__hive__/name:tag</code>. Use this instead of hardcoding <code>__hive__/</code> references</td>
 </tr>
 </tbody>
 </table>

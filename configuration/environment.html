@@ -2188,7 +2188,7 @@
 <tr>
 <td style="text-align: left;"><code>BUILDKIT_HOST</code></td>
 <td style="text-align: left;"><code>build</code>, <code>test</code>, <code>sbom</code>, <code>wait</code></td>
-<td style="text-align: left;">BuildKit daemon address. For <code>build</code>, <code>test</code> and <code>sbom</code> it is ignored when <code>buildkit.address</code> is set in <a href="hive.html#buildkit"><code>hive.yml</code></a>. <code>wait</code> reads only this variable.</td>
+<td style="text-align: left;">BuildKit daemon address. For <code>build</code>, <code>test</code>, and <code>sbom</code>, <code>buildkit.address</code> in <a href="hive.html#buildkit"><code>hive.yml</code></a> takes precedence over it. <code>wait</code> reads only this variable.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>DOCKER_HOST</code></td>

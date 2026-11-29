@@ -2385,10 +2385,10 @@
 </table>
 <h2 id="commands-that-support-filtering">Commands that support filtering</h2>
 <ul>
-<li><code>ch build</code> — build only matching images</li>
-<li><code>ch test</code> — test only matching images</li>
-<li><code>ch sbom</code> — generate SBOMs for matching images</li>
-<li><code>ch finalize</code> — create manifests for matching images</li>
+<li><code>ch build</code>: build only matching images</li>
+<li><code>ch test</code>: test only matching images</li>
+<li><code>ch sbom</code>: generate SBOMs for matching images</li>
+<li><code>ch finalize</code>: create manifests for matching images</li>
 </ul>
 <h2 id="examples">Examples</h2>
 <p>Build a single image:</p>
@@ -2409,11 +2409,11 @@
 </span></code></pre></div>
 <h2 id="matching-rules">Matching rules</h2>
 <ul>
-<li>If no filters are provided, all images and tags are processed.</li>
-<li>Image name matching is exact — no wildcards or glob patterns.</li>
-<li>Tag matching is exact — no wildcards or glob patterns.</li>
+<li>Without filters, <code>ch</code> processes all images and tags.</li>
+<li>Image name matching is exact: no wildcards or glob patterns.</li>
+<li>Tag matching is exact: no wildcards or glob patterns.</li>
 <li>Specifying only an image name matches all tags of that image.</li>
-<li>Multiple filters are combined with OR logic — an image:tag matches if it matches any filter.</li>
+<li><code>ch</code> combines multiple filters with OR logic: an image:tag matches if it matches any filter.</li>
 </ul>
 <h2 id="sharding">Sharding</h2>
 <p>Filters and <a href="sharding.html">sharding</a> compose: filters select which images and tags are in scope at all, and sharding partitions whatever remains across parallel CI jobs.</p>

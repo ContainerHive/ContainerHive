@@ -2467,7 +2467,7 @@
 <p>[!WARNING]
 The Chisel build backend is highly experimental, like the Nix build backend. Testing so far covers small sample images
 only. Real projects may hit behaviors the samples do not cover. Try it, and file feedback at
-<a href="https://github.com/ContainerHive/ContainerHive/issues">the issue tracker</a> — any feedback is welcome.</p>
+<a href="https://github.com/ContainerHive/ContainerHive/issues">the issue tracker</a>. Any feedback is welcome.</p>
 </blockquote>
 <p>Images in a ContainerHive project can define their filesystem with <a href="https://github.com/canonical/chisel">Chisel</a>
 instead of a Dockerfile. Chisel cuts minimal package slices from the Ubuntu archives (see
@@ -2512,16 +2512,16 @@ schema for the cut specification. Reference it directly at
 --ignore</code>. See the <a href="https://github.com/canonical/chisel">cut command reference</a>.</p>
 <blockquote>
 <p>[!NOTE]
-A common naming collision: Chisel itself also has a <code>chisel.yaml</code> — the release manifest inside a
+A common naming collision: Chisel itself also has a <code>chisel.yaml</code>: the release manifest inside a
 chisel-releases checkout. The two formats have nothing in common. ContainerHive's <code>chisel.yaml</code> is a cut specification that drives
 the build; the release manifest lives inside the release checkout that <code>chisel cut</code> consumes.</p>
 </blockquote>
 <h2 id="release-sources">Release sources</h2>
 <p>The release supports two forms:</p>
 <ul>
-<li><strong>A branch name</strong> — <code>release: ubuntu-24.04</code> clones the named branch of <code>canonical/chisel-releases</code>. The build
+<li><strong>A branch name</strong>: <code>release: ubuntu-24.04</code> clones the named branch of <code>canonical/chisel-releases</code>. The build
   tracks the branch head, like Chisel's own release fetch.</li>
-<li><strong>A git mapping</strong> — for pinned and custom releases:</li>
+<li><strong>A git mapping</strong>: for pinned and custom releases:</li>
 </ul>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">release</span><span class="p">:</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">git</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/canonical/chisel-releases</span>
@@ -2532,12 +2532,12 @@ the build; the release manifest lives inside the release checkout that <code>chi
 <blockquote>
 <p>[!TIP]
 Rebuilds fetch the release checkout incrementally from a cached clone, so an unchanged release skips the checkout
-and the deb downloads. The git path also works offline once the clone and the deb cache are warm, and it avoids
+and the deb downloads. The git path also works offline once the clone and the deb cache are warm. It also avoids
 the HTTP check that Chisel's built-in release fetch makes on every run.</p>
 </blockquote>
 <h2 id="custom-slice-definitions">Custom slice definitions</h2>
 <p>An optional <code>slices/</code> folder next to the cut specification holds custom slice definitions in the
-<a href="https://github.com/canonical/chisel-releases">chisel-releases format</a> — one YAML per package, with <code>package:</code>,
+<a href="https://github.com/canonical/chisel-releases">chisel-releases format</a>: one YAML per package, with <code>package:</code>,
 <code>slices:</code>, and the <code>contents</code> paths. The build overlays the folder on the resolved release before the cut, so the
 new packages resolve like release definitions:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>images/hello/
@@ -2603,10 +2603,10 @@ variant:</p>
 </span></code></pre></div>
 <p>The value takes three forms:</p>
 <ul>
-<li><code>__hive__/&lt;name&gt;:&lt;tag&gt;</code> — another image of the project. ContainerHive resolves it from the local build cache like
+<li><code>__hive__/&lt;name&gt;:&lt;tag&gt;</code>: another image of the project. ContainerHive resolves it from the local build cache like
   a Dockerfile dependency; CI resolves it from the registry. The build order derives from the reference; an
   explicit <code>depends_on</code> is not required.</li>
-<li><code>__hive_parent__</code> — the variant placeholder. Only valid inside a variant: it resolves to the base tag
+<li><code>__hive_parent__</code>: the variant placeholder. Only valid inside a variant: it resolves to the base tag
   <code>__hive__/&lt;name&gt;:&lt;tag&gt;</code> of the same image.</li>
 <li>Any other value is a plain image reference, for example <code>ubuntu:22.04</code>. It resolves through the registry and is
   digest-pinned like the builder image.</li>
@@ -2624,10 +2624,10 @@ downloaded <code>.deb</code> packages. Set <code>cache: false</code> to opt out 
 </span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">  </span><span class="nt">cache</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 </span></code></pre></div>
 <p>The default is on. The cache lives inside one BuildKit daemon. A fresh daemon starts cold, and the registry or S3
-build cache does not carry it — the images themselves are what the build cache stores. The cache grows with the
+build cache does not carry it: the images themselves are what the build cache stores. The cache grows with the
 deb churn of the archive; prune the <code>hive-chisel-cache</code> mount when it grows too large.</p>
 <h2 id="static-rootfs-files">Static rootfs files</h2>
-<p>A <code>rootfs/</code> directory next to the cut specification contributes static image content — files chisel cannot know, like
+<p>A <code>rootfs/</code> directory next to the cut specification contributes static image content: files chisel cannot know, like
 configuration files. The build assembles the filesystem in this order:</p>
 <ol>
 <li>The parent rootfs (when you set <code>chisel.parent</code>).</li>

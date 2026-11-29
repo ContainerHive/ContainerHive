@@ -2552,8 +2552,8 @@
 </span></code></pre></div>
 <p>This does two things:</p>
 <ol>
-<li><strong>Creates manifests</strong> — For each image and tag, creates an OCI image index referencing all platform-specific images.</li>
-<li><strong>Creates semantic version aliases</strong> — Generates shorter version tags that point to the full version manifest.</li>
+<li><strong>Creates manifests</strong>: for each image and tag, creates an OCI image index referencing all platform-specific images.</li>
+<li><strong>Creates semantic version aliases</strong>: generates shorter version tags that point to the full version manifest.</li>
 </ol>
 <h3 id="semantic-version-aliases">Semantic version aliases</h3>
 <p>If your tags follow semantic versioning, <code>finalize</code> automatically creates alias tags pointing to the highest matching version:</p>
@@ -2586,10 +2586,10 @@
 <p>When multiple tags compete for the same alias, the highest version wins. For example, if you build tags <code>1.2.3</code> and <code>1.3.0</code>, the alias <code>1</code> points to <code>1.3.0</code>.</p>
 <h3 id="supported-version-formats">Supported version formats</h3>
 <ul>
-<li><code>1.2.3</code> — standard semver</li>
-<li><code>v1.2.3</code> — with prefix (preserved in aliases)</li>
-<li><code>1.2.3.4</code> — four-component versions</li>
-<li><code>1.2.3-alpine</code> — with suffix (preserved in aliases)</li>
+<li><code>1.2.3</code>: standard semver</li>
+<li><code>v1.2.3</code>: with prefix (preserved in aliases)</li>
+<li><code>1.2.3.4</code>: four-component versions</li>
+<li><code>1.2.3-alpine</code>: with suffix (preserved in aliases)</li>
 </ul>
 <h3 id="filtering">Filtering</h3>
 <p>You can finalize specific images or tags:</p>

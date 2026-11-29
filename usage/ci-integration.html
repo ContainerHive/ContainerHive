@@ -2957,7 +2957,7 @@ YAML by hand.</p>
 <li>For each image, the pipeline includes jobs for building (per-platform), creating multi-arch manifests, and running
    tests.</li>
 <li>If an image has a <code>latest_alias</code> configured, the highest semantic version tag is automatically retagged as the
-   specified alias (e.g., <code>latest</code>, <code>stable</code>).</li>
+   specified alias (for example, <code>latest</code>, <code>stable</code>).</li>
 <li>The generated pipeline references the ContainerHive container image to run all commands.</li>
 <li>Before builds, hadolint lints the Dockerfiles (enabled by default). Lint failures gate the build stage.</li>
 <li>After successful builds, the pipeline generates an HTML and JSON report and publishes it to GitHub Pages or GitLab Pages.</li>
@@ -2973,7 +2973,7 @@ YAML by hand.</p>
 <tbody>
 <tr>
 <td style="text-align: left;"><code>--provider</code></td>
-<td style="text-align: left;">CI provider (<code>gitlab</code> or <code>github</code>) — required</td>
+<td style="text-align: left;">CI provider (<code>gitlab</code> or <code>github</code>), required</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--output</code></td>
@@ -3015,7 +3015,7 @@ destination can use values from the project:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ch<span class="w"> </span>template<span class="w"> </span>custom<span class="w"> </span>--template<span class="w"> </span>image.gotpl<span class="w"> </span>--output<span class="w"> </span><span class="s1">'foo/{{ .Image.Name }}.yml'</span>
 </span></code></pre></div>
 <p>When the output path references <code>.Image</code>, <code>ch</code> renders the template once per image and writes one file per
-image — <code>.Image</code> refers to the current image in both the output path and the template content. Without
+image. <code>.Image</code> refers to the current image in both the output path and the template content. Without
 <code>.Image</code>, a single render writes a single file (and <code>.Image</code> is not available in the content). <code>ch</code> creates missing parent
 directories in the output path automatically.</p>
 <h3 id="template-context">Template context</h3>
@@ -3072,22 +3072,22 @@ directories in the output path automatically.</p>
 <tr>
 <td style="text-align: left;"><code>Command</code></td>
 <td style="text-align: left;">string</td>
-<td style="text-align: left;">The <code>ch template ci</code> command line — only set by <code>template ci</code>, empty in custom templates</td>
+<td style="text-align: left;">The <code>ch template ci</code> command line. Only set by <code>template ci</code>, empty in custom templates</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>Version</code></td>
 <td style="text-align: left;">string</td>
-<td style="text-align: left;"><code>ch</code> version used in CI templates — only set by <code>template ci</code></td>
+<td style="text-align: left;"><code>ch</code> version used in CI templates. Only set by <code>template ci</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>ImageName</code></td>
 <td style="text-align: left;">string</td>
-<td style="text-align: left;">Container image name for <code>ch</code> — only set by <code>template ci</code></td>
+<td style="text-align: left;">Container image name for <code>ch</code>. Only set by <code>template ci</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>ProjectPath</code></td>
 <td style="text-align: left;">string</td>
-<td style="text-align: left;"><code>--project</code> value when it is not <code>.</code> — only set by <code>template ci</code></td>
+<td style="text-align: left;"><code>--project</code> value when it is not <code>.</code>. Only set by <code>template ci</code></td>
 </tr>
 </tbody>
 </table>
@@ -3139,7 +3139,7 @@ directories in the output path automatically.</p>
 <tr>
 <td style="text-align: left;"><code>ShardUnits</code></td>
 <td style="text-align: left;">int</td>
-<td style="text-align: left;">Number of shard units (base + variant tags) — the useful max</td>
+<td style="text-align: left;">Number of shard units (base + variant tags), the useful max</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>BuildShards</code></td>
@@ -3176,7 +3176,7 @@ directories in the output path automatically.</p>
 <tr>
 <td style="text-align: left;"><code>Config.RegistryHost()</code></td>
 <td style="text-align: left;">string</td>
-<td style="text-align: left;">Registry hostname without path (e.g. <code>docker.io/timoreymann</code> → <code>docker.io</code>)</td>
+<td style="text-align: left;">Registry hostname without path (for example, <code>docker.io/timoreymann</code> → <code>docker.io</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>Config.Cache.Type</code></td>
@@ -3206,7 +3206,7 @@ directories in the output path automatically.</p>
 <tr>
 <td style="text-align: left;"><code>Config.Cache.SecretAccessKey</code></td>
 <td style="text-align: left;">string</td>
-<td style="text-align: left;">S3 secret access key — available, but avoid rendering it into committed files</td>
+<td style="text-align: left;">S3 secret access key. Available, but avoid rendering it into committed files</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>Config.Cache.UsePathStyle</code></td>
@@ -3216,7 +3216,7 @@ directories in the output path automatically.</p>
 <tr>
 <td style="text-align: left;"><code>Config.Cache.Ref</code></td>
 <td style="text-align: left;">string</td>
-<td style="text-align: left;">Registry cache ref (e.g. <code>registry:5000/cache</code>)</td>
+<td style="text-align: left;">Registry cache ref (for example, <code>registry:5000/cache</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>Config.Cache.Insecure</code></td>
@@ -3227,7 +3227,7 @@ directories in the output path automatically.</p>
 </table>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><code>Config.Registry</code> and <code>Config.Cache</code> are pointers and render as <code>&lt;no value&gt;</code> when unset — guard with
+<p><code>Config.Registry</code> and <code>Config.Cache</code> are pointers and render as <code>&lt;no value&gt;</code> when unset. Guard with
 <code>{{ with .Config.Cache }}...{{ end }}</code>. <code>Registry.DockerMediaTypes</code> is a tri-state: unset means auto-detect.</p>
 </div>
 <p>The context also provides helper methods, callable like functions:</p>
@@ -3277,15 +3277,15 @@ directories in the output path automatically.</p>
 </tr>
 <tr>
 <td style="text-align: left;"><code>platform_dir(platform)</code></td>
-<td style="text-align: left;">Returns the <code>dist/</code> directory name of a platform, e.g. <code>linux-amd64</code> for <code>amd64</code></td>
+<td style="text-align: left;">Returns the <code>dist/</code> directory name of a platform, for example, <code>linux-amd64</code> for <code>amd64</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>platform_arch(platform)</code></td>
-<td style="text-align: left;">Returns the architecture of a platform, e.g. <code>arm64</code> for <code>linux/arm64/v8</code></td>
+<td style="text-align: left;">Returns the architecture of a platform, for example, <code>arm64</code> for <code>linux/arm64/v8</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>read_file(path)</code></td>
-<td style="text-align: left;">Returns the content of a file, or an empty string for an empty path — e.g. <code>{{ .Image.ReadmePath \| read_file }}</code>. Fails if the file does not exist</td>
+<td style="text-align: left;">Returns the content of a file, or an empty string for an empty path, for example <code>{{ .Image.ReadmePath \| read_file }}</code>. Fails if the file does not exist</td>
 </tr>
 </tbody>
 </table>
@@ -3323,8 +3323,8 @@ directory take precedence over the built-in ones.</p>
 <p>By default, the generated CI pipeline includes a <code>report</code> job that runs after all build jobs complete. This job
 generates:</p>
 <ul>
-<li><code>dist/report.html</code> — Interactive HTML report with image details, tags, platforms, and SBOM data</li>
-<li><code>dist/report.json</code> — Machine-readable JSON report</li>
+<li><code>dist/report.html</code>: interactive HTML report with image details, tags, platforms, and SBOM data</li>
+<li><code>dist/report.json</code>: machine-readable JSON report</li>
 </ul>
 <h3 id="github-pages">GitHub Pages</h3>
 <p>The HTML report is automatically deployed to GitHub Pages. Your repository must have Pages enabled in settings with the
@@ -3346,7 +3346,7 @@ artifact that GitLab renders inline on merge requests. The report uses the <code
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ch<span class="w"> </span>lint<span class="w"> </span>--format<span class="w"> </span>github-actions
 </span></code></pre></div>
 <p>Lint failures still cause the job to fail and gate subsequent build jobs. Without the <code>--format</code> flag, findings only
-appear in the workflow log — using <code>--format github-actions</code> makes them visible on the changed lines in the PR.</p>
+appear in the workflow log. Using <code>--format github-actions</code> makes them visible on the changed lines in the PR.</p>
 <h3 id="disabling-linting">Disabling linting</h3>
 <p>To turn off the lint job entirely, set <code>ci_lint</code> to <code>false</code> in your <code>hive.yml</code>:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nt">template_options</span><span class="p">:</span>
@@ -3355,7 +3355,7 @@ appear in the workflow log — using <code>--format github-actions</code> makes 
 <h2 id="reducing-sbom-size">Reducing SBOM size</h2>
 <p>Syft attaches CPEs to every component by default, which is a meaningful contributor to SBOM size on images with
 many packages. Set <code>ci_sbom_generate_cpes</code> to <code>false</code> to pass <code>--no-cpe</code> to <code>ch sbom</code> in the generated GitLab CI
-pipeline, trading CPE-based vulnerability matching for a smaller artifact — useful if you're running into GitLab's
+pipeline, trading CPE-based vulnerability matching for a smaller artifact. This helps if you're running into GitLab's
 SBOM artifact size limits:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">template_options</span><span class="p">:</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="nt">ci_sbom_generate_cpes</span><span class="p">:</span><span class="w"> </span><span class="s">"false"</span>
@@ -3408,8 +3408,8 @@ It does not start on GitHub-hosted runners, because they restrict unprivileged u
 <code>ci_buildkit_image</code> and <code>ci_buildkit_version</code> to pin another one, for example the upstream <code>moby/buildkit</code>.</p>
 <h2 id="sharding-build-and-test-jobs">Sharding build and test jobs</h2>
 <p>For GitLab CI, <code>ci_build_shards</code> and <code>ci_test_shards</code> set an upper bound on <code>parallel: N</code> for each build/test job. <code>ch</code> caps the
-actual value per image at the number of shard units (base + variant tags) that image has, so images with fewer
-tags than the configured value never spawn empty jobs that no-op. See <a href="sharding.html">Split work across shards</a> for the
+actual value per image at the number of shard units (base + variant tags) that image has. Images with fewer
+tags than the configured value therefore never spawn empty jobs that no-op. See <a href="sharding.html">Split work across shards</a> for the
 full picture; you set the template option the same way as <code>ci_lint</code> earlier on this page:</p>
 <p>Generated build and test jobs run once per platform and pass <code>--platform</code> to <code>ch</code>, which skips tags and variants that do
 not support that platform (see <a href="multi-platform.html#selecting-platforms-with-platform">Selecting platforms</a>).
@@ -3426,7 +3426,7 @@ tags. <code>&lt;platform&gt;</code> is the platform with <code>linux/</code> dro
 </span></code></pre></div>
 <h2 id="registry-retention">Registry retention</h2>
 <p>Every generated pipeline pushes per-platform intermediate images into the registry, and with <code>--build-id</code> also snapshot
-manifests and aliases. These accumulate over time — even for MRs that are never merged. Since <code>ch test</code> and
+manifests and aliases. These accumulate over time, even for MRs that are never merged. Since <code>ch test</code> and
 <code>ch finalize</code> need to pull these images, skipping pushes is not an option. Instead, configure a registry-level
 retention policy to automatically clean up snapshot images after a few days.</p>
 <p>See <a href="registry-retention.html">Clean up registry images with retention policies</a> for per-provider setup instructions.</p>
