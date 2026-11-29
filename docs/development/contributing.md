@@ -9,10 +9,10 @@ describe the pull request flow, required quality standards, and the AI-generated
 ContainerHive currently has a single maintainer: Timo Reymann. To keep reviews, releases, and urgent fixes going even
 when that one person is unavailable, additional maintainers are welcome.
 
-You do not take over the project: responsibilities and expectations are discussed before anything is assigned to you.
+You do not take over the project: you and the maintainer discuss responsibilities and expectations before you take anything on.
 Shared ownership is the goal, not a handover.
 
-If you are interested, reach out to [oss@timo-reymann.de](mailto:oss@timo-reymann.de) to talk details.
+If this interests you, reach out to [oss@timo-reymann.de](mailto:oss@timo-reymann.de) to talk details.
 
 ## What maintainers work on
 
