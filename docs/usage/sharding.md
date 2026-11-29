@@ -2,15 +2,15 @@
 
 `ch build`, `ch sbom` and `ch test` can split the images and tags they process across a fixed number of CI jobs, so a large project can build, generate SBOMs, and test in parallel instead of one long serial job.
 
-Generated CI also creates a separate test job for each configured platform. `ci_test_shards` applies to each platform job, so test parallelism scales with both the number of platforms and the configured shard count. Each job tests only its platform; GitHub Actions uses a matching native runner, while GitLab jobs extend `.test-<arch>` bases that can be assigned architecture-specific runner tags.
+Generated CI also creates a separate test job for each configured platform. `ci_test_shards` applies to each platform job, so test parallelism scales with both the number of platforms and the configured shard count. Each job tests only its platform; GitHub Actions uses a matching native runner, while GitLab jobs extend `.test-<arch>` bases that you can assign architecture-specific runner tags to.
 
 The main motivation is GitLab.com's SaaS limits on SBOM report artifacts: **10 MB per file, 20 MB per job**. A single build job today uploads the CycloneDX SBOM of every tag and variant of an image, so an image with many tags or variants can push the job over that budget — and the job is also slower because all of that work runs serially. Splitting one job into several `parallel:` instances, each owning a disjoint slice of the tags, keeps every job under the artifact ceiling and cuts wall-clock time on variant-heavy images.
 
 ## Shard unit
 
-Every base tag and every variant tag is its own shard unit, addressed by the image and the exact tag name. This is deliberately fine-grained: an image with 20 variants of one base tag needs to split at the variant level, not the base-tag level, or a single job would still hold all 20 SBOMs.
+Every base tag and every variant tag is its own shard unit. The image and the exact tag name address it. This is deliberately fine-grained: an image with 20 variants of one base tag needs to split at the variant level, not the base-tag level, or a single job would still hold all 20 SBOMs.
 
-One rule follows from this: a variant's Dockerfile is `FROM` its own base tag (e.g. `dotnet:8.0-node` is `FROM __hive__/dotnet:8.0`), and that dependency is invisible to ContainerHive's dependency graph because it's a same-image reference. So **a shard that owns a variant also builds that variant's base tag**, even if the base isn't assigned to it by exact match. The base may therefore be built redundantly by more than one shard — cheap, since BuildKit caches it and the resulting push is content-identical — while `ch sbom` and `ch test` still gate on exact tag ownership, so SBOM output stays strictly disjoint across shards. That disjointness is what the per-job artifact budget depends on.
+One rule follows from this: a variant's Dockerfile is `FROM` its own base tag (e.g. `dotnet:8.0-node` is `FROM __hive__/dotnet:8.0`), and that dependency is invisible to ContainerHive's dependency graph because it's a same-image reference. So **a shard that owns a variant also builds that variant's base tag**, even if the base isn't assigned to it by exact match. More than one shard may therefore build the base redundantly — cheap, since BuildKit caches it and the resulting push is content-identical — while `ch sbom` and `ch test` still gate on exact tag ownership, so SBOM output stays strictly disjoint across shards. That disjointness is what the per-job artifact budget depends on.
 
 ## Flags
 
@@ -48,11 +48,11 @@ ch template ci --provider gitlab --output .gitlab-ci.yml --image-name <your-imag
 
 ## Cross-image dependencies
 
-A project with `__hive__/` references between *different* images (not the same-image base/variant case above) needs the dependency image fully built and pushed before a dependent shard starts, since a missing local tar falls back to a registry pull. The generated GitLab pipeline already stages this correctly — each build job depends on the `manifest-<image>` job of its dependencies — so this is only a concern for hand-rolled pipelines. Enabling sharding on a project with such dependencies logs a warning rather than failing, since the registry fallback is a legitimate (if slower) path.
+A project with `__hive__/` references between *different* images (not the same-image base/variant case described earlier) needs the dependency image fully built and pushed before a dependent shard starts, since a missing local tar falls back to a registry pull. The generated GitLab pipeline already stages this correctly — each build job depends on the `manifest-<image>` job of its dependencies — so this is only a concern for hand-rolled pipelines. Enabling sharding on a project with such dependencies logs a warning rather than failing, since the registry fallback is a legitimate (if slower) path.
 
 ## Zero-unit shards
 
-More shards than units is a normal, supported configuration — for example `ci_build_shards: 10` on a project with a single image. When using the generated GitLab pipeline, `ci_build_shards` / `ci_test_shards` are capped per image to the number of shard units that image has, so over-provisioned shards only arise in hand-rolled pipelines.
+More shards than units is a normal, supported configuration — for example `ci_build_shards: 10` on a project with a single image. When using the generated GitLab pipeline, ContainerHive caps `ci_build_shards` / `ci_test_shards` per image at the number of shard units that image has, so over-provisioned shards only arise in hand-rolled pipelines.
 
 In a hand-rolled pipeline (or any pipeline setting `CI_NODE_TOTAL` directly), assignment is modulo round-robin over a canonically sorted unit list, so a single unit always lands in shard 1 and shards 2 through 10 simply own nothing. A shard that owns nothing logs `"Nothing to do for this shard"` and exits `0`, so an over-provisioned shard count never fails the pipeline.
 
