@@ -10,7 +10,7 @@ ContainerHive pushes images on every CI run because downstream steps depend on t
 
 1. `ch build` pushes per-platform intermediate images so `ch test` can pull them back for validation.
 2. `ch finalize` creates multi-arch manifests and pushes semantic version aliases.
-3. With `--build-id`, all tags are suffixed with `-build.<id>` (e.g. `1.0.0-build.mr-42`), so each MR/PR run leaves
+3. With `--build-id`, every tag gets the suffix `-build.<id>` (e.g. `1.0.0-build.mr-42`), so each MR/PR run leaves
    permanent, distinct tags behind — even if the MR is never merged.
 
 Because skipping these pushes would break the test and finalize steps, the recommended approach is to configure
@@ -30,7 +30,7 @@ retention policies on the registry itself to automatically clean up images after
 To target snapshot images for cleanup without touching production tags, match tags containing `-build.` as the
 infix — for example `*-build.*` — or filter by image name pattern.
 
-## Recommended retention windows
+## Recommended retention periods
 
 | Category                     | Retention         | Rationale                                                       |
 |:-----------------------------|:------------------|:----------------------------------------------------------------|
@@ -115,11 +115,11 @@ jobs:
    a [personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
    (classic) with the `delete:packages` scope — or a fine-grained token with `packages: write` on the target org.
 2. Store it as a repository secret named `DELETE_PACKAGES_TOKEN`.
-3. Add the workflow above to `.github/workflows/cleanup.yml` and adjust `org-name` and `image-name` as needed.
+3. Add the preceding workflow to `.github/workflows/cleanup.yml` and adjust `org-name` and `image-name` as needed.
 
 !!! warning "Permissions required"
-The built-in `GITHUB_TOKEN` does not have permission to delete packages. A PAT or a fine-grained token
-with `packages: write` is required. The `org-name` field is only needed for organization-owned registries —
+The built-in `GITHUB_TOKEN` does not have permission to delete packages. You need a PAT or a fine-grained token
+with `packages: write`. Only organization-owned registries need the `org-name` field —
 remove it for user accounts.
 
 ### Amazon Elastic Container Registry (ECR)
@@ -164,7 +164,7 @@ that automatically expire images. Create a lifecycle policy JSON file matching t
 }
 ```
 
-Apply it with the AWS CLI:
+Apply it with the AWS command-line tool:
 
 ```bash
 aws ecr put-lifecycle-policy \
@@ -210,7 +210,7 @@ curl -X DELETE \
 
 For a ready-made solution, consider the
 [docker-hub-delete-tags](https://github.com/lostutils/docker-hub-delete-tags) action or similar community tools
-that support regex-based tag deletion.
+that support regular-expression-based tag deletion.
 
 !!! warning "Rate limits"
     Docker Hub API rate limits apply. For projects with many tags, batch deletions and space your API calls
@@ -222,7 +222,7 @@ For self-hosted OCI registries (zot, Distribution, Quay, JFrog Artifactory, etc.
 management API or a scheduled job that iterates tags and deletes those matching your snapshot pattern.
 
 If you use BuildKit with a registry cache backend (configured via `cache.ref` in `hive.yml`), the cache repository
-will also grow over time. Set up a separate, longer-lived retention policy (e.g. 3 weeks) on the cache repository
+also grows over time. Set up a separate, longer-lived retention policy (e.g. 3 weeks) on the cache repository
 to keep recent layers while discarding stale ones.
 
 ## Links
