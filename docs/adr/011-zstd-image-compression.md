@@ -36,8 +36,9 @@ so the pushed image and the tar in `dist/` compress identically. `force-compress
 the build reuses from a gzip parent image or cache; without it those layers would stay gzip and the image
 would mix compression algorithms.
 
-ContainerHive rejects `compression: zstd` with an explicit `docker_media_types: true`. BuildKit validates
-the same rule (`compression=zstd` conflicts with `oci-mediatypes=false`). The Docker Hub auto-detect path
+ContainerHive rejects `compression: zstd` with an explicit `docker_media_types: true`. This is a project
+policy: Docker-scheme media types define gzip layers only, so the combination cannot produce a valid image
+for consumers of that scheme. BuildKit does not enforce it for zstd. The Docker Hub auto-detect path
 degrades `zstd` to gzip with a warning instead of failing, so a project that does not target Docker Hub
 media types explicitly still builds.
 
