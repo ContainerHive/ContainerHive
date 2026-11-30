@@ -1,3 +1,17 @@
+## [2.1.0](https://github.com/ContainerHive/ContainerHive/compare/v2.0.2...v2.1.0) (2026-11-30)
+
+### Features
+
+* apply registry.compression to local builds without a registry ([cd9a3ab](https://github.com/ContainerHive/ContainerHive/commit/cd9a3ab42d38a7f9d2e006ed1ea1acb27926535b))
+* fail ch test early when the daemon cannot store zstd layers ([40c5b62](https://github.com/ContainerHive/ContainerHive/commit/40c5b62b0b06bf21708d5d2a977f6581fc16d805))
+* opt-in zstd layer compression for pushed images ([b5fb636](https://github.com/ContainerHive/ContainerHive/commit/b5fb6361583dd29dbe6e5bc3cc7b5314b9e2effe))
+* warn when Docker Hub auto-detect downgrades zstd to gzip ([1fd87cd](https://github.com/ContainerHive/ContainerHive/commit/1fd87cd5d495e5cdbbaeaed83b56b2711b3b8549))
+
+### Bug Fixes
+
+* **cli:** gate ch test on the resolved layer compression ([4217dfb](https://github.com/ContainerHive/ContainerHive/commit/4217dfbd0d6b2d95aa0e2f285f985e7199179ec0))
+* **docs:** quote ADR 011 id so YAML does not read it as octal ([6854227](https://github.com/ContainerHive/ContainerHive/commit/68542270cc7fd2e5c92f4aaeea86e8dbc4f8b487))
+
 ## [2.0.2](https://github.com/ContainerHive/ContainerHive/compare/v2.0.1...v2.0.2) (2026-11-30)
 
 ### Bug Fixes
