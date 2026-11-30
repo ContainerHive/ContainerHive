@@ -51,3 +51,4 @@ zot
 [Rr]eymann
 [Rr]ootfs
 [Tt]imo
+[Ee]stargz
