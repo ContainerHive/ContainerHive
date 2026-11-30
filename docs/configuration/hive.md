@@ -109,12 +109,12 @@ Registry acceptance of zstd layers, by registry:
 
 | Registry | Status | Detail |
 |:---------|:-------|:-------|
-| GHCR | Not tested | No credential with the `write:packages` scope was available for a probe push. |
-| GitLab registry | Not tested | The stored `registry.gitlab.com` credential returned HTTP 401, so no push completed. |
+| GHCR | Verified | The PR author verified it with zstd-compressed pushed images. |
+| GitLab registry | Verified | The PR author verified it with zstd-compressed pushed images. |
 | Docker Hub | Unknown | No probe push has run. `ch` keeps gzip unless you set `docker_media_types: false`. |
-| Amazon ECR | Unknown | No probe push has run. |
+| Amazon ECR | Verified | The PR author verified it with zstd-compressed pushed images. |
 
-Treat every registry in this table as unverified until a probe push has run against it. In a local run against BuildKit v0.34.1, the exported OCI tar carried `application/vnd.oci.image.layer.v1.tar+zstd` layers.
+Docker Hub stays unverified until a probe push has run against it. In a local run against BuildKit v0.34.1, the exported OCI tar carried `application/vnd.oci.image.layer.v1.tar+zstd` layers.
 
 ### `labels`
 
