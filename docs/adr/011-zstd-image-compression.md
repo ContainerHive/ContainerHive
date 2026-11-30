@@ -6,28 +6,28 @@ date: 2026-11-29
 
 # Opt-in zstd layer compression for pushed images
 
-## Context and Problem Statement
+## Context and problem statement
 
 BuildKit compresses image layers with gzip by default. zstd compresses the same layers smaller and
-decompresses faster, so images download and pull quicker. The container image spec (OCI) defines a zstd
+decompresses faster, so images download and pull quicker. The container image specification (OCI) defines a zstd
 layer media type, and BuildKit exports `compression=zstd` on its `image` and `oci` exporters. The question:
 should ContainerHive publish zstd images, and what breaks for the consumers that pull them?
 
-## Decision Drivers
+## Decision drivers
 
 * Smaller images in the registry and faster pulls for consumers
 * Every consumer that pulls a published image must decompress the layers
 * `ch test` loads the built image tar into a Docker daemon with `docker load`
-* zstd layers exist only in the OCI media-type scheme; the Docker image spec defines gzip layers only
+* zstd layers exist only in the OCI media-type scheme; the Docker image specification defines gzip layers only
 * Docker Hub auto-detection forces Docker-scheme media types
 
-## Considered Options
+## Considered options
 
-* Option 1: Keep gzip everywhere (status quo)
-* Option 2: Switch the default to zstd
-* Option 3: Opt-in `registry.compression: zstd` per project, gzip stays the default
+* Option 1: keep gzip everywhere (status quo)
+* Option 2: switch the default to zstd
+* Option 3: opt-in `registry.compression: zstd` per project, gzip stays the default
 
-## Decision Outcome
+## Decision outcome
 
 Chosen option: `registry.compression` in `hive.yml` selects the layer compression for pushed images.
 The values are `gzip` (default) and `zstd`. When the project sets `zstd`, ContainerHive passes
@@ -66,7 +66,7 @@ opt-in limits the blast radius to projects that choose it.
 estargz and zstd:chunked split layers for per-layer lazy pulls on Kubernetes. BuildKit can export estargz,
 but ContainerHive does not build for them: lazy pulling is not a project goal.
 
-## Pros and Cons of the Options
+## Pros and cons of the options
 
 ### Opt-in per project (chosen)
 
@@ -75,7 +75,7 @@ but ContainerHive does not build for them: lazy pulling is not a project goal.
 * Bad, because a project can ship zstd images and still break external pullers that the project does not
   control
 
-### gzip everywhere (status quo)
+### Gzip everywhere (status quo)
 
 * Good, because no consumer can fail
 * Bad, because images stay larger and pulls stay slower than needed
