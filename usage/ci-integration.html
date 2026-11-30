@@ -2461,6 +2461,41 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/011-zstd-image-compression.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    011 - Opt-in zstd layer compression for pushed images
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--accepted"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3174,6 +3209,11 @@ directories in the output path automatically.</p>
 <td style="text-align: left;">Force Docker-scheme media types (<code>null</code> = auto-detect)</td>
 </tr>
 <tr>
+<td style="text-align: left;"><code>Config.Registry.Compression</code></td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">Layer compression for pushed images (<code>gzip</code>, <code>zstd</code>; empty = gzip)</td>
+</tr>
+<tr>
 <td style="text-align: left;"><code>Config.RegistryHost()</code></td>
 <td style="text-align: left;">string</td>
 <td style="text-align: left;">Registry hostname without path (for example, <code>docker.io/timoreymann</code> → <code>docker.io</code>)</td>
@@ -3228,7 +3268,8 @@ directories in the output path automatically.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p><code>Config.Registry</code> and <code>Config.Cache</code> are pointers and render as <code>&lt;no value&gt;</code> when unset. Guard with
-<code>{{ with .Config.Cache }}...{{ end }}</code>. <code>Registry.DockerMediaTypes</code> is a tri-state: unset means auto-detect.</p>
+<code>{{ with .Config.Cache }}...{{ end }}</code>. <code>Registry.DockerMediaTypes</code> is a tri-state: unset means auto-detect.
+<code>Registry.Compression</code> is empty when unset (gzip default).</p>
 </div>
 <p>The context also provides helper methods, callable like functions:</p>
 <table>
