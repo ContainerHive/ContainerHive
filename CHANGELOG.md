@@ -1,3 +1,9 @@
+## [2.0.2](https://github.com/ContainerHive/ContainerHive/compare/v2.0.1...v2.0.2) (2026-11-30)
+
+### Bug Fixes
+
+* **deps:** update module github.com/bmatcuk/doublestar/v4 to v4.10.7 ([f18fded](https://github.com/ContainerHive/ContainerHive/commit/f18fded7e79b63368135caf2870c18b5f232e4ab))
+
 ## [2.0.1](https://github.com/ContainerHive/ContainerHive/compare/v2.0.0...v2.0.1) (2026-11-24)
 
 ### Bug Fixes
