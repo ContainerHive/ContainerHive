@@ -103,7 +103,18 @@ registry:
   compression: zstd
 ```
 
-`compression: zstd` applies to the pushed images and to the OCI tars that `ch build` writes to `dist/` — including local builds without a registry, so the tars match what a registry push of the same config produces. zstd images are smaller and pull faster, but every consumer must support zstd layers: containerd, CRI-O, Podman, Kubernetes, or Docker Engine 29+ with the containerd image store. Docker Engine with the legacy image store rejects zstd layers on `docker pull` and `docker load`. `ch test` therefore fails early with a clear error when the build produces zstd layers and the daemon uses the legacy image store. A Docker Hub config that falls back to gzip (see below) skips this check. zstd requires OCI media types, so ContainerHive rejects the combination with Docker-scheme registries: an explicit `docker_media_types: true` fails at registry setup, and the Docker Hub auto-detect path falls back to gzip with a warning at registry setup or build start. See [ADR 011](../adr/011-zstd-image-compression.md) for the trade-offs.
+`compression: zstd` applies to the pushed images and to the OCI tars that `ch build` writes to `dist/`, including local builds without a registry. The tars match what a registry push of the same config produces. zstd images are smaller and pull faster, but every consumer must support zstd layers: containerd, CRI-O, Podman, Kubernetes, or Docker Engine 29+ with the containerd image store. Docker Engine with the legacy image store rejects zstd layers on `docker pull` and `docker load`. `ch test` therefore fails early with a clear error when the build produces zstd layers and the daemon uses the legacy image store. A Docker Hub config that falls back to gzip (see below) skips this check. zstd requires OCI media types, so ContainerHive rejects the combination with Docker-scheme registries: an explicit `docker_media_types: true` fails at registry setup, and the Docker Hub auto-detect path falls back to gzip with a warning at registry setup or build start. See [ADR 011](../adr/011-zstd-image-compression.md) for the trade-offs.
+
+Registry acceptance of zstd layers, by registry:
+
+| Registry | Status | Detail |
+|:---------|:-------|:-------|
+| GHCR | Not tested | No credential with the `write:packages` scope was available for a probe push. |
+| GitLab registry | Not tested | The stored `registry.gitlab.com` credential was rejected (HTTP 401), so no push completed. |
+| Docker Hub | Unknown | No probe push has run. `ch` keeps gzip unless `docker_media_types: false` is set. |
+| Amazon ECR | Unknown | No probe push has run. |
+
+Treat every registry in this table as unverified until a probe push has run against it. In a local run against BuildKit v0.34.1, the exported OCI tar carried `application/vnd.oci.image.layer.v1.tar+zstd` layers.
 
 ### `labels`
 
