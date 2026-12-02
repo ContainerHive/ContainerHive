@@ -1898,10 +1898,10 @@ Apache License
 ================================================================================
 
 Module:  github.com/docker/cli
-Version: v29.10.0+incompatible
+Version: v29.10.1+incompatible
 Licence: Apache-2.0
 
-Contents of probable licence file $GOMODCACHE/github.com/docker/cli@v29.10.0+incompatible/LICENSE:
+Contents of probable licence file $GOMODCACHE/github.com/docker/cli@v29.10.1+incompatible/LICENSE:
 
 
                                  Apache License
