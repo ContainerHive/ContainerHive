@@ -1,3 +1,10 @@
+## [2.1.1](https://github.com/ContainerHive/ContainerHive/compare/v2.1.0...v2.1.1) (2026-12-05)
+
+### Bug Fixes
+
+* **deps:** update module github.com/docker/cli to v29.10.1+incompatible ([21cbdf0](https://github.com/ContainerHive/ContainerHive/commit/21cbdf0f168bf77b8ac819ab8ddaacc82f81b43a))
+* **deps:** update module github.com/klauspost/compress to v1.20.5 ([ca5a4ff](https://github.com/ContainerHive/ContainerHive/commit/ca5a4ff1bc06cf25bcb980fec8121c9aeaecc44f))
+
 ## [2.1.0](https://github.com/ContainerHive/ContainerHive/compare/v2.0.2...v2.1.0) (2026-11-30)
 
 ### Features
