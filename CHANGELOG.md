@@ -1,3 +1,9 @@
+## [2.1.2](https://github.com/ContainerHive/ContainerHive/compare/v2.1.1...v2.1.2) (2026-12-08)
+
+### Bug Fixes
+
+* **deps:** update module github.com/modelcontextprotocol/go-sdk to v1.9.0 ([495ef22](https://github.com/ContainerHive/ContainerHive/commit/495ef22dcb27b30317c461f0481fb56e93188f8b))
+
 ## [2.1.1](https://github.com/ContainerHive/ContainerHive/compare/v2.1.0...v2.1.1) (2026-12-05)
 
 ### Bug Fixes
