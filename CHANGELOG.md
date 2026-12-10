@@ -1,3 +1,9 @@
+## [2.1.3](https://github.com/ContainerHive/ContainerHive/compare/v2.1.2...v2.1.3) (2026-12-10)
+
+### Bug Fixes
+
+* **deps:** update module modernc.org/sqlite to v1.64.0 ([072a3db](https://github.com/ContainerHive/ContainerHive/commit/072a3dbba6d0a6fa7e1cb44b4d0f00c1c17cd4eb))
+
 ## [2.1.2](https://github.com/ContainerHive/ContainerHive/compare/v2.1.1...v2.1.2) (2026-12-08)
 
 ### Bug Fixes
