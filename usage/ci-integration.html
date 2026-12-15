@@ -3373,6 +3373,13 @@ source set to <strong>GitHub Actions</strong>.</p>
 <h3 id="gitlab-pages">GitLab Pages</h3>
 <p>The pipeline uploads the report as a GitLab Pages artifact and exposes it as "ContainerHive Report" in the merge request widget. The
 JSON report is also available as an artifact.</p>
+<p>The <code>report</code> job has no <code>needs</code>. It sits in the <code>report</code> stage, which comes after the stage of every image, so GitLab
+starts it when all earlier jobs have finished. GitLab limits <code>needs</code> to 50 entries, so listing every build job would
+break the pipeline for projects with many images. The job downloads the artifacts of all earlier stages by default.
+The <code>pages</code> job follows in the last stage and publishes the report.</p>
+<p>Because the report only receives artifacts from earlier stages, <code>ch template ci --provider gitlab</code> rejects images named
+<code>report</code> or <code>pages</code> while <code>ci_report</code> is on. GitHub Actions and <code>ch template custom</code> still accept these names. Rename the image or set the <code>ci_report</code> template
+option to <code>false</code>.</p>
 <h2 id="lint-job">Lint job</h2>
 <p>By default, the generated CI pipeline includes a <code>lint</code> job that runs after the <code>generate</code> stage and before any build
 stages. This job lints all plain Dockerfiles in the project using <a href="https://github.com/hadolint/hadolint">hadolint</a>
