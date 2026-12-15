@@ -1,3 +1,9 @@
+## [2.1.4](https://github.com/ContainerHive/ContainerHive/compare/v2.1.3...v2.1.4) (2026-12-15)
+
+### Bug Fixes
+
+* **deps:** update module zotregistry.dev/zot/v2 to v2.1.24 ([5f151cb](https://github.com/ContainerHive/ContainerHive/commit/5f151cb419992d092c6204468b95aef9b4db3234))
+
 ## [2.1.3](https://github.com/ContainerHive/ContainerHive/compare/v2.1.2...v2.1.3) (2026-12-10)
 
 ### Bug Fixes
