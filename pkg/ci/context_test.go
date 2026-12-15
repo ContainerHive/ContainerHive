@@ -1,8 +1,9 @@
 package ci
 
 import (
-	"slices"
 	"reflect"
+	"slices"
+	"strings"
 	"testing"
 
 	"github.com/ContainerHive/ContainerHive/internal/buildkit"
@@ -108,12 +109,32 @@ func TestBuildCIContext_ImagePlatformOverride(t *testing.T) {
 	}
 }
 
+// TestBuildCIContext_RejectsReportStageImageNames covers images named like the
+// report or pages stage: the report job has no needs, so it would not wait for
+// their jobs or receive their artifacts.
+func TestBuildCIContext_RejectsReportStageImageNames(t *testing.T) {
+	for _, name := range []string{"report", "pages"} {
+		t.Run(name, func(t *testing.T) {
+			project := &model.ContainerHiveProject{
+				Config: model.HiveProjectConfig{Platforms: []string{"linux/amd64"}},
+				ImagesByName: map[string][]*model.Image{
+					name: {{Name: name, Tags: map[string]*model.Tag{"v1": {Name: "v1"}}}},
+				},
+			}
+			_, err := BuildCIContext(project, false)
+			if err == nil || !strings.Contains(err.Error(), "reserved") {
+				t.Fatalf("expected a reserved name error, got %v", err)
+			}
+		})
+	}
+}
+
 func TestBuildCIContext_StagesSkipFixedStageNames(t *testing.T) {
 	project := &model.ContainerHiveProject{
 		Config: model.HiveProjectConfig{Platforms: []string{"linux/amd64"}},
 		ImagesByName: map[string][]*model.Image{
-			"report": {{Name: "report", Tags: map[string]*model.Tag{"v1": {Name: "v1"}}}},
-			"app":    {{Name: "app", Tags: map[string]*model.Tag{"v1": {Name: "v1"}}}},
+			"lint": {{Name: "lint", Tags: map[string]*model.Tag{"v1": {Name: "v1"}}}},
+			"app":  {{Name: "app", Tags: map[string]*model.Tag{"v1": {Name: "v1"}}}},
 		},
 	}
 	ctx, err := BuildCIContext(project, false)
@@ -132,23 +153,22 @@ func TestBuildCIContext_StagesKeepDisabledFixedStageNames(t *testing.T) {
 	tests := []struct {
 		name    string
 		options map[string]string
+		names   []string
 		want    []string
 	}{
-		{name: "lint and report on", want: []string{"app"}},
-		{name: "lint off", options: map[string]string{"ci_lint": "false"}, want: []string{"app", "lint"}},
-		{name: "report off", options: map[string]string{"ci_report": "false"}, want: []string{"app", "pages", "report"}},
+		{name: "lint and report on", names: []string{"app", "lint"}, want: []string{"app"}},
+		{name: "lint off", options: map[string]string{"ci_lint": "false"}, names: []string{"app", "lint"}, want: []string{"app", "lint"}},
+		{name: "report off", options: map[string]string{"ci_report": "false"}, names: []string{"app", "lint", "report", "pages"}, want: []string{"app", "pages", "report"}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			tag := map[string]*model.Tag{"v1": {Name: "v1"}}
 			project := &model.ContainerHiveProject{
-				Config: model.HiveProjectConfig{Platforms: []string{"linux/amd64"}, TemplateOptions: tt.options},
-				ImagesByName: map[string][]*model.Image{
-					"app":    {{Name: "app", Tags: tag}},
-					"lint":   {{Name: "lint", Tags: tag}},
-					"report": {{Name: "report", Tags: tag}},
-					"pages":  {{Name: "pages", Tags: tag}},
-				},
+				Config:       model.HiveProjectConfig{Platforms: []string{"linux/amd64"}, TemplateOptions: tt.options},
+				ImagesByName: map[string][]*model.Image{},
+			}
+			for _, name := range tt.names {
+				project.ImagesByName[name] = []*model.Image{{Name: name, Tags: tag}}
 			}
 			ctx, err := BuildCIContext(project, false)
 			if err != nil {
