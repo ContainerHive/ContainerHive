@@ -69,7 +69,6 @@ func TestGitlabTemplate_ChangeDetection(t *testing.T) {
 		`- "sub/images/base/**/*"`,
 		`- "sub/ci/**/*"`,
 		"    - job: manifest-base\n      optional: true",
-		"    - job: build-app-amd64\n      optional: true",
 		`GIT_DEPTH: "0"`,
 		"    - if: $CI_PIPELINE_SOURCE == \"merge_request_event\"\n      changes:\n        paths:\n          - \"sub/images/app/**/*\"",
 		`changes --base "$CI_MERGE_REQUEST_DIFF_BASE_SHA" --unmatched ignore --strict --write`,
@@ -81,6 +80,13 @@ func TestGitlabTemplate_ChangeDetection(t *testing.T) {
 		if !strings.Contains(out, want) {
 			t.Errorf("rendered pipeline is missing %q", want)
 		}
+	}
+
+	// The report job runs in the last stage without needs, so optional build
+	// jobs never have to be listed there.
+	report := out[strings.Index(out, "\nreport:\n"):strings.Index(out, "\npages:\n")]
+	if strings.Contains(report, "\n  needs:") {
+		t.Errorf("report job must not have needs:\n%s", report)
 	}
 
 	// base must not rebuild for an app change.
