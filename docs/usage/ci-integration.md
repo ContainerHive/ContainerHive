@@ -218,6 +218,11 @@ source set to **GitHub Actions**.
 The pipeline uploads the report as a GitLab Pages artifact and exposes it as "ContainerHive Report" in the merge request widget. The
 JSON report is also available as an artifact.
 
+The `report` job has no `needs`. It sits in the `report` stage, which comes after the stage of every image, so GitLab
+starts it when all earlier jobs have finished. GitLab limits `needs` to 50 entries, so listing every build job would
+break the pipeline for projects with many images. The job downloads the artifacts of all earlier stages by default.
+The `pages` job follows in the last stage and publishes the report.
+
 ## Lint job
 
 By default, the generated CI pipeline includes a `lint` job that runs after the `generate` stage and before any build
