@@ -176,18 +176,9 @@ report:
   variables:
     CONTAINER_HIVE_CACHE_DIR: {{ .VersionCacheDir }}
 {{- end }}
-  needs:
-    - generate
-  {{- range $img := .Images }}
-  {{- range $p := $img.Platforms }}
-  {{- if $.ChangeDetection }}
-    - job: build-{{ $img.Name }}-{{ platform_id $p }}
-      optional: true
-  {{- else }}
-    - build-{{ $img.Name }}-{{ platform_id $p }}
-  {{- end }}
-  {{- end }}
-  {{- end }}
+  # No needs: GitLab limits needs to 50 entries, so a project with many
+  # images could not list every build job. The report stage runs after every
+  # earlier stage and the job downloads their artifacts by default.
   script:
     - {{ .ChCmd }} report
     - {{ .ChCmd }} report --json
