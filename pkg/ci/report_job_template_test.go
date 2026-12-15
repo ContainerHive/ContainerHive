@@ -120,3 +120,45 @@ func TestGitlabTemplate_ReportJobHasNoNeedsWithManyImages(t *testing.T) {
 		})
 	}
 }
+
+func reportNamedImageProject(name string, options map[string]string) *model.ContainerHiveProject {
+	return &model.ContainerHiveProject{
+		Config: model.HiveProjectConfig{Platforms: []string{"linux/amd64"}, TemplateOptions: options},
+		ImagesByName: map[string][]*model.Image{
+			name: {{Name: name, Identifier: name, Tags: map[string]*model.Tag{"1": {Name: "1"}}}},
+		},
+	}
+}
+
+// The GitLab report job has no needs, so images named like the report or
+// pages stage are rejected there. Other providers and custom templates keep
+// accepting them.
+func TestGenerate_ReportStageImageNames(t *testing.T) {
+	for _, name := range []string{"report", "pages"} {
+		t.Run(name, func(t *testing.T) {
+			ctx, err := BuildCIContext(reportNamedImageProject(name, nil), false)
+			if err != nil {
+				t.Fatalf("BuildCIContext must accept image %q for custom templates: %v", name, err)
+			}
+			ctx.ImageName = "registry.example.com/containerhive/ch"
+			ctx.Version = "1.0.0"
+
+			if _, err := Generate("gitlab", ctx, ""); err == nil || !strings.Contains(err.Error(), "reserved") {
+				t.Errorf("gitlab: expected a reserved name error, got %v", err)
+			}
+			if _, err := Generate("github", ctx, ""); err != nil {
+				t.Errorf("github must accept image %q: %v", name, err)
+			}
+
+			offCtx, err := BuildCIContext(reportNamedImageProject(name, map[string]string{"ci_report": "false"}), false)
+			if err != nil {
+				t.Fatal(err)
+			}
+			offCtx.ImageName = ctx.ImageName
+			offCtx.Version = ctx.Version
+			if _, err := Generate("gitlab", offCtx, ""); err != nil {
+				t.Errorf("gitlab with ci_report off must accept image %q: %v", name, err)
+			}
+		})
+	}
+}

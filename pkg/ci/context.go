@@ -305,13 +305,6 @@ func BuildCIContext(project *model.ContainerHiveProject, artifacts bool) (*CICon
 	fixed := fixedStages(opts)
 	var stages []string
 	for _, img := range ciImages {
-		// The report job has no needs, so it only receives artifacts from
-		// jobs in earlier stages. An image named like the report or pages
-		// stage would put its jobs in a stage that does not finish before
-		// the report starts.
-		if opts["ci_report"] == "true" && (img.Name == "report" || img.Name == "pages") {
-			return nil, fmt.Errorf("image name %q is reserved for the report pipeline stage; rename the image or set template_options.ci_report to false", img.Name)
-		}
 		if slices.Contains(fixed, img.Name) {
 			continue
 		}
