@@ -223,8 +223,9 @@ starts it when all earlier jobs have finished. GitLab limits `needs` to 50 entri
 break the pipeline for projects with many images. The job downloads the artifacts of all earlier stages by default.
 The `pages` job follows in the last stage and publishes the report.
 
-Because the report only receives artifacts from earlier stages, `ch generate` rejects images named `report` or `pages`
-while `ci_report` is on. Rename the image or set the `ci_report` template option to `false`.
+Because the report only receives artifacts from earlier stages, `ch template ci --provider gitlab` rejects images named
+`report` or `pages` while `ci_report` is on. GitHub Actions and `ch template custom` still accept these names. Rename the image or set the `ci_report` template
+option to `false`.
 
 ## Lint job
 
