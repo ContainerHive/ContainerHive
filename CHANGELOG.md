@@ -1,3 +1,11 @@
+## [2.1.5](https://github.com/ContainerHive/ContainerHive/compare/v2.1.4...v2.1.5) (2026-12-15)
+
+### Bug Fixes
+
+* **gitlab:** Limit the reserved report stage image names to the GitLab provider ([90d009a](https://github.com/ContainerHive/ContainerHive/commit/90d009a7fc0dfc27d7b60a251eab42f464ff3c90))
+* **gitlab:** Reject image names that share a stage with the report job ([5d5293b](https://github.com/ContainerHive/ContainerHive/commit/5d5293bacadd9119f5ced6359c8823a986b59712))
+* **gitlab:** Run the report job in the last stage without needs ([af87dbc](https://github.com/ContainerHive/ContainerHive/commit/af87dbc3e46f3dcb5ea46918fdec662c183f2b3a))
+
 ## [2.1.4](https://github.com/ContainerHive/ContainerHive/compare/v2.1.3...v2.1.4) (2026-12-15)
 
 ### Bug Fixes
