@@ -87,5 +87,27 @@ func Generate(providerName string, ctx *CIContext, customTemplateDir string) ([]
 		options[k] = v
 	}
 
+	if providerName == "gitlab" {
+		if err := validateGitLabReportImages(ctx, options); err != nil {
+			return nil, err
+		}
+	}
+
 	return templating.RenderWithOptions(templateFS, provider.Entrypoint, ctx, options)
+}
+
+// validateGitLabReportImages rejects images named like the report or pages
+// stage. The GitLab report job has no needs, so it only receives artifacts
+// from jobs in earlier stages, and an image of that name would put its jobs
+// in a stage that does not finish before the report starts.
+func validateGitLabReportImages(ctx *CIContext, options map[string]string) error {
+	if options["ci_report"] != "true" {
+		return nil
+	}
+	for _, img := range ctx.Images {
+		if img.Name == "report" || img.Name == "pages" {
+			return fmt.Errorf("image name %q is reserved for the GitLab report stage; rename the image or set template_options.ci_report to false", img.Name)
+		}
+	}
+	return nil
 }

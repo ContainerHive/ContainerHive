@@ -3,7 +3,6 @@ package ci
 import (
 	"reflect"
 	"slices"
-	"strings"
 	"testing"
 
 	"github.com/ContainerHive/ContainerHive/internal/buildkit"
@@ -106,26 +105,6 @@ func TestBuildCIContext_ImagePlatformOverride(t *testing.T) {
 	}
 	if !reflect.DeepEqual(ctx.Images[0].Platforms, []string{"amd64"}) {
 		t.Errorf("expected [amd64], got %v", ctx.Images[0].Platforms)
-	}
-}
-
-// TestBuildCIContext_RejectsReportStageImageNames covers images named like the
-// report or pages stage: the report job has no needs, so it would not wait for
-// their jobs or receive their artifacts.
-func TestBuildCIContext_RejectsReportStageImageNames(t *testing.T) {
-	for _, name := range []string{"report", "pages"} {
-		t.Run(name, func(t *testing.T) {
-			project := &model.ContainerHiveProject{
-				Config: model.HiveProjectConfig{Platforms: []string{"linux/amd64"}},
-				ImagesByName: map[string][]*model.Image{
-					name: {{Name: name, Tags: map[string]*model.Tag{"v1": {Name: "v1"}}}},
-				},
-			}
-			_, err := BuildCIContext(project, false)
-			if err == nil || !strings.Contains(err.Error(), "reserved") {
-				t.Fatalf("expected a reserved name error, got %v", err)
-			}
-		})
 	}
 }
 
