@@ -1,3 +1,9 @@
+## [2.1.6](https://github.com/ContainerHive/ContainerHive/compare/v2.1.5...v2.1.6) (2026-12-18)
+
+### Bug Fixes
+
+* **deps:** update module golang.org/x/term to v0.49.0 ([65ad1b4](https://github.com/ContainerHive/ContainerHive/commit/65ad1b47a9d4568f7a95887fe27f20719094a096))
+
 ## [2.1.5](https://github.com/ContainerHive/ContainerHive/compare/v2.1.4...v2.1.5) (2026-12-15)
 
 ### Bug Fixes
