@@ -1,3 +1,9 @@
+## [2.1.7](https://github.com/ContainerHive/ContainerHive/compare/v2.1.6...v2.1.7) (2026-12-19)
+
+### Bug Fixes
+
+* **deps:** update module github.com/urfave/cli/v3 to v3.15.0 ([78ecc62](https://github.com/ContainerHive/ContainerHive/commit/78ecc62a438d658d6168e5b250702f439b195f07))
+
 ## [2.1.6](https://github.com/ContainerHive/ContainerHive/compare/v2.1.5...v2.1.6) (2026-12-18)
 
 ### Bug Fixes
