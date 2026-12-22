@@ -1,3 +1,9 @@
+## [2.1.8](https://github.com/ContainerHive/ContainerHive/compare/v2.1.7...v2.1.8) (2026-12-22)
+
+### Bug Fixes
+
+* **deps:** update module github.com/klauspost/compress to v1.21.0 ([05f61ba](https://github.com/ContainerHive/ContainerHive/commit/05f61ba288c2627a3cf605fccd0f3ae5e765f977))
+
 ## [2.1.7](https://github.com/ContainerHive/ContainerHive/compare/v2.1.6...v2.1.7) (2026-12-19)
 
 ### Bug Fixes
