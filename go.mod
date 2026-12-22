@@ -36,7 +36,7 @@ require (
 	github.com/testcontainers/testcontainers-go v0.45.0
 	github.com/timo-reymann/go-hadolint v0.1.0
 	github.com/tonistiigi/fsutil v0.0.0-20261103125000-e075fd9305eb
-	github.com/urfave/cli/v3 v3.15.0
+	github.com/urfave/cli/v3 v3.15.2
 	golang.org/x/sync v0.25.0
 	golang.org/x/term v0.49.0
 	google.golang.org/grpc v1.85.0
