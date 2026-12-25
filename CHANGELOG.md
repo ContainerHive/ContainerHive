@@ -1,3 +1,9 @@
+## [2.1.9](https://github.com/ContainerHive/ContainerHive/compare/v2.1.8...v2.1.9) (2026-12-25)
+
+### Bug Fixes
+
+* **deps:** update module github.com/anchore/syft to v1.58.0 ([3b2c3bb](https://github.com/ContainerHive/ContainerHive/commit/3b2c3bb4d2373802095efc8d6ea447cdfb333b0f))
+
 ## [2.1.8](https://github.com/ContainerHive/ContainerHive/compare/v2.1.7...v2.1.8) (2026-12-22)
 
 ### Bug Fixes
