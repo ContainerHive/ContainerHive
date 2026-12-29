@@ -2518,9 +2518,9 @@
 </table>
 <h3 id="images-stack-and-reuse-layers">Images stack and reuse layers</h3>
 <p>Each image only adds what is specific to it. Everything below comes from its parent, so the parent's layers exist once, and every image on top shares them.</p>
-<p><img alt="Kroki" src="kroki-generated-a211efba-9513-3e5a-8850-ba43ee9ae496.svg#only-light" /><img alt="Kroki" src="kroki-generated-29d24e4c-c181-3850-a90c-16802763bab3.svg#only-dark" /></p>
+<p><img alt="Kroki" src="kroki-generated-6516aeec-98e7-3700-bc60-224f66bf0e48.svg#only-light" /><img alt="Kroki" src="kroki-generated-17670248-56f3-3c34-8e7f-b10505471732.svg#only-dark" /></p>
 <p>A change to <code>ubuntu-base</code> ripples down both branches. A change to <code>python</code> only affects <code>python</code> and <code>pre-commit</code>, and <code>node</code> and <code>node-browsers</code> stay untouched.</p>
-<p><img alt="Kroki" src="kroki-generated-5a01148c-671f-378d-84f9-e23af74bd1e3.svg#only-light" /><img alt="Kroki" src="kroki-generated-6a5ec4d9-7068-35ac-b223-99ad05e77ba5.svg#only-dark" /></p>
+<p><img alt="Kroki" src="kroki-generated-1898697f-f8a5-3f12-b9a0-e912b5167e4e.svg#only-light" /><img alt="Kroki" src="kroki-generated-657015fa-b392-3795-bcdb-d8520411dfa7.svg#only-dark" /></p>
 <p>The bottom two layers of both images, the Ubuntu base and the <code>ubuntu-base</code> tools, are identical. The build creates, caches, and pulls them once.</p>
 <h3 id="without-containerhive">Without ContainerHive</h3>
 <p>You build the machinery yourself:</p>
@@ -2530,7 +2530,7 @@
 <li>A test setup for each image, and the glue to run it in the right place in the pipeline.</li>
 <li>Updates to all of this whenever you add, rename, or re-parent an image.</li>
 </ul>
-<p><img alt="Kroki" src="kroki-generated-8f6671ac-2ddf-3035-b5c9-e11f66634682.svg#only-light" /><img alt="Kroki" src="kroki-generated-71066a65-0ae0-320c-b5d2-297923a4749c.svg#only-dark" /></p>
+<p><img alt="Kroki" src="kroki-generated-bcee7245-fa11-32b8-9f1c-4212f1f3a2da.svg#only-light" /><img alt="Kroki" src="kroki-generated-f6f88fe0-718f-3dac-96b5-bf2b04be7ea2.svg#only-dark" /></p>
 <h3 id="with-containerhive">With ContainerHive</h3>
 <p>You drop flat image directories into your project. Each image references its parent with <code>FROM __hive__/&lt;image&gt;:&lt;tag&gt;</code>. ContainerHive does the rest.</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>images/
@@ -2560,7 +2560,7 @@
 <li><strong>Detects which images have tests</strong> by looking for a <code>test.yml</code> next to the Dockerfile, and adds the test steps for exactly those images.</li>
 <li><strong>Passes parent images to children</strong> directly during the build, without a registry round trip.</li>
 </ul>
-<p><img alt="Kroki" src="kroki-generated-78212ba1-ac07-3897-8d68-fb2da95d38c9.svg#only-light" /><img alt="Kroki" src="kroki-generated-5da95ac0-f86b-3694-a833-d4cc543b5b4f.svg#only-dark" /></p>
+<p><img alt="Kroki" src="kroki-generated-0c1900db-249e-3cac-91c8-acc1719d04e4.svg#only-light" /><img alt="Kroki" src="kroki-generated-4eebead9-ab57-30e7-b769-0c87ec63dc0e.svg#only-dark" /></p>
 <p>Adding a new image, say a <code>go</code> image on top of <code>ubuntu-base</code>, means adding a directory with a Dockerfile that starts with <code>FROM __hive__/ubuntu-base:&lt;tag&gt;</code>. The pipeline, the ordering, and the test steps follow from that.</p>
 <h2 id="what-containerhive-does-instead">What ContainerHive does instead</h2>
 <p>ContainerHive gives every team the same declarative workflow:</p>

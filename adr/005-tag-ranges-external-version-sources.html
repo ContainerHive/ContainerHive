@@ -2339,8 +2339,7 @@ several choices that are easy to get wrong later:</p>
 <li>Resolve-per-invocation (chosen): simpler to implement and reason about. Every command
   behaves the same way. The CI version cache still keeps steady-state network calls to
   roughly one fetch per source per pipeline.</li>
-<li>Bad, because a command that never downloads <code>dist/</code> in its generated CI job (<code>ch
-  lint</code>) still performs a cache lookup (and, on a cold cache, a live fetch) rather than
+<li>Bad, because a command that never downloads <code>dist/</code> in its generated CI job (<code>ch lint</code>) still performs a cache lookup (and, on a cold cache, a live fetch) rather than
   guaranteeing offline operation.</li>
 <li><code>dist/</code> manifest (deferred): would make every post-<code>generate</code> command provably
   network-free and immune to a TTL boundary crossed mid-pipeline. The cost is a mode

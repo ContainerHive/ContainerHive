@@ -2799,8 +2799,7 @@ warm cache is available.</p>
 </span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="w">      </span><span class="nt">npm</span><span class="p">:</span><span class="w"> </span><span class="s">"{{.extra.npm}}"</span>
 </span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="w">      </span><span class="nt">openssl</span><span class="p">:</span><span class="w"> </span><span class="s">"{{.extra.openssl}}"</span>
 </span></code></pre></div>
-<p>For the Node.js LTS feed, this generates tags like <code>24.11, 24.10, 24.9, 22.22, 22.21,
-20.20, 20.19</code> (the 3 highest majors, the 3 highest minors within each, and the latest
+<p>For the Node.js LTS feed, this generates tags like <code>24.11, 24.10, 24.9, 22.22, 22.21, 20.20, 20.19</code> (the 3 highest majors, the 3 highest minors within each, and the latest
 patch of each minor). Each tag gets its own <code>NODEJS_VERSION</code>, <code>NPM_VERSION</code> and
 <code>OPENSSL_VERSION</code> build args.</p>
 <table>
@@ -2992,8 +2991,7 @@ defaulting to <code>1</code>). Explicit <code>select</code> or <code>filter</cod
 <li>Within one range, if the <code>tag_name</code> template is coarser than the <code>select</code> granularity
   (for example, <code>"{{.major}}.{{.minor}}"</code> with <code>patch: { last: 2 }</code>), the <strong>highest version wins</strong>
   the collision by design: the template is what sets the granularity.</li>
-<li>A generated tag colliding with another tag's variant-suffixed form (<code>tag +
-  variant.tag_suffix</code>) is a hard error.</li>
+<li>A generated tag colliding with another tag's variant-suffixed form (<code>tag + variant.tag_suffix</code>) is a hard error.</li>
 </ul>
 <h4 id="known-limitations">Known limitations</h4>
 <ul>
